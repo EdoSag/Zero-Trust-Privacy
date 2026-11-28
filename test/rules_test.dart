@@ -22,12 +22,15 @@ InstalledApp userApp(
   int? firstInstall,
   bool enabled = true,
   bool system = false,
+  int uid = 10100,
+  bool? hasIcon = true,
 }) => InstalledApp(
+  hasIcon: hasIcon,
   package: package,
   label: 'Label of $package',
   system: system,
   enabled: enabled,
-  uid: 10100,
+  uid: uid,
   targetSdk: targetSdk,
   firstInstall: firstInstall ?? daysAgo(365),
   lastUpdate: lastUpdate ?? daysAgo(30),
@@ -388,6 +391,239 @@ void main() {
         expect(refusedHistory.lastUsed('com.forgotten'), isNull);
       },
     );
+
+    test('an app with no icon is pointed out only with strong access', () {
+      const microphone = 'android.permission.RECORD_AUDIO';
+      const coarse = 'android.permission.ACCESS_COARSE_LOCATION';
+      const sms = 'android.permission.RECEIVE_SMS';
+      const callLog = 'android.permission.READ_CALL_LOG';
+      final found = findFindings(
+        phone(
+          apps: [
+            // No icon, and a lot of access.
+            userApp(
+              'com.helper',
+              hasIcon: false,
+              permissions: {
+                callLog: true,
+                sms: true,
+                camera: true,
+                microphone: true,
+                coarse: true,
+              },
+            ),
+            userApp('com.watcher', hasIcon: false),
+            // No icon and nothing strong: a part of another app.
+            userApp(
+              'com.plugin',
+              hasIcon: false,
+              permissions: {internet: true},
+            ),
+            // Asked for the microphone and was not given it.
+            userApp(
+              'com.asked',
+              hasIcon: false,
+              permissions: {microphone: false},
+            ),
+            // With an icon the same access is an ordinary app.
+            userApp('com.recorder', permissions: {microphone: true}),
+            // Android did not say whether it has an icon: nothing is said.
+            userApp(
+              'com.unknown',
+              hasIcon: null,
+              permissions: {microphone: true},
+            ),
+            userApp(
+              'com.system',
+              hasIcon: false,
+              system: true,
+              permissions: {microphone: true},
+            ),
+            userApp(
+              'com.off',
+              hasIcon: false,
+              enabled: false,
+              permissions: {microphone: true},
+            ),
+          ],
+          lists: {
+            'accessibilityServices': ['com.watcher/.Service'],
+            'deviceAdmins': ['com.watcher/.Admin'],
+            'notificationListeners': ['com.watcher/.Listener'],
+          },
+        ),
+      );
+      final hidden = [
+        for (final finding in found)
+          if (finding.rule == Rule.hiddenApp) finding,
+      ];
+      expect(
+        {for (final finding in hidden) finding.package: finding.detail},
+        {
+          'com.helper': 'location,microphone,camera,sms,callLog',
+          'com.watcher': 'accessibility,deviceAdmin,notificationAccess',
+        },
+      );
+      expect(StrongAccess.of(hidden.first.detail), [
+        StrongAccess.location,
+        StrongAccess.microphone,
+        StrongAccess.camera,
+        StrongAccess.sms,
+        StrongAccess.callLog,
+      ]);
+      expect(StrongAccess.of(null), isEmpty);
+      expect(StrongAccess.of('camera,later-kind'), [StrongAccess.camera]);
+      // Costs 5 each and 10 at most, on top of what the access itself costs.
+      expect(Rule.hiddenApp.points, 5);
+      expect(Rule.hiddenApp.cap, 10);
+    });
+
+    group('an app not opened for 90 days that still moved data', () {
+      const megabyte = 1000 * 1000;
+      UsageReport usage({
+        Map<int, int> wifi = const {},
+        Map<int, int> mobile = const {},
+        bool wifiOk = true,
+        bool mobileOk = true,
+        List<AppUsage> apps = const [],
+      }) => UsageReport(
+        granted: true,
+        apps: apps,
+        wifi: DataUse(ok: wifiOk, bytesByUid: wifi),
+        mobile: DataUse(ok: mobileOk, bytesByUid: mobile),
+      );
+      List<String> quiet(PhoneSnapshot phone) => [
+        for (final finding in findFindings(phone))
+          if (finding.rule == Rule.quietData)
+            '${finding.package}=${finding.detail}',
+      ];
+
+      test('is pointed out with the amount, Wi-Fi and mobile together', () {
+        final apps = [
+          userApp('com.quiet', uid: 10201),
+          userApp('com.small', uid: 10202),
+          userApp('com.silent', uid: 10203),
+          userApp('com.opened', uid: 10204),
+          userApp('com.new', uid: 10205, firstInstall: daysAgo(10)),
+          userApp('com.old.visit', uid: 10206),
+        ];
+        final found = quiet(
+          phone(
+            apps: apps,
+            usage: usage(
+              wifi: {
+                10201: 3 * megabyte,
+                10202: megabyte - 1,
+                10204: 50 * megabyte,
+                10205: 50 * megabyte,
+                10206: megabyte ~/ 2,
+              },
+              mobile: {10201: 400 * 1000, 10206: megabyte ~/ 2},
+              apps: [
+                AppUsage(
+                  package: 'com.opened',
+                  lastUsed: daysAgo(89),
+                  foregroundMs: 1,
+                ),
+                AppUsage(
+                  package: 'com.old.visit',
+                  lastUsed: daysAgo(91),
+                  foregroundMs: 1,
+                ),
+              ],
+            ),
+          ),
+        );
+        expect(found, ['com.old.visit=1000000', 'com.quiet=3400000']);
+        expect(Rule.quietData.points, 2);
+        expect(Rule.quietData.cap, 6);
+      });
+
+      test('says nothing where the amount or the last use is not known', () {
+        final apps = [userApp('com.quiet', uid: 10201)];
+        final data = {10201: 5 * megabyte};
+        // No usage access.
+        expect(quiet(phone(apps: apps)), isEmpty);
+        expect(
+          quiet(phone(apps: apps, usage: const UsageReport(granted: false))),
+          isEmpty,
+        );
+        // Usage access is on but Android gave no data counts.
+        expect(
+          quiet(
+            phone(apps: apps, usage: usage(wifiOk: false, mobileOk: false)),
+          ),
+          isEmpty,
+        );
+        // Or no history of use.
+        expect(
+          quiet(
+            phone(
+              apps: apps,
+              usage: UsageReport(
+                granted: true,
+                appsError: 'IllegalStateException: no stats',
+                wifi: DataUse(ok: true, bytesByUid: data),
+              ),
+            ),
+          ),
+          isEmpty,
+        );
+        // One of the two counts is enough to speak of what it shows.
+        expect(
+          quiet(
+            phone(
+              apps: apps,
+              usage: usage(mobile: data, wifiOk: false),
+            ),
+          ),
+          ['com.quiet=5000000'],
+        );
+      });
+
+      test('leaves out apps that work unopened, and shared accounts', () {
+        final apps = [
+          userApp('com.keys', uid: 10201),
+          userApp('com.tunnel', uid: 10202),
+          userApp('com.reader', uid: 10203),
+          // Two apps that Android counts as one.
+          userApp('com.half.one', uid: 10204),
+          userApp('com.half.two', uid: 10204),
+          userApp('com.system', uid: 10205, system: true),
+          userApp('com.quiet', uid: 10206),
+        ];
+        final snapshot = phone(
+          apps: apps,
+          lists: {
+            'keyboards': ['com.keys/.Ime'],
+            'vpnApps': ['com.tunnel'],
+            'accessibilityServices': ['com.reader/.Service'],
+          },
+          usage: usage(
+            wifi: {
+              for (var uid = 10201; uid <= 10206; uid++) uid: 9 * megabyte,
+            },
+          ),
+        );
+        expect(quiet(snapshot), ['com.quiet=9000000']);
+        expect(snapshot.dataUsed(apps[3]), isNull);
+        expect(snapshot.dataUsed(apps[0]), 9 * megabyte);
+        // An app Android counted nothing for moved nothing.
+        expect(phone(apps: apps, usage: usage()).dataUsed(apps.last), 0);
+      });
+
+      test('an unused app with permissions gets both lines', () {
+        final found = ids(
+          phone(
+            apps: [
+              userApp('com.forgotten', uid: 10201, permissions: {camera: true}),
+            ],
+            usage: usage(wifi: {10201: 2 * megabyte}),
+          ),
+        );
+        expect(found, ['quietData:com.forgotten', 'unused:com.forgotten']);
+      });
+    });
 
     test(
       'switched-off apps, system apps and ZT Privacy itself are left out',

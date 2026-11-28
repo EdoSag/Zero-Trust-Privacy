@@ -17,6 +17,7 @@ enum Rule {
   accessibility(6, 12, aboutApp: true),
   deviceAdmin(5, 10, aboutApp: true),
   notificationAccess(5, 10, aboutApp: true),
+  hiddenApp(5, 10, aboutApp: true),
   backgroundLocation(4, 12, aboutApp: true),
   sms(4, 8, aboutApp: true),
   callLog(4, 8, aboutApp: true),
@@ -25,6 +26,7 @@ enum Rule {
   installsApps(2, 6, aboutApp: true),
   usageAccess(2, 6, aboutApp: true),
   trackerCode(2, 8, aboutApp: true),
+  quietData(2, 6, aboutApp: true),
   oldTarget(2, 6, aboutApp: true),
   notUpdated(1, 5, aboutApp: true),
   unused(1, 8, aboutApp: true);
@@ -52,7 +54,9 @@ class Finding {
 
   /// A value to show with it: the date of the security update, the Android
   /// version an app was built for, the number of days since an update, the
-  /// number of trackers whose code is in an app.
+  /// number of trackers whose code is in an app, what an app without an
+  /// icon holds ([StrongAccess] names with commas between them), the bytes
+  /// an unopened app moved.
   final String? detail;
 
   /// Stable between two reads of the phone, so "I'm fine with this" sticks.
@@ -66,4 +70,24 @@ class Finding {
 
   @override
   String toString() => 'Finding($id)';
+}
+
+/// The kinds of access that make an app without an icon worth a look, in
+/// the order they are named.
+enum StrongAccess {
+  accessibility,
+  deviceAdmin,
+  notificationAccess,
+  location,
+  microphone,
+  camera,
+  sms,
+  callLog;
+
+  /// The kinds named in a finding's [Finding.detail].
+  static List<StrongAccess> of(String? detail) => [
+    for (final name in (detail ?? '').split(','))
+      for (final access in values)
+        if (access.name == name) access,
+  ];
 }

@@ -158,6 +158,7 @@ extension RuleTexts on Rule {
     Rule.accessibility => l.ruleAccessibility,
     Rule.deviceAdmin => l.ruleDeviceAdmin,
     Rule.notificationAccess => l.ruleNotificationAccess,
+    Rule.hiddenApp => l.ruleHiddenApp,
     Rule.backgroundLocation => l.ruleBackgroundLocation,
     Rule.sms => l.ruleSms,
     Rule.callLog => l.ruleCallLog,
@@ -166,6 +167,7 @@ extension RuleTexts on Rule {
     Rule.installsApps => l.ruleInstallsApps,
     Rule.usageAccess => l.ruleUsageAccess,
     Rule.trackerCode => l.ruleTrackerCode,
+    Rule.quietData => l.ruleQuietData,
     Rule.oldTarget => l.ruleOldTarget,
     Rule.notUpdated => l.ruleNotUpdated,
     Rule.unused => l.ruleUnused,
@@ -184,6 +186,7 @@ extension RuleTexts on Rule {
     Rule.accessibility => l.whyAccessibility,
     Rule.deviceAdmin => l.whyDeviceAdmin,
     Rule.notificationAccess => l.whyNotificationAccess,
+    Rule.hiddenApp => l.whyHiddenApp,
     Rule.backgroundLocation => l.whyBackgroundLocation,
     Rule.sms => l.whySms,
     Rule.callLog => l.whyCallLog,
@@ -192,6 +195,7 @@ extension RuleTexts on Rule {
     Rule.installsApps => l.whyInstallsApps,
     Rule.usageAccess => l.whyUsageAccess,
     Rule.trackerCode => l.whyTrackerCode,
+    Rule.quietData => l.whyQuietData,
     Rule.oldTarget => l.whyOldTarget,
     Rule.notUpdated => l.whyNotUpdated,
     Rule.unused => l.whyUnused,
@@ -209,6 +213,7 @@ extension RuleTexts on Rule {
     Rule.accessibility => Icons.accessibility_new,
     Rule.deviceAdmin => Icons.admin_panel_settings_outlined,
     Rule.notificationAccess => Icons.notifications_active_outlined,
+    Rule.hiddenApp => Icons.visibility_off_outlined,
     Rule.backgroundLocation => Icons.share_location_outlined,
     Rule.sms => Icons.sms_outlined,
     Rule.callLog => Icons.call_outlined,
@@ -217,6 +222,7 @@ extension RuleTexts on Rule {
     Rule.installsApps => Icons.install_mobile_outlined,
     Rule.usageAccess => Icons.query_stats,
     Rule.trackerCode => Icons.radar,
+    Rule.quietData => Icons.swap_vert,
     Rule.oldTarget => Icons.history,
     Rule.notUpdated => Icons.update_disabled_outlined,
     Rule.unused => Icons.bedtime_outlined,
@@ -239,6 +245,8 @@ extension RuleTexts on Rule {
     Rule.overlay => Screens.overlay,
     Rule.usageAccess => Screens.usageAccess,
     Rule.deviceAdmin ||
+    Rule.hiddenApp ||
+    Rule.quietData ||
     Rule.backgroundLocation ||
     Rule.sms ||
     Rule.callLog ||
@@ -271,6 +279,10 @@ extension FindingTexts on Finding {
       Rule.accessibility => l.findingAccessibility(app),
       Rule.deviceAdmin => l.findingDeviceAdmin(app),
       Rule.notificationAccess => l.findingNotificationAccess(app),
+      Rule.hiddenApp => l.findingHiddenApp(
+        app,
+        StrongAccess.of(detail).map((access) => access.shortName(l)).join(', '),
+      ),
       Rule.backgroundLocation => l.findingBackgroundLocation(app),
       Rule.sms => l.findingSms(app),
       Rule.callLog => l.findingCallLog(app),
@@ -282,6 +294,10 @@ extension FindingTexts on Finding {
         app,
         int.tryParse(detail ?? '') ?? 1,
       ),
+      Rule.quietData => l.findingQuietData(
+        app,
+        dataText(int.tryParse(detail ?? '') ?? 0),
+      ),
       Rule.oldTarget => l.findingOldTarget(app, detail ?? '?'),
       Rule.notUpdated => l.findingNotUpdated(
         app,
@@ -290,6 +306,42 @@ extension FindingTexts on Finding {
       Rule.unused => l.findingUnused(app),
     };
   }
+}
+
+extension StrongAccessTexts on StrongAccess {
+  /// The access by a short name, for the middle of a sentence.
+  String shortName(AppL10n l) => switch (this) {
+    StrongAccess.accessibility => l.hiddenAccessibility,
+    StrongAccess.deviceAdmin => l.hiddenDeviceAdmin,
+    StrongAccess.notificationAccess => l.hiddenNotificationAccess,
+    StrongAccess.location => l.hiddenLocation,
+    StrongAccess.microphone => l.hiddenMicrophone,
+    StrongAccess.camera => l.hiddenCamera,
+    StrongAccess.sms => l.hiddenSms,
+    StrongAccess.callLog => l.hiddenCallLog,
+  };
+}
+
+/// An amount of data in the unit that fits it: "640 KB", "3.4 MB",
+/// "120 MB", "2.1 GB". Written the same way in both languages, and marked
+/// to read left to right inside a Hebrew sentence.
+String dataText(int bytes) {
+  // One place after the point below ten ("3.4 MB"), none from ten up.
+  String amount(double value, String unit) {
+    final tenths = (value * 10).round();
+    return tenths < 100
+        ? '${tenths ~/ 10}.${tenths % 10} $unit'
+        : '${value.round()} $unit';
+  }
+
+  final text = bytes < 1000
+      ? '$bytes B'
+      : bytes < 999500
+      ? '${(bytes / 1000).round()} KB'
+      : bytes < 999500000
+      ? amount(bytes / 1e6, 'MB')
+      : amount(bytes / 1e9, 'GB');
+  return '\u2066$text\u2069';
 }
 
 extension CheckTexts on CheckId {

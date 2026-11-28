@@ -83,6 +83,28 @@ class PhoneSnapshot {
   int? lastUsed(String package) =>
       lastUsedKnown ? (_lastUsed[package] ?? 0) : null;
 
+  late final Map<int, int> _appsByUid = () {
+    final count = <int, int>{};
+    for (final app in apps) {
+      count[app.uid] = (count[app.uid] ?? 0) + 1;
+    }
+    return count;
+  }();
+
+  /// The bytes the app sent and received in the last 90 days, over Wi-Fi
+  /// and mobile data together. Null without usage access, when Android
+  /// would not say, and for an app that shares its account on the phone
+  /// with another app: Android counts those together, and the number would
+  /// be put on the wrong one.
+  int? dataUsed(InstalledApp app) {
+    final report = usage;
+    if (report == null || !report.granted) return null;
+    if (!report.wifi.ok && !report.mobile.ok) return null;
+    if (app.uid < 0 || (_appsByUid[app.uid] ?? 0) != 1) return null;
+    return (report.wifi.bytesByUid[app.uid] ?? 0) +
+        (report.mobile.bytesByUid[app.uid] ?? 0);
+  }
+
   /// The apps named in one of Android's lists. A list names a part of an
   /// app (`com.app/.Service`); only the app matters here.
   Set<String> listed(String list) => {

@@ -265,7 +265,7 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get usageCardBody =>
-      'אחרי הפעלת \"גישה לנתוני שימוש\" עבור ZT Privacy, האפליקציה תצביע על אפליקציות שלא נפתחו 90 יום ועדיין מחזיקות הרשאות. המידע נשאר בטלפון.';
+      'אחרי הפעלת \"גישה לנתוני שימוש\" עבור ZT Privacy, האפליקציה תצביע על אפליקציות שלא נפתחו 90 יום ועדיין מחזיקות הרשאות או עדיין שולחות ומקבלות נתונים. המידע נשאר בטלפון.';
 
   @override
   String get usageCardButton => 'פתיחת גישה לנתוני שימוש';
@@ -758,6 +758,65 @@ class AppL10nHe extends AppL10n {
   @override
   String get whyUnused =>
       'האפליקציה לא נפתחה 90 יום, והיא עדיין מחזיקה הרשאות. כדאי להסיר אותה או לבטל את ההרשאות.';
+
+  @override
+  String get ruleHiddenApp => 'אפליקציות בלי סמל עם גישה רחבה';
+
+  @override
+  String findingHiddenApp(String app, String access) {
+    return 'ל-$app אין סמל שפותח אותה, והיא מחזיקה: $access';
+  }
+
+  @override
+  String get whyHiddenApp =>
+      'אי אפשר לפתוח את האפליקציה הזאת מרשימת האפליקציות, ולכן קל לשכוח שהיא בטלפון, והיא מחזיקה גישה שמלמדת אותה הרבה על מי שמשתמש בטלפון. לחלק מהאפליקציות יש לזה סיבה טובה: חלק מאפליקציה אחרת, או שירות שהוגדר בכוונה. אם לא ברור מה היא או מי התקין אותה, כדאי לפתוח אותה בהגדרות, ואז להסיר אותה או לבטל את הגישה. אפליקציה שכיבתה את הסמל של עצמה עדיין יכולה להופיע ברשימת האפליקציות, אבל הסמל הזה פותח את ההגדרות ולא את האפליקציה.';
+
+  @override
+  String get hiddenAccessibility => 'שירות נגישות';
+
+  @override
+  String get hiddenDeviceAdmin => 'ניהול המכשיר';
+
+  @override
+  String get hiddenNotificationAccess => 'גישה להתראות';
+
+  @override
+  String get hiddenLocation => 'מיקום';
+
+  @override
+  String get hiddenMicrophone => 'מיקרופון';
+
+  @override
+  String get hiddenCamera => 'מצלמה';
+
+  @override
+  String get hiddenSms => 'הודעות טקסט';
+
+  @override
+  String get hiddenCallLog => 'יומן שיחות';
+
+  @override
+  String get ruleQuietData => 'אפליקציות שלא נפתחו ועדיין משתמשות בנתונים';
+
+  @override
+  String findingQuietData(String app, String amount) {
+    return '$app לא נפתחה 90 יום, ובכל זאת שלחה וקיבלה $amount';
+  }
+
+  @override
+  String get whyQuietData =>
+      'האפליקציה לא נפתחה 90 יום, ובכל זאת בזמן הזה היא שלחה או קיבלה נתונים ב-Wi-Fi או בנתונים סלולריים. Android לא אומר מה נשלח ולאן. יש אפליקציות שעובדות בלי שפותחים אותן, כמו ווידג\'ט, גיבוי או אפליקציה שמסנכרנת שעון. אם היא כבר לא בשימוש, כדאי להסיר אותה. אם רוצים להשאיר אותה, בדף שלה בהגדרות רואים את השימוש שלה בנתונים ואפשר לכבות שם נתונים ברקע.';
+
+  @override
+  String get appNoIcon => 'אין לה סמל משלה ברשימת האפליקציות';
+
+  @override
+  String appDataUsed(String amount) {
+    return 'שלחה וקיבלה $amount ב-90 הימים האחרונים';
+  }
+
+  @override
+  String get appNoDataUsed => 'Android לא ספר לה נתונים ב-90 הימים האחרונים';
 
   @override
   String get checkScreenLock => 'נעילת מסך';

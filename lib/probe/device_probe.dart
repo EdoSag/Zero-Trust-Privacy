@@ -18,6 +18,7 @@ class InstalledApp {
     required this.granted,
     required this.internetGranted,
     required this.otherSensorsGranted,
+    this.hasIcon,
   });
 
   factory InstalledApp.fromMap(Map<Object?, Object?> map) => InstalledApp(
@@ -36,6 +37,7 @@ class InstalledApp {
     granted: (map['granted'] as List?)?.cast<bool>() ?? const [],
     internetGranted: map['internetGranted'] as bool? ?? false,
     otherSensorsGranted: map['otherSensorsGranted'] as bool? ?? false,
+    hasIcon: map['hasIcon'] as bool?,
   );
 
   final String package;
@@ -62,6 +64,12 @@ class InstalledApp {
 
   final bool internetGranted;
   final bool otherSensorsGranted;
+
+  /// Whether the app has an icon of its own in the app list, one that opens
+  /// it. Null when Android did not say. An app that switched its own icon
+  /// off counts as having none: since Android 10 the app list still shows
+  /// an icon for it, but that one opens the app's page in Settings.
+  final bool? hasIcon;
 
   /// The app's APK files: the base file and any splits.
   List<String> get apkPaths => [

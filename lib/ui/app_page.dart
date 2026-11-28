@@ -40,6 +40,7 @@ class AppPage extends ConsumerWidget {
     final name = app.label.isEmpty ? app.package : app.label;
     final installer = app.installer;
     final lastUsed = phone.lastUsed(package);
+    final dataUsed = phone.dataUsed(app);
     final findings = report.forApp(package);
     final scan = report.trackers?.scanOf(app);
     final trackers = report.trackers?.of(app);
@@ -106,6 +107,15 @@ class AppPage extends ConsumerWidget {
                 : l.appNotUsed,
             key: const Key('app-last-used'),
           ),
+          if (dataUsed != null)
+            Paragraph(
+              dataUsed > 0
+                  ? l.appDataUsed(dataText(dataUsed))
+                  : l.appNoDataUsed,
+              key: const Key('app-data'),
+            ),
+          if (app.hasIcon == false)
+            Paragraph(l.appNoIcon, key: const Key('app-no-icon')),
           SectionTitle(l.appFindingsTitle),
           if (findings.isEmpty) Paragraph(l.appNoFindings),
           for (final finding in findings)

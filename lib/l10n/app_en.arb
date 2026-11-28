@@ -221,7 +221,7 @@
     }
   },
   "usageCardTitle": "See which apps you no longer use",
-  "usageCardBody": "Switch on Usage access for ZT Privacy, and it can point out apps you have not opened for 90 days that still hold permissions. This stays on the phone.",
+  "usageCardBody": "Switch on Usage access for ZT Privacy, and it can point out apps you have not opened for 90 days that still hold permissions or still send and receive data. This stays on the phone.",
   "usageCardButton": "Open Usage access",
   "readFailed": "The phone could not be read: {error}",
   "@readFailed": {
@@ -567,6 +567,50 @@
     }
   },
   "whyUnused": "You have not opened this app for 90 days, and it still holds permissions. Remove it, or take the permissions away.",
+  "ruleHiddenApp": "Apps with no icon and strong access",
+  "findingHiddenApp": "{app} has no icon to open it and holds: {access}",
+  "@findingHiddenApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "access": {
+        "type": "String"
+      }
+    }
+  },
+  "whyHiddenApp": "This app cannot be opened from the app list, so it is easy to forget that it is on the phone, and it holds access that tells it a lot about you. Some apps are like this for a good reason: a part of another app, or a service you set up yourself. If you do not know what it is or who put it there, open it in Settings, then remove it or take the access away. An app that switched its own icon off can still show one in the app list, but that icon opens Settings and not the app.",
+  "hiddenAccessibility": "accessibility service",
+  "hiddenDeviceAdmin": "device admin",
+  "hiddenNotificationAccess": "notification access",
+  "hiddenLocation": "location",
+  "hiddenMicrophone": "microphone",
+  "hiddenCamera": "camera",
+  "hiddenSms": "text messages",
+  "hiddenCallLog": "call log",
+  "ruleQuietData": "Unopened apps that still use data",
+  "findingQuietData": "{app} was not opened for 90 days and still sent and received {amount}",
+  "@findingQuietData": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whyQuietData": "You have not opened this app for 90 days, yet in that time it sent or received data over Wi-Fi or mobile data. Android does not say what was sent or to whom. Some apps do their work without being opened, such as a widget, a backup or an app that syncs a watch. If you no longer use this one, remove it. If you want to keep it, its page in Settings shows its data use and lets you switch off background data.",
+  "appNoIcon": "Has no icon of its own in the app list",
+  "appDataUsed": "Sent and received {amount} in the last 90 days",
+  "@appDataUsed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "appNoDataUsed": "Android counted no data for it in the last 90 days",
   "checkScreenLock": "Screen lock",
   "checkEncryption": "Storage encryption",
   "checkWhyEncryption": "Everything stored on the phone is encrypted, and opens only with your screen lock.",
