@@ -231,7 +231,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get phoneOnlyNote =>
-      'Everything here is read on this phone and stays on it.';
+      'What ZT Privacy reads about this phone stays on this phone.';
 
   @override
   String get fixNext => 'Fix next';
@@ -1112,5 +1112,316 @@ class AppL10nEn extends AppL10n {
   @override
   String changeAppGone(String app) {
     return '$app is no longer on this phone.';
+  }
+
+  @override
+  String get breachTile => 'Breach watch';
+
+  @override
+  String get breachTileStart => 'See whether services you use were breached';
+
+  @override
+  String get breachTileNoServices => 'Pick the services you use';
+
+  @override
+  String breachTileOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count breaches to deal with',
+      one: '1 breach to deal with',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breachTileClear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nothing to deal with in $count services',
+      one: 'Nothing to deal with in 1 service',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breachIntro =>
+      'A breach is when a service loses its users\' data to someone who should not have it. Pick the services you use, and ZT Privacy tells you which of them were breached, what leaked and what to do about it.';
+
+  @override
+  String get breachStartExplain =>
+      'For this, ZT Privacy downloads the public list of known breaches from Have I Been Pwned. It is the same list for everyone. Nothing about you or the services you pick is sent: the comparison happens on this phone.';
+
+  @override
+  String get breachDownload => 'Download the list';
+
+  @override
+  String get breachDownloading => 'Asking Have I Been Pwned…';
+
+  @override
+  String breachDownloadFailed(String reason) {
+    return 'The list could not be downloaded ($reason). Check the connection and try again.';
+  }
+
+  @override
+  String breachRefreshFailed(String reason, String date) {
+    return 'Could not look for new breaches ($reason). This is the list of $date.';
+  }
+
+  @override
+  String get breachRefresh => 'Look for new breaches';
+
+  @override
+  String get breachOpenTitle => 'To deal with';
+
+  @override
+  String get breachNoServices => 'You have not picked any services yet.';
+
+  @override
+  String get breachNothingOpen =>
+      'Nothing to deal with: no known breach of your services is left open.';
+
+  @override
+  String breachLeaked(String what) {
+    return 'Leaked: $what';
+  }
+
+  @override
+  String get breachServicesTitle => 'Services you use';
+
+  @override
+  String breachServiceHandled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count known breaches, all dealt with',
+      one: '1 known breach, dealt with',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breachServiceNone => 'No known breach';
+
+  @override
+  String get breachAddServices => 'Add services';
+
+  @override
+  String get breachMoreTitle => 'Also here';
+
+  @override
+  String get passwordCheckTile => 'Check a password';
+
+  @override
+  String get passwordCheckTileSub =>
+      'See whether a password shows up in known breaches';
+
+  @override
+  String breachCredit(int count, String date) {
+    return 'Breach data: Have I Been Pwned, under the Creative Commons Attribution 4.0 licence. $count breaches, list of $date.';
+  }
+
+  @override
+  String get breachSourceLink => 'Open haveibeenpwned.com';
+
+  @override
+  String get breachUpToDate => 'The list is up to date.';
+
+  @override
+  String get serviceBreachesTitle => 'Known breaches';
+
+  @override
+  String serviceNoBreaches(String name) {
+    return 'No breach of $name is known. ZT Privacy looks for new breaches when you open it, once a day at most, and shows one here when it is added to the list.';
+  }
+
+  @override
+  String get serviceHandleAll => 'I dealt with all of these';
+
+  @override
+  String get serviceRemove => 'Stop watching';
+
+  @override
+  String serviceRemoved(String name) {
+    return '$name is no longer watched.';
+  }
+
+  @override
+  String get breachStateOpen => 'To deal with';
+
+  @override
+  String get breachStateHandled => 'Dealt with';
+
+  @override
+  String breachHappened(String date) {
+    return 'Happened: $date';
+  }
+
+  @override
+  String breachAddedOn(String date) {
+    return 'Known since: $date';
+  }
+
+  @override
+  String breachAccounts(String count) {
+    return 'Accounts in it: $count';
+  }
+
+  @override
+  String get breachLeakedTitle => 'What leaked';
+
+  @override
+  String get breachUnverified =>
+      'Nobody could confirm that this breach is real.';
+
+  @override
+  String get breachFabricated => 'Part of this data was made up.';
+
+  @override
+  String get breachAdviceTitle => 'What to do';
+
+  @override
+  String advicePassword(String service) {
+    return 'Change your password at $service. If you used the same password anywhere else, change it there too.';
+  }
+
+  @override
+  String adviceSecondStep(String service) {
+    return 'Turn on a second step for signing in (two-factor) where $service offers it.';
+  }
+
+  @override
+  String adviceEmail(String service) {
+    return 'Expect more spam and fake emails that mention $service. Do not follow links in them.';
+  }
+
+  @override
+  String get advicePhone =>
+      'Expect scam calls and text messages. A caller who knows your details is not proof of who they are.';
+
+  @override
+  String get adviceMoney =>
+      'Watch your bank and card statements. Ask your bank for a new card if anything looks wrong.';
+
+  @override
+  String get adviceQuestions =>
+      'Change your security questions, here and wherever you gave the same answers.';
+
+  @override
+  String get adviceIdentity =>
+      'Be careful with anyone who knows these details and says they are a company or an authority.';
+
+  @override
+  String adviceUnused(String service) {
+    return 'If you no longer use $service, ask them to delete your account.';
+  }
+
+  @override
+  String get breachAboutTitle => 'About this breach';
+
+  @override
+  String get breachEnglishOnly =>
+      'The description comes from Have I Been Pwned, in English.';
+
+  @override
+  String get breachHandle => 'I dealt with this';
+
+  @override
+  String get breachUnhandle => 'Not dealt with yet';
+
+  @override
+  String get breachDisclosure => 'Open the service\'s own notice';
+
+  @override
+  String get breachSourceNote => 'Source: Have I Been Pwned';
+
+  @override
+  String get breachGone => 'This breach is no longer in the list.';
+
+  @override
+  String get pickerSearch => 'Search by name or site';
+
+  @override
+  String get pickerIntro =>
+      'These are the services with a known breach. To watch a service that is not listed, type its site, for example example.com.';
+
+  @override
+  String pickerBreaches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count known breaches',
+      one: '1 known breach',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pickerWatching => 'Watching';
+
+  @override
+  String pickerCustom(String site) {
+    return 'Watch $site';
+  }
+
+  @override
+  String get pickerCustomSub =>
+      'No known breach yet. You will see it here if one is added.';
+
+  @override
+  String get pickerNothing =>
+      'No service with a known breach matches. Type a full site name, like example.com, to watch it anyway.';
+
+  @override
+  String pickerAdded(String name) {
+    return '$name added.';
+  }
+
+  @override
+  String get passwordIntro =>
+      'Type a password to see whether it shows up in known breaches. A password that leaked once is among the first that anyone breaking into accounts will try.';
+
+  @override
+  String get passwordHow =>
+      'The password does not leave this phone. ZT Privacy scrambles it here and sends only the first five characters of the scrambled form to Have I Been Pwned, which answers with about a thousand possible matches. The comparison happens on this phone, and nothing is kept.';
+
+  @override
+  String get passwordField => 'Password';
+
+  @override
+  String get passwordShow => 'Show the password';
+
+  @override
+  String get passwordHide => 'Hide the password';
+
+  @override
+  String get passwordCheck => 'Check';
+
+  @override
+  String passwordFound(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This password was seen $shown times in known breaches.',
+      one: 'This password was seen once in known breaches.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get passwordFoundAdvice =>
+      'Do not use it. If you use it anywhere, change it there.';
+
+  @override
+  String get passwordNotFound => 'This password is not in the known breaches.';
+
+  @override
+  String get passwordNotFoundNote =>
+      'That does not make it a strong password. Long, and different for every service, is what counts.';
+
+  @override
+  String passwordFailed(String reason) {
+    return 'The check could not be done ($reason). Check the connection and try again.';
   }
 }

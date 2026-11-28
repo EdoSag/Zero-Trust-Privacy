@@ -230,7 +230,8 @@ class AppL10nHe extends AppL10n {
   String get scoreExplain => 'איך הציון מחושב';
 
   @override
-  String get phoneOnlyNote => 'כל מה שכאן נקרא בטלפון הזה ונשאר בו.';
+  String get phoneOnlyNote =>
+      'מה ש-ZT Privacy קורא על הטלפון הזה נשאר בטלפון הזה.';
 
   @override
   String get fixNext => 'מה לתקן קודם';
@@ -1106,5 +1107,313 @@ class AppL10nHe extends AppL10n {
   @override
   String changeAppGone(String app) {
     return '$app כבר לא בטלפון הזה.';
+  }
+
+  @override
+  String get breachTile => 'מעקב דליפות';
+
+  @override
+  String get breachTileStart => 'לבדוק אם שירותים שבשימושך נפרצו';
+
+  @override
+  String get breachTileNoServices => 'לבחור את השירותים שבשימושך';
+
+  @override
+  String breachTileOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count דליפות לטיפול',
+      one: 'דליפה אחת לטיפול',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breachTileClear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'אין מה לטפל ב-$count שירותים',
+      one: 'אין מה לטפל בשירות אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breachIntro =>
+      'דליפה היא מצב שבו מידע של משתמשי שירות מגיע למי שלא אמור לקבל אותו. בחירת השירותים שבשימושך מאפשרת ל-ZT Privacy לומר אילו מהם נפרצו, מה דלף ומה כדאי לעשות.';
+
+  @override
+  String get breachStartExplain =>
+      'לשם כך ZT Privacy מוריד את הרשימה הציבורית של דליפות ידועות מ-Have I Been Pwned. זו אותה רשימה לכולם. שום דבר עליך או על השירותים שבחרת לא נשלח: ההשוואה נעשית בטלפון הזה.';
+
+  @override
+  String get breachDownload => 'הורדת הרשימה';
+
+  @override
+  String get breachDownloading => 'פונה ל-Have I Been Pwned…';
+
+  @override
+  String breachDownloadFailed(String reason) {
+    return 'לא ניתן היה להוריד את הרשימה ($reason). כדאי לבדוק את החיבור ולנסות שוב.';
+  }
+
+  @override
+  String breachRefreshFailed(String reason, String date) {
+    return 'לא ניתן היה לחפש דליפות חדשות ($reason). זו הרשימה מתאריך $date.';
+  }
+
+  @override
+  String get breachRefresh => 'חיפוש דליפות חדשות';
+
+  @override
+  String get breachOpenTitle => 'לטיפול';
+
+  @override
+  String get breachNoServices => 'עדיין לא נבחרו שירותים.';
+
+  @override
+  String get breachNothingOpen =>
+      'אין מה לטפל: לא נשארה דליפה ידועה פתוחה בשירותים שלך.';
+
+  @override
+  String breachLeaked(String what) {
+    return 'דלף: $what';
+  }
+
+  @override
+  String get breachServicesTitle => 'שירותים שבשימושך';
+
+  @override
+  String breachServiceHandled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count דליפות ידועות, כולן טופלו',
+      one: 'דליפה ידועה אחת, טופלה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breachServiceNone => 'אין דליפה ידועה';
+
+  @override
+  String get breachAddServices => 'הוספת שירותים';
+
+  @override
+  String get breachMoreTitle => 'עוד כאן';
+
+  @override
+  String get passwordCheckTile => 'בדיקת סיסמה';
+
+  @override
+  String get passwordCheckTileSub => 'לבדוק אם סיסמה מופיעה בדליפות ידועות';
+
+  @override
+  String breachCredit(int count, String date) {
+    return 'נתוני הדליפות: Have I Been Pwned, ברישיון Creative Commons Attribution 4.0. $count דליפות, רשימה מתאריך $date.';
+  }
+
+  @override
+  String get breachSourceLink => 'פתיחת haveibeenpwned.com';
+
+  @override
+  String get breachUpToDate => 'הרשימה מעודכנת.';
+
+  @override
+  String get serviceBreachesTitle => 'דליפות ידועות';
+
+  @override
+  String serviceNoBreaches(String name) {
+    return 'לא ידועה דליפה של $name. ZT Privacy מחפש דליפות חדשות כשפותחים אותו, לכל היותר פעם ביום, ומציג כאן דליפה כשהיא מתווספת לרשימה.';
+  }
+
+  @override
+  String get serviceHandleAll => 'טיפלתי בכולן';
+
+  @override
+  String get serviceRemove => 'הפסקת המעקב';
+
+  @override
+  String serviceRemoved(String name) {
+    return '$name כבר לא במעקב.';
+  }
+
+  @override
+  String get breachStateOpen => 'לטיפול';
+
+  @override
+  String get breachStateHandled => 'טופלה';
+
+  @override
+  String breachHappened(String date) {
+    return 'קרתה: $date';
+  }
+
+  @override
+  String breachAddedOn(String date) {
+    return 'ידועה מאז: $date';
+  }
+
+  @override
+  String breachAccounts(String count) {
+    return 'חשבונות בדליפה: $count';
+  }
+
+  @override
+  String get breachLeakedTitle => 'מה דלף';
+
+  @override
+  String get breachUnverified => 'אף אחד לא הצליח לאשר שהדליפה הזאת אמיתית.';
+
+  @override
+  String get breachFabricated => 'חלק מהמידע הזה מפוברק.';
+
+  @override
+  String get breachAdviceTitle => 'מה לעשות';
+
+  @override
+  String advicePassword(String service) {
+    return 'כדאי להחליף את הסיסמה ב-$service. אם אותה סיסמה שימשה אותך במקום אחר, כדאי להחליף אותה גם שם.';
+  }
+
+  @override
+  String adviceSecondStep(String service) {
+    return 'כדאי להפעיל שלב נוסף בכניסה (אימות דו-שלבי) אם $service מציע זאת.';
+  }
+
+  @override
+  String adviceEmail(String service) {
+    return 'צפויים יותר דואר זבל והודעות מזויפות שמזכירות את $service. לא כדאי ללחוץ על קישורים בהן.';
+  }
+
+  @override
+  String get advicePhone =>
+      'צפויות שיחות והודעות הונאה. מי שמתקשר ויודע את הפרטים שלך עדיין לא הוכיח מי הוא.';
+
+  @override
+  String get adviceMoney =>
+      'כדאי לעקוב אחרי פירוט החשבון והכרטיס. אם משהו נראה לא תקין, כדאי לבקש מהבנק כרטיס חדש.';
+
+  @override
+  String get adviceQuestions =>
+      'כדאי להחליף את שאלות האבטחה, כאן ובכל מקום שבו ניתנו אותן תשובות.';
+
+  @override
+  String get adviceIdentity =>
+      'כדאי להיזהר ממי שיודע את הפרטים האלה ומציג את עצמו כחברה או כרשות.';
+
+  @override
+  String adviceUnused(String service) {
+    return 'אם $service כבר לא בשימושך, אפשר לבקש מהם למחוק את החשבון.';
+  }
+
+  @override
+  String get breachAboutTitle => 'על הדליפה הזאת';
+
+  @override
+  String get breachEnglishOnly => 'התיאור מגיע מ-Have I Been Pwned, באנגלית.';
+
+  @override
+  String get breachHandle => 'טיפלתי בזה';
+
+  @override
+  String get breachUnhandle => 'עדיין לא טופל';
+
+  @override
+  String get breachDisclosure => 'פתיחת ההודעה של השירות עצמו';
+
+  @override
+  String get breachSourceNote => 'מקור: Have I Been Pwned';
+
+  @override
+  String get breachGone => 'הדליפה הזאת כבר לא ברשימה.';
+
+  @override
+  String get pickerSearch => 'חיפוש לפי שם או אתר';
+
+  @override
+  String get pickerIntro =>
+      'אלה השירותים שיש להם דליפה ידועה. כדי לעקוב אחרי שירות שלא מופיע כאן, אפשר להקליד את כתובת האתר שלו, למשל example.com.';
+
+  @override
+  String pickerBreaches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count דליפות ידועות',
+      one: 'דליפה ידועה אחת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pickerWatching => 'במעקב';
+
+  @override
+  String pickerCustom(String site) {
+    return 'מעקב אחרי $site';
+  }
+
+  @override
+  String get pickerCustomSub =>
+      'אין עדיין דליפה ידועה. אם תתווסף אחת, היא תופיע כאן.';
+
+  @override
+  String get pickerNothing =>
+      'אין שירות עם דליפה ידועה שמתאים לחיפוש. אפשר להקליד כתובת אתר מלאה, כמו example.com, כדי לעקוב אחריו בכל זאת.';
+
+  @override
+  String pickerAdded(String name) {
+    return '$name נוסף.';
+  }
+
+  @override
+  String get passwordIntro =>
+      'אפשר להקליד סיסמה כדי לראות אם היא מופיעה בדליפות ידועות. סיסמה שדלפה פעם היא מהראשונות שינסה מי שפורץ לחשבונות.';
+
+  @override
+  String get passwordHow =>
+      'הסיסמה לא יוצאת מהטלפון הזה. ZT Privacy מערבל אותה כאן ושולח ל-Have I Been Pwned רק את חמשת התווים הראשונים של הצורה המעורבלת, ומקבל בחזרה כאלף התאמות אפשריות. ההשוואה נעשית בטלפון הזה, ושום דבר לא נשמר.';
+
+  @override
+  String get passwordField => 'סיסמה';
+
+  @override
+  String get passwordShow => 'הצגת הסיסמה';
+
+  @override
+  String get passwordHide => 'הסתרת הסיסמה';
+
+  @override
+  String get passwordCheck => 'בדיקה';
+
+  @override
+  String passwordFound(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'הסיסמה הזאת נראתה $shown פעמים בדליפות ידועות.',
+      one: 'הסיסמה הזאת נראתה פעם אחת בדליפות ידועות.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get passwordFoundAdvice =>
+      'לא כדאי להשתמש בה. אם היא בשימוש במקום כלשהו, כדאי להחליף אותה שם.';
+
+  @override
+  String get passwordNotFound => 'הסיסמה הזאת לא נמצאת בדליפות הידועות.';
+
+  @override
+  String get passwordNotFoundNote =>
+      'זה עדיין לא אומר שהיא חזקה. מה שחשוב: ארוכה, ושונה בכל שירות.';
+
+  @override
+  String passwordFailed(String reason) {
+    return 'לא ניתן היה לבצע את הבדיקה ($reason). כדאי לבדוק את החיבור ולנסות שוב.';
   }
 }
