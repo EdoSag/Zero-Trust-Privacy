@@ -47,18 +47,21 @@ class _ServicePickerPageState extends ConsumerState<ServicePickerPage> {
     final watching = {for (final service in watch.services) service.domain};
     final all = watch.list?.services ?? const <BreachedService>[];
     final query = _query.trim().toLowerCase();
+    // What was typed, read as a site: an address pasted whole
+    // ("https://www.example.com/") finds its service too.
+    final typed = normalDomain(_query);
     final shown = query.isEmpty
         ? all
         : [
             for (final service in all)
               if (service.name.toLowerCase().contains(query) ||
-                  service.domain.contains(query))
+                  service.domain.contains(query) ||
+                  (typed != null && sameService(typed, service.domain)))
                 service,
           ];
     // A site typed in full that the list does not have can be watched too.
     // Not while the letters so far are the start of a site the list has:
     // "example.c" is on its way to "example.com".
-    final typed = normalDomain(_query);
     final custom =
         typed != null &&
             !watching.contains(typed) &&

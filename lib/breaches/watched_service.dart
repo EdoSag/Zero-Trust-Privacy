@@ -63,6 +63,15 @@ class WatchedService {
     'handled': handled.toList()..sort(),
   };
 
+  /// The same service with the same marks.
+  bool sameAs(WatchedService other) =>
+      id == other.id &&
+      domain == other.domain &&
+      name == other.name &&
+      addedAt == other.addedAt &&
+      handled.length == other.handled.length &&
+      handled.containsAll(other.handled);
+
   WatchedService withHandled(Set<String> handled) => WatchedService(
     id: id,
     domain: domain,
@@ -155,11 +164,24 @@ final watchControllerProvider = Provider<WatchController>((ref) {
 /// Changes what is watched. A change to a service is written whole, on top
 /// of the one before it: two quick taps are two changes, never one lost.
 class WatchController {
-  WatchController(this._ref);
+  WatchController(this._ref) {
+    // Once the store reports a write back, the store is the one to build
+    // on again: it is also where a change made on another phone arrives.
+    _ref.listen(watchedServicesProvider, (_, next) {
+      for (final stored in next.value ?? const <WatchedService>[]) {
+        final written = _written[stored.id];
+        if (written != null && written.sameAs(stored)) {
+          _written.remove(stored.id);
+        }
+      }
+    });
+  }
+
   final Ref _ref;
 
-  /// What this controller last wrote, by id. The store reports a write a
-  /// moment later, so the next change builds on this.
+  /// What this controller wrote and the store has not reported back yet,
+  /// by id. The store reports a write a moment later, so until then the
+  /// next change builds on this.
   final _written = <String, WatchedService>{};
   final _removed = <String>{};
   Future<void> _last = Future.value();
@@ -171,8 +193,24 @@ class WatchController {
     return done;
   }
 
+  /// Remembers a write until the store reports it. A store that already
+  /// has reported it is not remembered: nothing would retire the copy, and
+  /// it would hide every later change from another phone.
+  void _wrote(WatchedService service) {
+    final stored = _ref.read(watchedServicesProvider).value ?? const [];
+    if (stored.any(service.sameAs)) {
+      _written.remove(service.id);
+    } else {
+      _written[service.id] = service;
+    }
+  }
+
   Future<List<WatchedService>> get _now async {
-    final stored = await _ref.read(watchedServicesProvider.future);
+    // Wait for the first reading, then take the store's list and what is
+    // still on its way to it in the same breath: between two awaits the
+    // store may report a write back, and it would be in neither.
+    final first = await _ref.read(watchedServicesProvider.future);
+    final stored = _ref.read(watchedServicesProvider).value ?? first;
     return [
       for (final service in stored)
         if (!_removed.contains(service.id)) _written[service.id] ?? service,
@@ -193,7 +231,7 @@ class WatchController {
           addedAt: now.millisecondsSinceEpoch,
         );
         await _ref.read(watchRepositoryProvider).save(service);
-        _written[service.id] = service;
+        _wrote(service);
       });
 
   Future<void> remove(WatchedService service) => _inTurn(() async {
@@ -209,11 +247,17 @@ class WatchController {
     bool handled,
   ) => _inTurn(() async {
     if (_removed.contains(service.id)) return;
-    final now = _written[service.id] ?? service;
+    // The newest copy there is: [service] is what the screen had when the
+    // button was pressed, and may be older than a change from another
+    // phone that has arrived since.
+    WatchedService now = service;
+    for (final known in await _now) {
+      if (known.id == service.id) now = known;
+    }
     final next = {...now.handled};
     handled ? next.addAll(breaches) : next.removeAll(breaches);
     final changed = now.withHandled(next);
     await _ref.read(watchRepositoryProvider).save(changed);
-    _written[service.id] = changed;
+    _wrote(changed);
   });
 }

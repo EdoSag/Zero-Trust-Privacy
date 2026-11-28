@@ -185,6 +185,9 @@ class MemoryWatch implements WatchRepository {
   final now = <String, WatchedService>{};
   Object? failure;
   int saves = 0;
+
+  /// A store that tells of a write before the write is done.
+  bool slow = false;
   final _changes = StreamController<List<WatchedService>>.broadcast();
 
   /// Puts [services] there as if they had been saved earlier.
@@ -217,6 +220,11 @@ class MemoryWatch implements WatchRepository {
     saves++;
     now[service.id] = service;
     _changes.add(now.values.toList());
+    if (slow) {
+      for (var i = 0; i < 5; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
   }
 
   @override

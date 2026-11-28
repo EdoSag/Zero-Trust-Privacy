@@ -671,6 +671,19 @@ void main() {
       await tester.enterText(byKey('picker-search'), 'zzz');
       await tester.pumpAndSettle();
       expect(textOf(tester, 'picker-nothing'), en.pickerNothing);
+
+      // An address pasted whole finds its service.
+      await tester.enterText(byKey('picker-search'), 'https://www.Adobe.com/');
+      await tester.pumpAndSettle();
+      expect(byKey('picker-adobe.com'), findsOneWidget);
+      expect(byKey('picker-linkedin.com'), findsNothing);
+      expect(byKey('picker-custom'), findsNothing);
+      expect(byKey('picker-nothing'), findsNothing);
+      // A part of a listed site finds the site, and can be watched alone.
+      await tester.enterText(byKey('picker-search'), 'forums.adobe.com');
+      await tester.pumpAndSettle();
+      expect(byKey('picker-adobe.com'), findsOneWidget);
+      expect(rowTexts(tester, 'picker-custom').first, 'Watch forums.adobe.com');
     });
 
     testWidgets('a site that is not in the list can be watched too', (

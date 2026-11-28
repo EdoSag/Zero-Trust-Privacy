@@ -135,6 +135,63 @@ void main() {
       expect((await watched()).single.handled, {'LinkedInScrape'});
     });
 
+    test(
+      'a mark made on another phone is kept by the next mark here',
+      () async {
+        await controller().add('linkedin.com', 'LinkedIn', now: added);
+        final onScreen = (await watched()).single;
+        await controller().setHandled(onScreen, ['LinkedIn'], true);
+        await watched();
+        // Another phone marks a second breach; the change syncs in.
+        final synced = (await watched()).single.withHandled({
+          'LinkedIn',
+          'LinkedInScrape',
+        });
+        repository.put([synced]);
+        await watched();
+
+        // A page that still holds the copy from before marks a third.
+        await controller().setHandled(onScreen, ['Third'], true);
+        expect((await watched()).single.handled, {
+          'LinkedIn',
+          'LinkedInScrape',
+          'Third',
+        });
+
+        // And a mark taken off on the other phone stays off.
+        repository.put([
+          synced.withHandled({'LinkedInScrape', 'Third'}),
+        ]);
+        await watched();
+        await controller().setHandled(onScreen, ['Fourth'], true);
+        expect((await watched()).single.handled, {
+          'LinkedInScrape',
+          'Third',
+          'Fourth',
+        });
+      },
+    );
+
+    test('a store that reports a write early hides no later change', () async {
+      repository.slow = true;
+      await controller().add('linkedin.com', 'LinkedIn', now: added);
+      final onScreen = (await watched()).single;
+      await controller().setHandled(onScreen, ['LinkedIn'], true);
+      repository.put([
+        (await watched()).single.withHandled({'LinkedIn', 'LinkedInScrape'}),
+      ]);
+      await watched();
+      await controller().setHandled(onScreen, ['Third'], true);
+      expect((await watched()).single.handled, {
+        'LinkedIn',
+        'LinkedInScrape',
+        'Third',
+      });
+      // Still once only, with the first write long reported.
+      await controller().add('linkedin.com', 'LinkedIn', now: added);
+      expect(await watched(), hasLength(1));
+    });
+
     test('a removed service can be added again, as new', () async {
       await controller().add('adobe.com', 'Adobe', now: added);
       final first = (await watched()).single;
