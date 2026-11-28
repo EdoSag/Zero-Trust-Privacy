@@ -125,6 +125,11 @@ void main() {
     }
 
     expect(report, contains('Apps Android showed: 4 (yours 3, system 1)'));
+    // The made-up phone does not say which apps have an icon.
+    expect(
+      report,
+      contains('Apps with no icon of their own: 0 (yours 0), not told: 4'),
+    );
     expect(report, contains('Your apps with a known installer: 2 of 3'));
     expect(report, contains('target below 30): 1'));
     // Holding / asking, the user's apps only.

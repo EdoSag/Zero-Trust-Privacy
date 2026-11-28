@@ -48,7 +48,9 @@ InstalledApp userApp(
   bool system = false,
   String? installer = 'org.example.store',
   int uid = 10100,
+  bool? hasIcon = true,
 }) => InstalledApp(
+  hasIcon: hasIcon,
   package: package,
   label: label,
   system: system,

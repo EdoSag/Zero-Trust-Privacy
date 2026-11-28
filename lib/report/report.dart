@@ -225,6 +225,12 @@ void _writeApps(
     )
     ..writeln('Switched off: ${apps.where((a) => !a.enabled).length}')
     ..writeln(
+      'Apps with no icon of their own: '
+      '${apps.where((a) => a.hasIcon == false).length} '
+      '(yours ${user.where((a) => a.hasIcon == false).length}), '
+      'not told: ${apps.where((a) => a.hasIcon == null).length}',
+    )
+    ..writeln(
       'Your apps with a known installer: '
       '${user.where((a) => a.installer != null).length} of ${user.length}',
     );

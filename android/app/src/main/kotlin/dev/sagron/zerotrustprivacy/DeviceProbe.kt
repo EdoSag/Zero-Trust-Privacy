@@ -54,10 +54,34 @@ class DeviceProbe(private val context: Context) {
             @Suppress("DEPRECATION")
             pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
         }
-        return packages.map { describe(it) }
+        val withIcon = packagesWithIcon()
+        return packages.map { describe(it, withIcon) }
     }
 
-    private fun describe(info: PackageInfo): Map<String, Any?> {
+    /**
+     * The apps that have an icon of their own in the app list: a screen that
+     * is switched on and filed under "launcher". Null when Android would not
+     * say, so that "not known" is never read as "has none".
+     *
+     * An app that switched its own icon off is not in the set. Since
+     * Android 10 the launcher still shows an icon for such an app, but it
+     * opens the app's page in Settings and not the app.
+     */
+    private fun packagesWithIcon(): Set<String>? = try {
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val found = if (Build.VERSION.SDK_INT >= 33) {
+            pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0L))
+        } else {
+            @Suppress("DEPRECATION")
+            pm.queryIntentActivities(intent, 0)
+        }
+        // This app has an icon; an answer without any is no answer.
+        found.mapNotNull { it.activityInfo?.packageName }.toSet().ifEmpty { null }
+    } catch (e: Exception) {
+        null
+    }
+
+    private fun describe(info: PackageInfo, withIcon: Set<String>?): Map<String, Any?> {
         val app: ApplicationInfo? = info.applicationInfo
         val requested: List<String> = info.requestedPermissions?.toList() ?: emptyList()
         val flags: IntArray? = info.requestedPermissionsFlags
@@ -84,6 +108,7 @@ class DeviceProbe(private val context: Context) {
             "splitDirs" to (app?.splitSourceDirs?.toList() ?: emptyList<String>()),
             "requested" to requested,
             "granted" to granted,
+            "hasIcon" to withIcon?.contains(info.packageName),
             // GrapheneOS can take the network away from an app (its Network
             // switch is the INTERNET permission made revocable) and has a
             // Sensors switch apps do not declare. Whether another app can see

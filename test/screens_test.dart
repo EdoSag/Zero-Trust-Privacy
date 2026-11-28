@@ -7,6 +7,7 @@ import 'package:zerotrust_privacy/ui/apps_page.dart';
 import 'package:zerotrust_privacy/ui/checklist_page.dart';
 import 'package:zerotrust_privacy/ui/privacy_home.dart';
 import 'package:zerotrust_privacy/ui/score_page.dart';
+import 'package:zerotrust_privacy/ui/texts.dart';
 import 'package:zerotrust_privacy/ui/widgets.dart';
 
 import 'support/app.dart';
@@ -575,6 +576,201 @@ void main() {
       expect(find.text('Apps that hold this'), findsOneWidget);
       expect(byKey('app-com.notes'), findsNothing);
       expect(find.text('No app of yours holds this.'), findsOneWidget);
+    });
+
+    group('an app with no icon, and one that moves data unopened', () {
+      const microphone = 'android.permission.RECORD_AUDIO';
+      setUp(() {
+        world.probe.installed = [
+          ...world.probe.installed,
+          userApp(
+            'com.helper',
+            'Helper',
+            permissions: {fineLocation: true, microphone: true},
+            uid: 10110,
+            hasIcon: false,
+          ),
+        ];
+        world.probe.usageReport = UsageReport(
+          granted: true,
+          apps: [
+            // Everything but Old Game was opened this week.
+            for (final package in const [
+              'com.maps',
+              'com.reader',
+              'com.files',
+              'com.notes',
+              'com.helper',
+            ])
+              AppUsage(
+                package: package,
+                lastUsed: daysAgo(2),
+                foregroundMs: 1000,
+              ),
+          ],
+          wifi: const DataUse(
+            ok: true,
+            bytesByUid: {10104: 3000000, 10110: 120000000},
+          ),
+          mobile: const DataUse(ok: true, bytesByUid: {10104: 400000}),
+        );
+      });
+
+      Future<void> openApp(
+        WidgetTester tester,
+        String package, {
+        Locale locale = const Locale('en'),
+      }) async {
+        await show(tester, const AppsPage(), world, locale: locale);
+        await tester.tap(find.byType(Tab).last);
+        await tester.pumpAndSettle();
+        await tester.tap(byKey('app-$package'));
+        await tester.pumpAndSettle();
+      }
+
+      String said(WidgetTester tester, String key) =>
+          tester.widget<Paragraph>(byKey(key)).text;
+
+      testWidgets('the app page says both, under when it was last used', (
+        tester,
+      ) async {
+        await openApp(tester, 'com.helper');
+        expect(said(tester, 'app-data'), contains('120 MB'));
+        expect(said(tester, 'app-data'), endsWith('in the last 90 days'));
+        expect(
+          said(tester, 'app-no-icon'),
+          'Has no icon of its own in the app list',
+        );
+        final lastUsed = tester.getRect(byKey('app-last-used'));
+        final data = tester.getRect(byKey('app-data'));
+        final noIcon = tester.getRect(byKey('app-no-icon'));
+        final finding = tester.getRect(byKey('finding-hiddenApp:com.helper'));
+        expect(data.top, greaterThanOrEqualTo(lastUsed.bottom));
+        expect(noIcon.top, greaterThanOrEqualTo(data.bottom));
+        expect(finding.top, greaterThan(noIcon.bottom));
+        // Opened this week: moving data is nothing to point out.
+        expect(byKey('finding-quietData:com.helper'), findsNothing);
+
+        await tester.tap(byKey('finding-hiddenApp:com.helper'));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<Text>(byKey('finding-title')).data,
+          'Helper has no icon to open it and holds: location, microphone',
+        );
+        expect(find.textContaining('takes 5 off the score'), findsOneWidget);
+        // Never a word that accuses.
+        expect(
+          find.textContaining(RegExp('spy|stalk', caseSensitive: false)),
+          findsNothing,
+        );
+        await tester.tap(byKey('finding-open'));
+        await tester.pumpAndSettle();
+        expect(world.probe.openedWith, [(Screens.appDetails, 'com.helper')]);
+      });
+
+      testWidgets('an app with an icon says nothing about icons', (
+        tester,
+      ) async {
+        await openApp(tester, 'com.game');
+        expect(byKey('app-no-icon'), findsNothing);
+        expect(said(tester, 'app-data'), contains('3.4 MB'));
+        await tester.tap(byKey('finding-quietData:com.game'));
+        await tester.pumpAndSettle();
+        final title = tester.widget<Text>(byKey('finding-title')).data!;
+        expect(title, startsWith('Old Game was not opened for 90 days'));
+        expect(title, contains('3.4 MB'));
+        expect(find.textContaining('takes 2 off the score'), findsOneWidget);
+        await tester.tap(byKey('finding-open'));
+        await tester.pumpAndSettle();
+        expect(world.probe.openedWith, [(Screens.appDetails, 'com.game')]);
+      });
+
+      testWidgets('an app Android counted no data for says so', (tester) async {
+        await openApp(tester, 'com.notes');
+        expect(
+          said(tester, 'app-data'),
+          'Android counted no data for it in the last 90 days',
+        );
+      });
+
+      testWidgets('without usage access there is no line about data', (
+        tester,
+      ) async {
+        world.probe.usageReport = const UsageReport(granted: false);
+        await openApp(tester, 'com.helper');
+        expect(byKey('app-data'), findsNothing);
+        // The icon does not need usage access.
+        expect(byKey('app-no-icon'), findsOneWidget);
+        expect(byKey('finding-hiddenApp:com.helper'), findsOneWidget);
+      });
+
+      testWidgets('both count in the score, and both read in Hebrew', (
+        tester,
+      ) async {
+        await show(tester, const PrivacyHome(), world, locale: hebrew);
+        // 22 as before, 5 for Helper and 2 for Old Game.
+        expect(tester.widget<Text>(byKey('home-score-value')).data, '71');
+        await tester.tap(byKey('home-see-all'));
+        await tester.pumpAndSettle();
+        await tester.tap(byKey('finding-hiddenApp:com.helper'));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<Text>(byKey('finding-title')).data,
+          'ל-Helper אין סמל שפותח אותה, והיא מחזיקה: מיקום, מיקרופון',
+        );
+        await tester.tap(find.byType(BackButton).last);
+        await tester.pumpAndSettle();
+        await tester.tap(byKey('finding-quietData:com.game'));
+        await tester.pumpAndSettle();
+        final title = tester.widget<Text>(byKey('finding-title')).data!;
+        expect(title, startsWith('Old Game לא נפתחה 90 יום'));
+        // The amount keeps its own direction inside the Hebrew line.
+        expect(title, contains('\u20663.4 MB\u2069'));
+      });
+
+      for (final locale in const [Locale('en'), hebrew]) {
+        testWidgets('fits a small phone with large text ($locale)', (
+          tester,
+        ) async {
+          tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          await show(
+            tester,
+            const AppsPage(),
+            world,
+            size: smallPhone,
+            locale: locale,
+          );
+          await tester.tap(find.byType(Tab).last);
+          await tester.pumpAndSettle();
+          await tester.tap(byKey('app-com.helper'));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          await tester.tap(byKey('finding-hiddenApp:com.helper'));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expectButtonsFit(tester, smallPhone.width, atLeast: 2);
+        });
+      }
+    });
+
+    test('an amount of data is written in the unit that fits it', () {
+      String plain(int bytes) =>
+          dataText(bytes).replaceAll(RegExp('[\u2066\u2069]'), '');
+      expect(plain(0), '0 B');
+      expect(plain(999), '999 B');
+      expect(plain(1000), '1 KB');
+      expect(plain(640400), '640 KB');
+      expect(plain(999499), '999 KB');
+      expect(plain(999500), '1.0 MB');
+      expect(plain(3400000), '3.4 MB');
+      expect(plain(9960000), '10 MB');
+      expect(plain(120000000), '120 MB');
+      expect(plain(999499999), '999 MB');
+      expect(plain(999500000), '1.0 GB');
+      expect(plain(2140000000), '2.1 GB');
+      expect(plain(64000000000), '64 GB');
+      expect(dataText(5), '\u20665 B\u2069');
     });
 
     testWidgets('one app without usage access says what is missing', (

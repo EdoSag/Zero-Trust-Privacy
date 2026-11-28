@@ -265,7 +265,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get usageCardBody =>
-      'Switch on Usage access for ZT Privacy, and it can point out apps you have not opened for 90 days that still hold permissions. This stays on the phone.';
+      'Switch on Usage access for ZT Privacy, and it can point out apps you have not opened for 90 days that still hold permissions or still send and receive data. This stays on the phone.';
 
   @override
   String get usageCardButton => 'Open Usage access';
@@ -759,6 +759,66 @@ class AppL10nEn extends AppL10n {
   @override
   String get whyUnused =>
       'You have not opened this app for 90 days, and it still holds permissions. Remove it, or take the permissions away.';
+
+  @override
+  String get ruleHiddenApp => 'Apps with no icon and strong access';
+
+  @override
+  String findingHiddenApp(String app, String access) {
+    return '$app has no icon to open it and holds: $access';
+  }
+
+  @override
+  String get whyHiddenApp =>
+      'This app cannot be opened from the app list, so it is easy to forget that it is on the phone, and it holds access that tells it a lot about you. Some apps are like this for a good reason: a part of another app, or a service you set up yourself. If you do not know what it is or who put it there, open it in Settings, then remove it or take the access away. An app that switched its own icon off can still show one in the app list, but that icon opens Settings and not the app.';
+
+  @override
+  String get hiddenAccessibility => 'accessibility service';
+
+  @override
+  String get hiddenDeviceAdmin => 'device admin';
+
+  @override
+  String get hiddenNotificationAccess => 'notification access';
+
+  @override
+  String get hiddenLocation => 'location';
+
+  @override
+  String get hiddenMicrophone => 'microphone';
+
+  @override
+  String get hiddenCamera => 'camera';
+
+  @override
+  String get hiddenSms => 'text messages';
+
+  @override
+  String get hiddenCallLog => 'call log';
+
+  @override
+  String get ruleQuietData => 'Unopened apps that still use data';
+
+  @override
+  String findingQuietData(String app, String amount) {
+    return '$app was not opened for 90 days and still sent and received $amount';
+  }
+
+  @override
+  String get whyQuietData =>
+      'You have not opened this app for 90 days, yet in that time it sent or received data over Wi-Fi or mobile data. Android does not say what was sent or to whom. Some apps do their work without being opened, such as a widget, a backup or an app that syncs a watch. If you no longer use this one, remove it. If you want to keep it, its page in Settings shows its data use and lets you switch off background data.';
+
+  @override
+  String get appNoIcon => 'Has no icon of its own in the app list';
+
+  @override
+  String appDataUsed(String amount) {
+    return 'Sent and received $amount in the last 90 days';
+  }
+
+  @override
+  String get appNoDataUsed =>
+      'Android counted no data for it in the last 90 days';
 
   @override
   String get checkScreenLock => 'Screen lock';

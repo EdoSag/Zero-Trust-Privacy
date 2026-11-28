@@ -508,7 +508,7 @@ abstract class AppL10n {
   /// No description provided for @usageCardBody.
   ///
   /// In en, this message translates to:
-  /// **'Switch on Usage access for ZT Privacy, and it can point out apps you have not opened for 90 days that still hold permissions. This stays on the phone.'**
+  /// **'Switch on Usage access for ZT Privacy, and it can point out apps you have not opened for 90 days that still hold permissions or still send and receive data. This stays on the phone.'**
   String get usageCardBody;
 
   /// No description provided for @usageCardButton.
@@ -1290,6 +1290,108 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'You have not opened this app for 90 days, and it still holds permissions. Remove it, or take the permissions away.'**
   String get whyUnused;
+
+  /// No description provided for @ruleHiddenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps with no icon and strong access'**
+  String get ruleHiddenApp;
+
+  /// No description provided for @findingHiddenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} has no icon to open it and holds: {access}'**
+  String findingHiddenApp(String app, String access);
+
+  /// No description provided for @whyHiddenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This app cannot be opened from the app list, so it is easy to forget that it is on the phone, and it holds access that tells it a lot about you. Some apps are like this for a good reason: a part of another app, or a service you set up yourself. If you do not know what it is or who put it there, open it in Settings, then remove it or take the access away. An app that switched its own icon off can still show one in the app list, but that icon opens Settings and not the app.'**
+  String get whyHiddenApp;
+
+  /// No description provided for @hiddenAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'accessibility service'**
+  String get hiddenAccessibility;
+
+  /// No description provided for @hiddenDeviceAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'device admin'**
+  String get hiddenDeviceAdmin;
+
+  /// No description provided for @hiddenNotificationAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'notification access'**
+  String get hiddenNotificationAccess;
+
+  /// No description provided for @hiddenLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'location'**
+  String get hiddenLocation;
+
+  /// No description provided for @hiddenMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'microphone'**
+  String get hiddenMicrophone;
+
+  /// No description provided for @hiddenCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'camera'**
+  String get hiddenCamera;
+
+  /// No description provided for @hiddenSms.
+  ///
+  /// In en, this message translates to:
+  /// **'text messages'**
+  String get hiddenSms;
+
+  /// No description provided for @hiddenCallLog.
+  ///
+  /// In en, this message translates to:
+  /// **'call log'**
+  String get hiddenCallLog;
+
+  /// No description provided for @ruleQuietData.
+  ///
+  /// In en, this message translates to:
+  /// **'Unopened apps that still use data'**
+  String get ruleQuietData;
+
+  /// No description provided for @findingQuietData.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} was not opened for 90 days and still sent and received {amount}'**
+  String findingQuietData(String app, String amount);
+
+  /// No description provided for @whyQuietData.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not opened this app for 90 days, yet in that time it sent or received data over Wi-Fi or mobile data. Android does not say what was sent or to whom. Some apps do their work without being opened, such as a widget, a backup or an app that syncs a watch. If you no longer use this one, remove it. If you want to keep it, its page in Settings shows its data use and lets you switch off background data.'**
+  String get whyQuietData;
+
+  /// No description provided for @appNoIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Has no icon of its own in the app list'**
+  String get appNoIcon;
+
+  /// No description provided for @appDataUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent and received {amount} in the last 90 days'**
+  String appDataUsed(String amount);
+
+  /// No description provided for @appNoDataUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Android counted no data for it in the last 90 days'**
+  String get appNoDataUsed;
 
   /// No description provided for @checkScreenLock.
   ///

@@ -58,6 +58,16 @@ The first part of the dashboard is here:
   password shows up in known breaches without the password leaving the
   phone.
 
+- **Apps with no icon, and apps that move data unopened**: an app that
+  cannot be opened from the app list and still holds strong access (an
+  accessibility service, device admin, notification access, location,
+  microphone, camera, text messages or the call log) is pointed out, in
+  plain words and with no verdict: many such apps are parts of other apps.
+  With Usage access on, so is an app that was not opened for 90 days and
+  still sent and received data in that time (1 MB or more), with the
+  amount. Android says how much, never what or to whom. An app's page
+  shows both facts.
+
 Still to come: a daily re-scan in the background with a notification, a
 check of an email address against breaches, and the state of the Zero-Trust
 account.

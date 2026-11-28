@@ -43,6 +43,18 @@ const permissionsToWatchFor = [
   usageAccessPermission,
 ];
 
+const _locationPermissions = [
+  'android.permission.ACCESS_FINE_LOCATION',
+  'android.permission.ACCESS_COARSE_LOCATION',
+  _backgroundLocation,
+];
+const _microphone = 'android.permission.RECORD_AUDIO';
+const _camera = 'android.permission.CAMERA';
+
+/// Less than this in 90 days is not worth a line: an app that checks for
+/// news once in a while moves a few kilobytes.
+const quietDataFloor = 1000 * 1000;
+
 const securityPatchMaxAge = Duration(days: 90);
 const unusedAfter = Duration(days: 90);
 const notUpdatedAfter = Duration(days: 730);
@@ -121,6 +133,7 @@ List<Finding> _appFindings(PhoneSnapshot phone, TrackerResults? trackers) {
     ...phone.listed('defaultBrowser'),
     ...phone.listed('defaultHome'),
   };
+  final vpnApps = phone.listed('vpnApps');
   final now = phone.takenAt.millisecondsSinceEpoch;
   final out = <Finding>[];
 
@@ -137,6 +150,29 @@ List<Finding> _appFindings(PhoneSnapshot phone, TrackerResults? trackers) {
     if (admins.contains(app.package)) out.add(finding(Rule.deviceAdmin));
     if (listeners.contains(app.package)) {
       out.add(finding(Rule.notificationAccess));
+    }
+    // An app that cannot be opened from the app list is easy to forget.
+    // Said only where Android answered, and only with access that tells
+    // the app a lot: most apps without an icon are parts of other apps.
+    if (app.hasIcon == false) {
+      final strong = [
+        if (accessibility.contains(app.package)) StrongAccess.accessibility,
+        if (admins.contains(app.package)) StrongAccess.deviceAdmin,
+        if (listeners.contains(app.package)) StrongAccess.notificationAccess,
+        if (_locationPermissions.any(app.holds)) StrongAccess.location,
+        if (app.holds(_microphone)) StrongAccess.microphone,
+        if (app.holds(_camera)) StrongAccess.camera,
+        if (app.holds(_readSms) || app.holds(_receiveSms)) StrongAccess.sms,
+        if (app.holds(_callLog)) StrongAccess.callLog,
+      ];
+      if (strong.isNotEmpty) {
+        out.add(
+          finding(
+            Rule.hiddenApp,
+            detail: strong.map((access) => access.name).join(','),
+          ),
+        );
+      }
     }
     if (app.holds(_backgroundLocation)) {
       out.add(finding(Rule.backgroundLocation));
@@ -182,10 +218,21 @@ List<Finding> _appFindings(PhoneSnapshot phone, TrackerResults? trackers) {
     final installedLongAgo =
         app.firstInstall > 0 &&
         now - app.firstInstall > unusedAfter.inMilliseconds;
-    if (lastUsed != null &&
+    final notOpened =
+        lastUsed != null &&
         installedLongAgo &&
         now - lastUsed > unusedAfter.inMilliseconds &&
-        !alwaysOn.contains(app.package) &&
+        !alwaysOn.contains(app.package);
+    // Not opened for 90 days, and still it sent or received data in that
+    // time. An app that carries other apps' traffic is left out.
+    final data = phone.dataUsed(app);
+    if (notOpened &&
+        data != null &&
+        data >= quietDataFloor &&
+        !vpnApps.contains(app.package)) {
+      out.add(finding(Rule.quietData, detail: '$data'));
+    }
+    if (notOpened &&
         (sensitivePermissions.any(app.holds) ||
             special(allFilesPermission) ||
             special(overlayPermission) ||
