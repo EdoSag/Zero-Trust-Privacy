@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,10 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 import 'package:zerotrust_privacy/app/privacy_config.dart';
+import 'package:zerotrust_privacy/breaches/breach.dart';
+import 'package:zerotrust_privacy/breaches/breach_providers.dart';
+import 'package:zerotrust_privacy/breaches/breach_store.dart';
+import 'package:zerotrust_privacy/breaches/watched_service.dart';
 import 'package:zerotrust_privacy/choices/choices.dart';
 import 'package:zerotrust_privacy/l10n/l10n.dart';
 import 'package:zerotrust_privacy/phone/phone_providers.dart';
@@ -15,6 +20,7 @@ import 'package:zerotrust_privacy/scan/tracker_scan.dart';
 import 'package:zerotrust_privacy/trackers/tracker_providers.dart';
 import 'package:zerotrust_privacy/ui/widgets.dart';
 
+import 'fake_breaches.dart';
 import 'fake_phone.dart';
 
 /// Logical sizes: a Pixel 10 Pro, and the smallest phone still in use.
@@ -177,6 +183,28 @@ class World {
   /// Web pages the app asked the browser to open.
   final links = <Uri>[];
 
+  /// Have I Been Pwned, the list as the phone kept it, and the services
+  /// the user watches.
+  final breaches = FakeBreachSource();
+  final breachStore = MemoryBreachStore();
+  final watch = MemoryWatch();
+
+  /// The time Breach watch goes by.
+  DateTime now = DateTime(2026, 11, 28, 12);
+
+  /// As if the list had been downloaded [age] ago and looked at again
+  /// [checked] ago (the same moment when left out).
+  void keepBreachList({Duration age = Duration.zero, Duration? checked}) {
+    final fetched = now.subtract(age).millisecondsSinceEpoch;
+    breachStore.kept = KeptBreaches(
+      body: jsonEncode(breaches.list),
+      fetchedAt: fetched,
+      checkedAt: checked == null
+          ? fetched
+          : now.subtract(checked).millisecondsSinceEpoch,
+    );
+  }
+
   /// Tracker names by package, for the [InstantScanner].
   Map<String, List<String>> get found => (scanner as InstantScanner).found;
 
@@ -189,6 +217,12 @@ class World {
     trackerScannerProvider.overrideWithValue(scanner),
     // No vault in a test: nothing to keep awake during a scan.
     scanActivityProvider.overrideWithValue(() {}),
+    breachSourceProvider.overrideWithValue(breaches),
+    breachStoreProvider.overrideWith((ref) async => breachStore),
+    // Read on the spot: a test has no second thread to wait for.
+    breachParserProvider.overrideWithValue((body) async => parseBreaches(body)),
+    breachClockProvider.overrideWithValue(() => now),
+    watchRepositoryProvider.overrideWithValue(watch),
     linkOpenerProvider.overrideWithValue((url) async {
       links.add(url);
       return true;

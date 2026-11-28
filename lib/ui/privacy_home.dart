@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../breaches/breach_providers.dart';
 import '../choices/choices.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
@@ -9,6 +12,7 @@ import '../rules/checklist.dart';
 import '../rules/score.dart';
 import '../trackers/tracker_providers.dart';
 import 'apps_page.dart';
+import 'breach_watch_page.dart';
 import 'changes_page.dart';
 import 'checklist_page.dart';
 import 'score_page.dart';
@@ -48,7 +52,11 @@ class _PrivacyHomeState extends ConsumerState<PrivacyHome>
   }
 
   Future<void> _refresh() async {
-    if (mounted) await ref.read(phoneProvider.notifier).refresh();
+    if (!mounted) return;
+    // New breaches are looked for at most once a day, and only once the
+    // user has downloaded the list themselves.
+    unawaited(ref.read(breachListProvider.notifier).lookForNew());
+    await ref.read(phoneProvider.notifier).refresh();
   }
 
   void _push(Widget page) =>
@@ -159,6 +167,7 @@ class _Dashboard extends ConsumerWidget {
         : phone.userApps
               .where((app) => trackers.of(app)?.isNotEmpty ?? false)
               .length;
+    final breaches = ref.watch(breachWatchProvider);
     final toCheck = checks
         .where(
           (c) => c.state == CheckState.manual && !checked.contains(c.id.name),
@@ -249,6 +258,20 @@ class _Dashboard extends ConsumerWidget {
               : l.changesTileNothingNew,
           badge: scan.unseenChanges,
           onTap: () => push(const ChangesPage()),
+        ),
+        _Door(
+          key: const Key('home-breaches'),
+          icon: Icons.gpp_maybe_outlined,
+          title: l.breachTile,
+          subtitle: breaches.list == null
+              ? l.breachTileStart
+              : breaches.services.isEmpty
+              ? l.breachTileNoServices
+              : breaches.open.isEmpty
+              ? l.breachTileClear(breaches.services.length)
+              : l.breachTileOpen(breaches.open.length),
+          badge: breaches.open.length,
+          onTap: () => push(const BreachWatchPage()),
         ),
         _Door(
           key: const Key('home-checklist'),

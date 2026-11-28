@@ -185,7 +185,7 @@
     }
   },
   "scoreExplain": "How the score is counted",
-  "phoneOnlyNote": "Everything here is read on this phone and stays on it.",
+  "phoneOnlyNote": "What ZT Privacy reads about this phone stays on this phone.",
   "fixNext": "Fix next",
   "allFindings": "Everything to look at",
   "seeAll": "See all {count}",
@@ -771,6 +771,236 @@
   "@changeAppGone": {
     "placeholders": {
       "app": {
+        "type": "String"
+      }
+    }
+  },
+  "breachTile": "Breach watch",
+  "breachTileStart": "See whether services you use were breached",
+  "breachTileNoServices": "Pick the services you use",
+  "breachTileOpen": "{count, plural, =1{1 breach to deal with} other{{count} breaches to deal with}}",
+  "@breachTileOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breachTileClear": "{count, plural, =1{Nothing to deal with in 1 service} other{Nothing to deal with in {count} services}}",
+  "@breachTileClear": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breachIntro": "A breach is when a service loses its users' data to someone who should not have it. Pick the services you use, and ZT Privacy tells you which of them were breached, what leaked and what to do about it.",
+  "breachStartExplain": "For this, ZT Privacy downloads the public list of known breaches from Have I Been Pwned. It is the same list for everyone. Nothing about you or the services you pick is sent: the comparison happens on this phone.",
+  "breachDownload": "Download the list",
+  "breachDownloading": "Asking Have I Been Pwned…",
+  "breachDownloadFailed": "The list could not be downloaded ({reason}). Check the connection and try again.",
+  "@breachDownloadFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "breachRefreshFailed": "Could not look for new breaches ({reason}). This is the list of {date}.",
+  "@breachRefreshFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "breachRefresh": "Look for new breaches",
+  "breachOpenTitle": "To deal with",
+  "breachNoServices": "You have not picked any services yet.",
+  "breachNothingOpen": "Nothing to deal with: no known breach of your services is left open.",
+  "breachLeaked": "Leaked: {what}",
+  "@breachLeaked": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "breachServicesTitle": "Services you use",
+  "breachServiceHandled": "{count, plural, =1{1 known breach, dealt with} other{{count} known breaches, all dealt with}}",
+  "@breachServiceHandled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breachServiceNone": "No known breach",
+  "breachAddServices": "Add services",
+  "breachMoreTitle": "Also here",
+  "passwordCheckTile": "Check a password",
+  "passwordCheckTileSub": "See whether a password shows up in known breaches",
+  "breachCredit": "Breach data: Have I Been Pwned, under the Creative Commons Attribution 4.0 licence. {count} breaches, list of {date}.",
+  "@breachCredit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "breachSourceLink": "Open haveibeenpwned.com",
+  "breachUpToDate": "The list is up to date.",
+  "serviceBreachesTitle": "Known breaches",
+  "serviceNoBreaches": "No breach of {name} is known. ZT Privacy looks for new breaches when you open it, once a day at most, and shows one here when it is added to the list.",
+  "@serviceNoBreaches": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceHandleAll": "I dealt with all of these",
+  "serviceRemove": "Stop watching",
+  "serviceRemoved": "{name} is no longer watched.",
+  "@serviceRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "breachStateOpen": "To deal with",
+  "breachStateHandled": "Dealt with",
+  "breachHappened": "Happened: {date}",
+  "@breachHappened": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "breachAddedOn": "Known since: {date}",
+  "@breachAddedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "breachAccounts": "Accounts in it: {count}",
+  "@breachAccounts": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "breachLeakedTitle": "What leaked",
+  "breachUnverified": "Nobody could confirm that this breach is real.",
+  "breachFabricated": "Part of this data was made up.",
+  "breachAdviceTitle": "What to do",
+  "advicePassword": "Change your password at {service}. If you used the same password anywhere else, change it there too.",
+  "@advicePassword": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceSecondStep": "Turn on a second step for signing in (two-factor) where {service} offers it.",
+  "@adviceSecondStep": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceEmail": "Expect more spam and fake emails that mention {service}. Do not follow links in them.",
+  "@adviceEmail": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "advicePhone": "Expect scam calls and text messages. A caller who knows your details is not proof of who they are.",
+  "adviceMoney": "Watch your bank and card statements. Ask your bank for a new card if anything looks wrong.",
+  "adviceQuestions": "Change your security questions, here and wherever you gave the same answers.",
+  "adviceIdentity": "Be careful with anyone who knows these details and says they are a company or an authority.",
+  "adviceUnused": "If you no longer use {service}, ask them to delete your account.",
+  "@adviceUnused": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "breachAboutTitle": "About this breach",
+  "breachEnglishOnly": "The description comes from Have I Been Pwned, in English.",
+  "breachHandle": "I dealt with this",
+  "breachUnhandle": "Not dealt with yet",
+  "breachDisclosure": "Open the service's own notice",
+  "breachSourceNote": "Source: Have I Been Pwned",
+  "breachGone": "This breach is no longer in the list.",
+  "pickerSearch": "Search by name or site",
+  "pickerIntro": "These are the services with a known breach. To watch a service that is not listed, type its site, for example example.com.",
+  "pickerBreaches": "{count, plural, =1{1 known breach} other{{count} known breaches}}",
+  "@pickerBreaches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pickerWatching": "Watching",
+  "pickerCustom": "Watch {site}",
+  "@pickerCustom": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerCustomSub": "No known breach yet. You will see it here if one is added.",
+  "pickerNothing": "No service with a known breach matches. Type a full site name, like example.com, to watch it anyway.",
+  "pickerAdded": "{name} added.",
+  "@pickerAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordIntro": "Type a password to see whether it shows up in known breaches. A password that leaked once is among the first that anyone breaking into accounts will try.",
+  "passwordHow": "The password does not leave this phone. ZT Privacy scrambles it here and sends only the first five characters of the scrambled form to Have I Been Pwned, which answers with about a thousand possible matches. The comparison happens on this phone, and nothing is kept.",
+  "passwordField": "Password",
+  "passwordShow": "Show the password",
+  "passwordHide": "Hide the password",
+  "passwordCheck": "Check",
+  "passwordFound": "{count, plural, =1{This password was seen once in known breaches.} other{This password was seen {shown} times in known breaches.}}",
+  "@passwordFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordFoundAdvice": "Do not use it. If you use it anywhere, change it there.",
+  "passwordNotFound": "This password is not in the known breaches.",
+  "passwordNotFoundNote": "That does not make it a strong password. Long, and different for every service, is what counts.",
+  "passwordFailed": "The check could not be done ({reason}). Check the connection and try again.",
+  "@passwordFailed": {
+    "placeholders": {
+      "reason": {
         "type": "String"
       }
     }

@@ -1,7 +1,7 @@
 name: zerotrust_privacy
 description: "Zero-Trust Privacy: see how private your phone is, and what to fix first."
 publish_to: none
-version: 0.4.0+4
+version: 0.5.0+5
 
 environment:
   sdk: ^3.10.7
@@ -37,6 +37,10 @@ dependencies:
   share_plus: ^13.3.1
   # The app's own folder, for the tracker scan results kept on the phone.
   path_provider: ^2.1.5
+  # Breach watch: the public list of breaches and the password check, both
+  # from Have I Been Pwned, and the hash the password check needs.
+  http: ^1.6.0
+  crypto: ^3.0.8
 
 dev_dependencies:
   # The suite's release checks, run by the build before every release. This

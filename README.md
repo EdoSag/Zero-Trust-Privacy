@@ -49,8 +49,18 @@ The first part of the dashboard is here:
   point, not a change, and a newer tracker list is never told as a change in
   an app. The dashboard counts what is new since the list was last opened.
 
-Still to come: a daily re-scan in the background with a notification, breach
-checks, and the state of the Zero-Trust account.
+- **Breach watch**: pick the services you use, and the app says which of
+  them were breached, when, what leaked and what to do about it. Each breach
+  stays on the list until you mark "I dealt with this". The list of known
+  breaches comes from [Have I Been Pwned](https://haveibeenpwned.com/); the
+  comparison with your services happens on the phone. A site that is in no
+  breach yet can be watched too. **Check a password** says whether a
+  password shows up in known breaches without the password leaving the
+  phone.
+
+Still to come: a daily re-scan in the background with a notification, a
+check of an email address against breaches, and the state of the Zero-Trust
+account.
 
 ### What leaves the phone
 
@@ -58,6 +68,11 @@ The app signs in to the shared Zero-Trust account, like the other apps. The
 only thing it stores there is one small item per phone: the findings you said
 you are fine with and the checks you ticked. It is encrypted on the phone
 before it is stored or sent, so the server cannot read it.
+
+The services you watch in Breach watch, and the breaches you marked as dealt
+with, are stored the same way: one sealed item per service, so that they
+follow the account to its other phones. The part of an item the server can
+read is a random id; the service's name is inside the sealed part.
 
 What the app reads about the phone (the list of apps, their permissions, the
 settings, when apps were used) is read fresh each time the app opens, kept in
@@ -71,6 +86,33 @@ is in one file in the app's own folder on the phone, sealed with a key made
 from the account's key, and it is not part of the account: it is never
 synced, not even encrypted. Another account on the same phone starts with an
 empty file.
+
+### Breach watch and Have I Been Pwned
+
+Breach watch asks [Have I Been Pwned](https://haveibeenpwned.com/) three
+things, none of which needs a key or says who is asking:
+
+- The public list of known breaches (`/api/v3/breaches`). It is the same
+  list for everyone. Which services you watch is never sent: the list is
+  held against them on the phone. Nothing is fetched before you press
+  "Download the list" for the first time.
+- The breach added last (`/api/v3/latestBreach`), when the app is opened and
+  the last look was more than a day ago. Only when that one is new is the
+  whole list fetched again, and once a week in any case, because entries are
+  sometimes corrected.
+- For "Check a password": the first five characters of the password's SHA-1
+  hash (`api.pwnedpasswords.com/range/`), with padding switched on. The
+  service answers with every hash ending it knows for those five characters
+  and the comparison happens on the phone. Neither the password nor its hash
+  is sent or kept.
+
+Each request says only which app it comes from
+(`ZeroTrustPrivacy/<version>`). The list is kept as a plain file in the
+app's own folder: it is public data. The breach data is under the
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
+licence, and the app names and links Have I Been Pwned wherever it shows it.
+The descriptions of breaches are shown as Have I Been Pwned wrote them, in
+English.
 
 ### The tracker list
 
@@ -117,6 +159,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/ui/` | The screens. |
 | `lib/app/` | Sign-in, lock and links, on the shared Zero-Trust core. |
 | `lib/scan/` | Reading an app's code for tracker names: the zip and DEX readers, the tracker list, the background reader. |
+| `lib/breaches/` | Breach watch: the list of breaches and how it is kept up to date, the questions to Have I Been Pwned, the watched services (encrypted in the account), the password check. |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |
 | `lib/report/` | The phone test's reports. |
 | `assets/trackers/`, `tool/` | The tracker list, its licence notice, and the tool that makes it. |

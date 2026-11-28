@@ -454,7 +454,7 @@ abstract class AppL10n {
   /// No description provided for @phoneOnlyNote.
   ///
   /// In en, this message translates to:
-  /// **'Everything here is read on this phone and stays on it.'**
+  /// **'What ZT Privacy reads about this phone stays on this phone.'**
   String get phoneOnlyNote;
 
   /// No description provided for @fixNext.
@@ -1830,6 +1830,450 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{app} is no longer on this phone.'**
   String changeAppGone(String app);
+
+  /// No description provided for @breachTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Breach watch'**
+  String get breachTile;
+
+  /// No description provided for @breachTileStart.
+  ///
+  /// In en, this message translates to:
+  /// **'See whether services you use were breached'**
+  String get breachTileStart;
+
+  /// No description provided for @breachTileNoServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the services you use'**
+  String get breachTileNoServices;
+
+  /// No description provided for @breachTileOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 breach to deal with} other{{count} breaches to deal with}}'**
+  String breachTileOpen(int count);
+
+  /// No description provided for @breachTileClear.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Nothing to deal with in 1 service} other{Nothing to deal with in {count} services}}'**
+  String breachTileClear(int count);
+
+  /// No description provided for @breachIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A breach is when a service loses its users\' data to someone who should not have it. Pick the services you use, and ZT Privacy tells you which of them were breached, what leaked and what to do about it.'**
+  String get breachIntro;
+
+  /// No description provided for @breachStartExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'For this, ZT Privacy downloads the public list of known breaches from Have I Been Pwned. It is the same list for everyone. Nothing about you or the services you pick is sent: the comparison happens on this phone.'**
+  String get breachStartExplain;
+
+  /// No description provided for @breachDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the list'**
+  String get breachDownload;
+
+  /// No description provided for @breachDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking Have I Been Pwned…'**
+  String get breachDownloading;
+
+  /// No description provided for @breachDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The list could not be downloaded ({reason}). Check the connection and try again.'**
+  String breachDownloadFailed(String reason);
+
+  /// No description provided for @breachRefreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not look for new breaches ({reason}). This is the list of {date}.'**
+  String breachRefreshFailed(String reason, String date);
+
+  /// No description provided for @breachRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for new breaches'**
+  String get breachRefresh;
+
+  /// No description provided for @breachOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To deal with'**
+  String get breachOpenTitle;
+
+  /// No description provided for @breachNoServices.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not picked any services yet.'**
+  String get breachNoServices;
+
+  /// No description provided for @breachNothingOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to deal with: no known breach of your services is left open.'**
+  String get breachNothingOpen;
+
+  /// No description provided for @breachLeaked.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaked: {what}'**
+  String breachLeaked(String what);
+
+  /// No description provided for @breachServicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services you use'**
+  String get breachServicesTitle;
+
+  /// No description provided for @breachServiceHandled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 known breach, dealt with} other{{count} known breaches, all dealt with}}'**
+  String breachServiceHandled(int count);
+
+  /// No description provided for @breachServiceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No known breach'**
+  String get breachServiceNone;
+
+  /// No description provided for @breachAddServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Add services'**
+  String get breachAddServices;
+
+  /// No description provided for @breachMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also here'**
+  String get breachMoreTitle;
+
+  /// No description provided for @passwordCheckTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a password'**
+  String get passwordCheckTile;
+
+  /// No description provided for @passwordCheckTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'See whether a password shows up in known breaches'**
+  String get passwordCheckTileSub;
+
+  /// No description provided for @breachCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Breach data: Have I Been Pwned, under the Creative Commons Attribution 4.0 licence. {count} breaches, list of {date}.'**
+  String breachCredit(int count, String date);
+
+  /// No description provided for @breachSourceLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open haveibeenpwned.com'**
+  String get breachSourceLink;
+
+  /// No description provided for @breachUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'The list is up to date.'**
+  String get breachUpToDate;
+
+  /// No description provided for @serviceBreachesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Known breaches'**
+  String get serviceBreachesTitle;
+
+  /// No description provided for @serviceNoBreaches.
+  ///
+  /// In en, this message translates to:
+  /// **'No breach of {name} is known. ZT Privacy looks for new breaches when you open it, once a day at most, and shows one here when it is added to the list.'**
+  String serviceNoBreaches(String name);
+
+  /// No description provided for @serviceHandleAll.
+  ///
+  /// In en, this message translates to:
+  /// **'I dealt with all of these'**
+  String get serviceHandleAll;
+
+  /// No description provided for @serviceRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop watching'**
+  String get serviceRemove;
+
+  /// No description provided for @serviceRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer watched.'**
+  String serviceRemoved(String name);
+
+  /// No description provided for @breachStateOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'To deal with'**
+  String get breachStateOpen;
+
+  /// No description provided for @breachStateHandled.
+  ///
+  /// In en, this message translates to:
+  /// **'Dealt with'**
+  String get breachStateHandled;
+
+  /// No description provided for @breachHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'Happened: {date}'**
+  String breachHappened(String date);
+
+  /// No description provided for @breachAddedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Known since: {date}'**
+  String breachAddedOn(String date);
+
+  /// No description provided for @breachAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts in it: {count}'**
+  String breachAccounts(String count);
+
+  /// No description provided for @breachLeakedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What leaked'**
+  String get breachLeakedTitle;
+
+  /// No description provided for @breachUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody could confirm that this breach is real.'**
+  String get breachUnverified;
+
+  /// No description provided for @breachFabricated.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of this data was made up.'**
+  String get breachFabricated;
+
+  /// No description provided for @breachAdviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do'**
+  String get breachAdviceTitle;
+
+  /// No description provided for @advicePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your password at {service}. If you used the same password anywhere else, change it there too.'**
+  String advicePassword(String service);
+
+  /// No description provided for @adviceSecondStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on a second step for signing in (two-factor) where {service} offers it.'**
+  String adviceSecondStep(String service);
+
+  /// No description provided for @adviceEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Expect more spam and fake emails that mention {service}. Do not follow links in them.'**
+  String adviceEmail(String service);
+
+  /// No description provided for @advicePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Expect scam calls and text messages. A caller who knows your details is not proof of who they are.'**
+  String get advicePhone;
+
+  /// No description provided for @adviceMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch your bank and card statements. Ask your bank for a new card if anything looks wrong.'**
+  String get adviceMoney;
+
+  /// No description provided for @adviceQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your security questions, here and wherever you gave the same answers.'**
+  String get adviceQuestions;
+
+  /// No description provided for @adviceIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Be careful with anyone who knows these details and says they are a company or an authority.'**
+  String get adviceIdentity;
+
+  /// No description provided for @adviceUnused.
+  ///
+  /// In en, this message translates to:
+  /// **'If you no longer use {service}, ask them to delete your account.'**
+  String adviceUnused(String service);
+
+  /// No description provided for @breachAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this breach'**
+  String get breachAboutTitle;
+
+  /// No description provided for @breachEnglishOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The description comes from Have I Been Pwned, in English.'**
+  String get breachEnglishOnly;
+
+  /// No description provided for @breachHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'I dealt with this'**
+  String get breachHandle;
+
+  /// No description provided for @breachUnhandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not dealt with yet'**
+  String get breachUnhandle;
+
+  /// No description provided for @breachDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the service\'s own notice'**
+  String get breachDisclosure;
+
+  /// No description provided for @breachSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: Have I Been Pwned'**
+  String get breachSourceNote;
+
+  /// No description provided for @breachGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This breach is no longer in the list.'**
+  String get breachGone;
+
+  /// No description provided for @pickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or site'**
+  String get pickerSearch;
+
+  /// No description provided for @pickerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the services with a known breach. To watch a service that is not listed, type its site, for example example.com.'**
+  String get pickerIntro;
+
+  /// No description provided for @pickerBreaches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 known breach} other{{count} known breaches}}'**
+  String pickerBreaches(int count);
+
+  /// No description provided for @pickerWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching'**
+  String get pickerWatching;
+
+  /// No description provided for @pickerCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch {site}'**
+  String pickerCustom(String site);
+
+  /// No description provided for @pickerCustomSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No known breach yet. You will see it here if one is added.'**
+  String get pickerCustomSub;
+
+  /// No description provided for @pickerNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No service with a known breach matches. Type a full site name, like example.com, to watch it anyway.'**
+  String get pickerNothing;
+
+  /// No description provided for @pickerAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added.'**
+  String pickerAdded(String name);
+
+  /// No description provided for @passwordIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a password to see whether it shows up in known breaches. A password that leaked once is among the first that anyone breaking into accounts will try.'**
+  String get passwordIntro;
+
+  /// No description provided for @passwordHow.
+  ///
+  /// In en, this message translates to:
+  /// **'The password does not leave this phone. ZT Privacy scrambles it here and sends only the first five characters of the scrambled form to Have I Been Pwned, which answers with about a thousand possible matches. The comparison happens on this phone, and nothing is kept.'**
+  String get passwordHow;
+
+  /// No description provided for @passwordField.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordField;
+
+  /// No description provided for @passwordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the password'**
+  String get passwordShow;
+
+  /// No description provided for @passwordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the password'**
+  String get passwordHide;
+
+  /// No description provided for @passwordCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get passwordCheck;
+
+  /// No description provided for @passwordFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This password was seen once in known breaches.} other{This password was seen {shown} times in known breaches.}}'**
+  String passwordFound(int count, String shown);
+
+  /// No description provided for @passwordFoundAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not use it. If you use it anywhere, change it there.'**
+  String get passwordFoundAdvice;
+
+  /// No description provided for @passwordNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is not in the known breaches.'**
+  String get passwordNotFound;
+
+  /// No description provided for @passwordNotFoundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'That does not make it a strong password. Long, and different for every service, is what counts.'**
+  String get passwordNotFoundNote;
+
+  /// No description provided for @passwordFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The check could not be done ({reason}). Check the connection and try again.'**
+  String passwordFailed(String reason);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
