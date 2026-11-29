@@ -107,9 +107,13 @@ class AppPage extends ConsumerWidget {
                 : l.appNotUsed,
             key: const Key('app-last-used'),
           ),
-          if (dataUsed != null)
+          // With one of the two counts missing, an amount is a floor and
+          // zero is "not known": never "no data".
+          if (dataUsed != null && (phone.dataCountComplete || dataUsed > 0))
             Paragraph(
-              dataUsed > 0
+              !phone.dataCountComplete
+                  ? l.appDataUsedAtLeast(dataText(dataUsed))
+                  : dataUsed > 0
                   ? l.appDataUsed(dataText(dataUsed))
                   : l.appNoDataUsed,
               key: const Key('app-data'),

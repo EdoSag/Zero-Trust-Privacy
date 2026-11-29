@@ -56,7 +56,8 @@ class Finding {
   /// version an app was built for, the number of days since an update, the
   /// number of trackers whose code is in an app, what an app without an
   /// icon holds ([StrongAccess] names with commas between them), the bytes
-  /// an unopened app moved.
+  /// an unopened app moved (with a plus after it when Android gave only a
+  /// part of the count).
   final String? detail;
 
   /// Stable between two reads of the phone, so "I'm fine with this" sticks.

@@ -804,6 +804,11 @@ class AppL10nHe extends AppL10n {
   }
 
   @override
+  String findingQuietDataAtLeast(String app, String amount) {
+    return '$app לא נפתחה 90 יום, ובכל זאת שלחה וקיבלה לפחות $amount';
+  }
+
+  @override
   String get whyQuietData =>
       'האפליקציה לא נפתחה 90 יום, ובכל זאת בזמן הזה היא שלחה או קיבלה נתונים ב-Wi-Fi או בנתונים סלולריים. Android לא אומר מה נשלח ולאן. יש אפליקציות שעובדות בלי שפותחים אותן, כמו ווידג\'ט, גיבוי או אפליקציה שמסנכרנת שעון. אם היא כבר לא בשימוש, כדאי להסיר אותה. אם רוצים להשאיר אותה, בדף שלה בהגדרות רואים את השימוש שלה בנתונים ואפשר לכבות שם נתונים ברקע.';
 
@@ -813,6 +818,11 @@ class AppL10nHe extends AppL10n {
   @override
   String appDataUsed(String amount) {
     return 'שלחה וקיבלה $amount ב-90 הימים האחרונים';
+  }
+
+  @override
+  String appDataUsedAtLeast(String amount) {
+    return 'שלחה וקיבלה לפחות $amount ב-90 הימים האחרונים. Android נתן רק חלק מהספירה.';
   }
 
   @override

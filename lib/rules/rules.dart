@@ -230,7 +230,14 @@ List<Finding> _appFindings(PhoneSnapshot phone, TrackerResults? trackers) {
         data != null &&
         data >= quietDataFloor &&
         !vpnApps.contains(app.package)) {
-      out.add(finding(Rule.quietData, detail: '$data'));
+      // With only one of the two counts the amount is a floor: marked
+      // with a plus, and told as "at least".
+      out.add(
+        finding(
+          Rule.quietData,
+          detail: phone.dataCountComplete ? '$data' : '$data+',
+        ),
+      );
     }
     if (notOpened &&
         (sensitivePermissions.any(app.holds) ||

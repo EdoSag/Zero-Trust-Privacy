@@ -569,15 +569,25 @@ void main() {
           ),
           isEmpty,
         );
-        // One of the two counts is enough to speak of what it shows.
+        // One of the two counts is enough to speak of what it shows, as a
+        // floor: the plus says "at least".
+        final mobileOnly = phone(
+          apps: apps,
+          usage: usage(mobile: data, wifiOk: false),
+        );
+        expect(quiet(mobileOnly), ['com.quiet=5000000+']);
+        expect(mobileOnly.dataCountComplete, isFalse);
+        expect(mobileOnly.dataUsed(apps.single), 5 * megabyte);
+        // Nothing in the one count Android gave is not "no data".
+        final wifiOnly = phone(apps: apps, usage: usage(mobileOk: false));
+        expect(quiet(wifiOnly), isEmpty);
+        expect(wifiOnly.dataCountComplete, isFalse);
         expect(
-          quiet(
-            phone(
-              apps: apps,
-              usage: usage(mobile: data, wifiOk: false),
-            ),
-          ),
-          ['com.quiet=5000000'],
+          phone(
+            apps: apps,
+            usage: usage(wifi: data),
+          ).dataCountComplete,
+          isTrue,
         );
       });
 

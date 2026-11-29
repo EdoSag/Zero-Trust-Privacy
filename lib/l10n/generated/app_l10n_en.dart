@@ -805,6 +805,11 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String findingQuietDataAtLeast(String app, String amount) {
+    return '$app was not opened for 90 days and still sent and received at least $amount';
+  }
+
+  @override
   String get whyQuietData =>
       'You have not opened this app for 90 days, yet in that time it sent or received data over Wi-Fi or mobile data. Android does not say what was sent or to whom. Some apps do their work without being opened, such as a widget, a backup or an app that syncs a watch. If you no longer use this one, remove it. If you want to keep it, its page in Settings shows its data use and lets you switch off background data.';
 
@@ -814,6 +819,11 @@ class AppL10nEn extends AppL10n {
   @override
   String appDataUsed(String amount) {
     return 'Sent and received $amount in the last 90 days';
+  }
+
+  @override
+  String appDataUsedAtLeast(String amount) {
+    return 'Sent and received at least $amount in the last 90 days. Android gave only part of the count.';
   }
 
   @override

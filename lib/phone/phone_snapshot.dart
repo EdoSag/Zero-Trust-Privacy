@@ -96,6 +96,9 @@ class PhoneSnapshot {
   /// would not say, and for an app that shares its account on the phone
   /// with another app: Android counts those together, and the number would
   /// be put on the wrong one.
+  ///
+  /// When Android gave only one of the two counts, this is that one alone:
+  /// a floor, not the whole. [dataCountComplete] says which.
   int? dataUsed(InstalledApp app) {
     final report = usage;
     if (report == null || !report.granted) return null;
@@ -104,6 +107,11 @@ class PhoneSnapshot {
     return (report.wifi.bytesByUid[app.uid] ?? 0) +
         (report.mobile.bytesByUid[app.uid] ?? 0);
   }
+
+  /// Android gave both counts, Wi-Fi and mobile data. With only one of
+  /// them, what [dataUsed] gives is "at least", and zero means "not known".
+  bool get dataCountComplete =>
+      (usage?.wifi.ok ?? false) && (usage?.mobile.ok ?? false);
 
   /// The apps named in one of Android's lists. A list names a part of an
   /// app (`com.app/.Service`); only the app matters here.
