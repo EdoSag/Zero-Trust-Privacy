@@ -693,6 +693,60 @@ void main() {
         );
       });
 
+      testWidgets('with one count missing an amount is "at least"', (
+        tester,
+      ) async {
+        // Android would not give the Wi-Fi count.
+        world.probe.usageReport = UsageReport(
+          granted: true,
+          apps: world.probe.usageReport.apps,
+          wifi: const DataUse(ok: false, error: 'SecurityException: no'),
+          mobile: const DataUse(ok: true, bytesByUid: {10104: 2400000}),
+        );
+        await openApp(tester, 'com.game');
+        expect(said(tester, 'app-data'), startsWith('Sent and received at'));
+        expect(said(tester, 'app-data'), contains('least \u20662.4 MB\u2069'));
+        expect(said(tester, 'app-data'), endsWith('part of the count.'));
+        await tester.tap(byKey('finding-quietData:com.game'));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<Text>(byKey('finding-title')).data,
+          'Old Game was not opened for 90 days and still sent and received '
+          'at least \u20662.4 MB\u2069',
+        );
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        // Nothing in the one count Android gave: not known, so no line.
+        await tester.tap(byKey('app-com.notes'));
+        await tester.pumpAndSettle();
+        expect(byKey('app-last-used'), findsOneWidget);
+        expect(byKey('app-data'), findsNothing);
+      });
+
+      testWidgets('"at least" reads in Hebrew', (tester) async {
+        world.probe.usageReport = UsageReport(
+          granted: true,
+          apps: world.probe.usageReport.apps,
+          wifi: const DataUse(ok: true, bytesByUid: {10104: 2400000}),
+          mobile: const DataUse(ok: false, error: 'SecurityException: no'),
+        );
+        await openApp(tester, 'com.game', locale: hebrew);
+        expect(
+          said(tester, 'app-data'),
+          'שלחה וקיבלה לפחות \u20662.4 MB\u2069 ב-90 הימים האחרונים. '
+          'Android נתן רק חלק מהספירה.',
+        );
+        await tester.tap(byKey('finding-quietData:com.game'));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<Text>(byKey('finding-title')).data,
+          'Old Game לא נפתחה 90 יום, ובכל זאת שלחה וקיבלה לפחות '
+          '\u20662.4 MB\u2069',
+        );
+      });
+
       testWidgets('without usage access there is no line about data', (
         tester,
       ) async {

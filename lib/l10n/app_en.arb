@@ -600,10 +600,29 @@
       }
     }
   },
+  "findingQuietDataAtLeast": "{app} was not opened for 90 days and still sent and received at least {amount}",
+  "@findingQuietDataAtLeast": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "whyQuietData": "You have not opened this app for 90 days, yet in that time it sent or received data over Wi-Fi or mobile data. Android does not say what was sent or to whom. Some apps do their work without being opened, such as a widget, a backup or an app that syncs a watch. If you no longer use this one, remove it. If you want to keep it, its page in Settings shows its data use and lets you switch off background data.",
   "appNoIcon": "Has no icon of its own in the app list",
   "appDataUsed": "Sent and received {amount} in the last 90 days",
   "@appDataUsed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "appDataUsedAtLeast": "Sent and received at least {amount} in the last 90 days. Android gave only part of the count.",
+  "@appDataUsedAtLeast": {
     "placeholders": {
       "amount": {
         "type": "String"

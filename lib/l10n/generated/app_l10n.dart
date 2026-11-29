@@ -1369,6 +1369,12 @@ abstract class AppL10n {
   /// **'{app} was not opened for 90 days and still sent and received {amount}'**
   String findingQuietData(String app, String amount);
 
+  /// No description provided for @findingQuietDataAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} was not opened for 90 days and still sent and received at least {amount}'**
+  String findingQuietDataAtLeast(String app, String amount);
+
   /// No description provided for @whyQuietData.
   ///
   /// In en, this message translates to:
@@ -1386,6 +1392,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Sent and received {amount} in the last 90 days'**
   String appDataUsed(String amount);
+
+  /// No description provided for @appDataUsedAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent and received at least {amount} in the last 90 days. Android gave only part of the count.'**
+  String appDataUsedAtLeast(String amount);
 
   /// No description provided for @appNoDataUsed.
   ///

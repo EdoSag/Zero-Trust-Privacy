@@ -294,10 +294,7 @@ extension FindingTexts on Finding {
         app,
         int.tryParse(detail ?? '') ?? 1,
       ),
-      Rule.quietData => l.findingQuietData(
-        app,
-        dataText(int.tryParse(detail ?? '') ?? 0),
-      ),
+      Rule.quietData => _quietDataTitle(l, app, detail ?? ''),
       Rule.oldTarget => l.findingOldTarget(app, detail ?? '?'),
       Rule.notUpdated => l.findingNotUpdated(
         app,
@@ -306,6 +303,18 @@ extension FindingTexts on Finding {
       Rule.unused => l.findingUnused(app),
     };
   }
+}
+
+/// "… sent and received 3.4 MB", or "at least 3.4 MB" where the amount
+/// carries a plus: Android gave only the Wi-Fi or only the mobile count.
+String _quietDataTitle(AppL10n l, String app, String detail) {
+  final atLeast = detail.endsWith('+');
+  final bytes =
+      int.tryParse(atLeast ? detail.substring(0, detail.length - 1) : detail) ??
+      0;
+  return atLeast
+      ? l.findingQuietDataAtLeast(app, dataText(bytes))
+      : l.findingQuietData(app, dataText(bytes));
 }
 
 extension StrongAccessTexts on StrongAccess {
