@@ -1,0 +1,1071 @@
+{
+  "@@locale": "en",
+  "appTitle": "ZT Privacy",
+  "phoneTestTitle": "Phone test",
+  "buildLabel": "Build {build}",
+  "@buildLabel": {
+    "placeholders": {
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "intro": "This test checks what this phone lets ZT Privacy read. What it reads stays on the phone unless you share it yourself. Run the steps, then send the summary.",
+  "stepReadTitle": "1. Read the phone",
+  "stepReadBody": "Lists the installed apps with their permissions, who holds special access, and the settings a privacy check looks at.",
+  "readButton": "Read the phone",
+  "readAgainButton": "Read again",
+  "reading": "Reading…",
+  "appsLine": "{total} apps, {user} of them yours",
+  "@appsLine": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "user": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLine": "Settings read: {ok} of {total}",
+  "@settingsLine": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "accessListsLine": "Special access lists read: {ok} of {total}",
+  "@accessListsLine": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "networkOffLine": "Apps with the network switched off: {count}",
+  "@networkOffLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepFailed": "This step failed: {error}",
+  "@stepFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "stepUsageTitle": "2. Usage access (optional)",
+  "stepUsageBody": "Shows when each app was last used and how much data it moved. Switch on ZT Privacy in the list, then come back.",
+  "usageOn": "Usage access is on. Apps with a last-used time: {count}",
+  "@usageOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usageOff": "Usage access is off.",
+  "openUsageAccess": "Open Usage access",
+  "checkAgain": "Check again",
+  "stepDeepTitle": "3. Deep mode (optional, needs a computer)",
+  "stepDeepBody": "Android hides which app used the camera, microphone or location. A computer can unlock it once. Connect the phone with USB debugging on, run this command, then switch USB debugging off again.",
+  "copyCommand": "Copy the command",
+  "copied": "Copied",
+  "deepNotGranted": "Not unlocked yet.",
+  "deepGrantedWorks": "Unlocked, and the history can be read: {count} rows.",
+  "@deepGrantedWorks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deepGrantedBlocked": "Unlocked, but Android still refused the history. The summary has the details.",
+  "stepScanTitle": "4. Tracker scan",
+  "stepScanBody": "Reads the class names inside each of your apps and looks for well-known tracking and advertising kits. This measures how long a full scan takes.",
+  "scanNeedsApps": "Read the phone first.",
+  "startScan": "Start the scan",
+  "stopScan": "Stop",
+  "scanProgress": "{done} of {total} apps, {seconds} s",
+  "@scanProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "scanDone": "Done: {done} apps in {seconds} s. {withKits} contain at least one kit.",
+  "@scanDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      },
+      "withKits": {
+        "type": "int"
+      }
+    }
+  },
+  "scanErrors": "Apps that could not be read: {count}",
+  "@scanErrors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepScreensTitle": "5. Android's own screens",
+  "stepScreensBody": "Checks which system screens ZT Privacy may open for you. Tap each one, then come back.",
+  "screenPrivacyDashboard": "Privacy dashboard",
+  "screenPermissionManager": "Permission manager",
+  "screenPrivacy": "Privacy settings",
+  "screenAppDetails": "This app's settings",
+  "screenOpened": "opened",
+  "screenRefused": "refused",
+  "stepSendTitle": "6. Send the results",
+  "stepSendBody": "The summary holds counts only and names no app. The full report adds a line for each of your apps, so share it only if you are comfortable with that.",
+  "shareSummary": "Share the summary",
+  "copySummary": "Copy the summary",
+  "saveFull": "Save the full report to Downloads",
+  "savedFull": "Saved to Downloads as {name}",
+  "@savedFull": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionFailed": "That did not work: {error}",
+  "@actionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "stepsMissing": "Not run yet: step {steps}. The summary is more useful with them.",
+  "@stepsMissing": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingYet": "Nothing to send yet. Run step 1 first.",
+  "settingsTooltip": "Settings",
+  "refreshTooltip": "Read the phone again",
+  "scoreTitle": "Privacy score",
+  "scoreOutOf": "of 100",
+  "scoreAllGood": "Nothing to fix. Well kept.",
+  "scoreToFix": "{count, plural, =1{1 thing to look at} other{{count} things to look at}}",
+  "@scoreToFix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreExplain": "How the score is counted",
+  "phoneOnlyNote": "What ZT Privacy reads about this phone stays on this phone.",
+  "fixNext": "Fix next",
+  "allFindings": "Everything to look at",
+  "seeAll": "See all {count}",
+  "@seeAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appsTile": "Apps and permissions",
+  "appsTileSub": "{apps} apps, {findings} to look at",
+  "@appsTileSub": {
+    "placeholders": {
+      "apps": {
+        "type": "int"
+      },
+      "findings": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistTile": "Device checklist",
+  "checklistTileSub": "{attention} to fix, {manual} to check yourself",
+  "@checklistTileSub": {
+    "placeholders": {
+      "attention": {
+        "type": "int"
+      },
+      "manual": {
+        "type": "int"
+      }
+    }
+  },
+  "usageCardTitle": "See which apps you no longer use",
+  "usageCardBody": "Switch on Usage access for ZT Privacy, and it can point out apps you have not opened for 90 days that still hold permissions or still send and receive data. This stays on the phone.",
+  "usageCardButton": "Open Usage access",
+  "readFailed": "The phone could not be read: {error}",
+  "@readFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tryAgain": "Try again",
+  "partsFailed": "Some parts could not be read, so they are left out: {parts}",
+  "@partsFailed": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "openSetting": "Open the setting",
+  "openAppSettings": "Open the app's settings",
+  "openFailed": "That screen did not open: {error}",
+  "@openFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptButton": "I'm fine with this",
+  "unacceptButton": "Count it again",
+  "findingCosts": "{points, plural, =1{Takes 1 point off the score} other{Takes {points} points off the score}}",
+  "@findingCosts": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "findingAccepted": "You are fine with this, so it does not count.",
+  "saveFailed": "That could not be saved: {error}",
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreIntro": "The score starts at 100. Each thing found takes points off, up to a limit for each kind. Things you are fine with cost nothing.",
+  "scoreLine": "{open} found, {points} off",
+  "@scoreLine": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLineAccepted": "{count} you are fine with",
+  "@scoreLineAccepted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreNoLines": "Nothing was found, so nothing is taken off.",
+  "tabByPermission": "By permission",
+  "tabByApp": "By app",
+  "searchApps": "Search apps",
+  "showSystem": "Show system apps",
+  "sectionPermissions": "Permissions",
+  "sectionSpecial": "Special access",
+  "heldBy": "Held by {holding}, asked for by {asking}",
+  "@heldBy": {
+    "placeholders": {
+      "holding": {
+        "type": "int"
+      },
+      "asking": {
+        "type": "int"
+      }
+    }
+  },
+  "heldByOnly": "{count, plural, =0{No app} =1{1 app} other{{count} apps}}",
+  "@heldByOnly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noAppHolds": "No app of yours holds this.",
+  "noAppsMatch": "No app matches.",
+  "appToLookAt": "{count, plural, =1{1 to look at} other{{count} to look at}}",
+  "@appToLookAt": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appSystem": "Part of the system",
+  "appInstalledFrom": "Installed by {installer}",
+  "@appInstalledFrom": {
+    "placeholders": {
+      "installer": {
+        "type": "String"
+      }
+    }
+  },
+  "appInstalledFromUnknown": "Android does not say who installed it",
+  "appBuiltFor": "Built for Android {version}",
+  "@appBuiltFor": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appInstalledOn": "Installed {date}",
+  "@appInstalledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdatedOn": "Last updated {date}",
+  "@appUpdatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appLastUsed": "Last used {date}",
+  "@appLastUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appNotUsed": "Not used in the last 90 days",
+  "appHoldsTitle": "What it holds",
+  "appHoldsNothing": "None of the permissions ZT Privacy watches.",
+  "appFindingsTitle": "To look at",
+  "appNoFindings": "Nothing to point out.",
+  "checksRead": "Read from the phone",
+  "checksManual": "To check yourself",
+  "checksManualHint": "Android does not let an app read these. Open the setting, look, and tick it off.",
+  "checksGraphene": "GrapheneOS",
+  "stateUnknown": "Android does not say",
+  "valueOn": "On",
+  "valueOff": "Off",
+  "stateGood": "Good",
+  "stateAttention": "Worth changing",
+  "markChecked": "I checked this",
+  "settingsPhoneTest": "Phone test",
+  "settingsPhoneTestHint": "What Android lets ZT Privacy read on this phone",
+  "permLocationPrecise": "Location, precise",
+  "permLocationApprox": "Location, approximate",
+  "permLocationAlways": "Location, all the time",
+  "permCamera": "Camera",
+  "permMicrophone": "Microphone",
+  "permContacts": "Contacts",
+  "permCalendar": "Calendar",
+  "permSms": "Text messages",
+  "permCallLog": "Call log",
+  "permPhoneState": "Phone number and call state",
+  "permPhotos": "Photos and videos",
+  "permFilesOld": "Files (the old way)",
+  "permNearby": "Nearby devices",
+  "permBodySensors": "Body sensors",
+  "permActivity": "Physical activity",
+  "permNotifications": "Notifications",
+  "ruleNoScreenLock": "Screen lock",
+  "findingNoScreenLock": "The phone has no screen lock",
+  "whyNoScreenLock": "Anyone who picks up the phone can open everything on it. Set a PIN or a password.",
+  "ruleOldSecurityPatch": "Security updates",
+  "findingOldSecurityPatch": "Last security update: {date}",
+  "@findingOldSecurityPatch": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "whyOldSecurityPatch": "Security updates close holes that are already known. More than 90 days without one is a long time. Check for a system update. If none is offered, the phone may no longer get them.",
+  "ruleUsbDebugging": "USB debugging",
+  "findingUsbDebugging": "USB debugging is on",
+  "whyUsbDebugging": "With USB debugging on, a computer the phone is plugged into can read and change almost everything, once you allow it. Switch it off when you are not using it.",
+  "ruleWirelessDebugging": "Wireless debugging",
+  "findingWirelessDebugging": "Wireless debugging is on",
+  "whyWirelessDebugging": "With wireless debugging on, a paired computer on the same Wi-Fi can read and change almost everything on the phone. Switch it off when you are not using it.",
+  "ruleDeveloperOptions": "Developer options",
+  "findingDeveloperOptions": "Developer options are on",
+  "whyDeveloperOptions": "Developer options hold switches that weaken the phone's protections. If you are not using them, switch them off.",
+  "ruleLockScreenContent": "Messages on the lock screen",
+  "findingLockScreenContent": "Message text shows on the lock screen",
+  "whyLockScreenContent": "Anyone who sees the locked phone can read your messages and sign-in codes as they arrive. Choose to hide sensitive content on the lock screen.",
+  "ruleWifiScanning": "Wi-Fi scanning",
+  "findingWifiScanning": "Wi-Fi scanning stays on when Wi-Fi is off",
+  "whyWifiScanning": "Apps and services can look for Wi-Fi networks even when Wi-Fi is switched off, which can be used to work out where you are.",
+  "ruleBluetoothScanning": "Bluetooth scanning",
+  "findingBluetoothScanning": "Bluetooth scanning stays on when Bluetooth is off",
+  "whyBluetoothScanning": "Apps and services can look for Bluetooth devices even when Bluetooth is switched off, which can be used to work out where you are.",
+  "ruleAccessibility": "Accessibility services",
+  "findingAccessibility": "{app} can read and control the screen",
+  "@findingAccessibility": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyAccessibility": "An accessibility service can read everything on the screen, including passwords and messages, and tap for you. Keep it only for apps you trust completely, such as a password manager or a screen reader you use.",
+  "ruleDeviceAdmin": "Device admin apps",
+  "findingDeviceAdmin": "{app} is a device admin",
+  "@findingDeviceAdmin": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyDeviceAdmin": "A device admin can change the screen lock rules, lock the phone or erase it, and is harder to uninstall. Keep it only for an app you chose for that job.",
+  "ruleNotificationAccess": "Notification access",
+  "findingNotificationAccess": "{app} can read all notifications",
+  "@findingNotificationAccess": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyNotificationAccess": "This app can read every notification, including messages and sign-in codes, and dismiss them. Keep it only for apps that need it, such as a watch or a car connection.",
+  "ruleBackgroundLocation": "Location all the time",
+  "findingBackgroundLocation": "{app} can see your location all the time",
+  "@findingBackgroundLocation": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyBackgroundLocation": "This app can see where you are even when you are not using it. Most apps work with \"Only while using the app\".",
+  "ruleSms": "Text messages",
+  "findingSms": "{app} can read your text messages",
+  "@findingSms": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whySms": "Text messages often carry sign-in codes. Only your messaging app needs to read them.",
+  "ruleCallLog": "Call log",
+  "findingCallLog": "{app} can read your call log",
+  "@findingCallLog": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyCallLog": "The call log shows who you speak to and when. Only your phone app needs it.",
+  "ruleAllFiles": "All files access",
+  "findingAllFiles": "{app} can read all your files",
+  "@findingAllFiles": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyAllFiles": "This app can read and change every file in shared storage: photos, downloads, documents. A file manager needs it; most apps do not.",
+  "ruleOverlay": "Display over other apps",
+  "findingOverlay": "{app} can draw over other apps",
+  "@findingOverlay": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyOverlay": "This app can draw on top of other apps. That can be used to cover what you see or to trick you into tapping.",
+  "ruleInstallsApps": "Installing other apps",
+  "findingInstallsApps": "{app} can install other apps",
+  "@findingInstallsApps": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyInstallsApps": "This app can ask to install other apps from outside your app store. Keep it for the store or browser you install from.",
+  "ruleUsageAccess": "Usage access",
+  "findingUsageAccess": "{app} can see which apps you use",
+  "@findingUsageAccess": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyUsageAccess": "This app can see which apps you use, when and for how long.",
+  "ruleOldTarget": "Built for an old Android",
+  "findingOldTarget": "{app} was built for Android {version}",
+  "@findingOldTarget": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "whyOldTarget": "Apps built for Android 10 or older skip protections added since, such as limits on reading files and the automatic removal of unused permissions.",
+  "ruleNotUpdated": "Not updated for two years",
+  "findingNotUpdated": "{app} has not been updated for over {years} years",
+  "@findingNotUpdated": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "whyNotUpdated": "An app with no updates for two years is probably no longer looked after, so known problems in it stay open.",
+  "ruleUnused": "Unused apps with permissions",
+  "findingUnused": "{app} has not been used for 90 days",
+  "@findingUnused": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "whyUnused": "You have not opened this app for 90 days, and it still holds permissions. Remove it, or take the permissions away.",
+  "ruleHiddenApp": "Apps with no icon and strong access",
+  "findingHiddenApp": "{app} has no icon to open it and holds: {access}",
+  "@findingHiddenApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "access": {
+        "type": "String"
+      }
+    }
+  },
+  "whyHiddenApp": "This app cannot be opened from the app list, so it is easy to forget that it is on the phone, and it holds access that tells it a lot about you. Some apps are like this for a good reason: a part of another app, or a service you set up yourself. If you do not know what it is or who put it there, open it in Settings, then remove it or take the access away. An app that switched its own icon off can still show one in the app list, but that icon opens Settings and not the app.",
+  "hiddenAccessibility": "accessibility service",
+  "hiddenDeviceAdmin": "device admin",
+  "hiddenNotificationAccess": "notification access",
+  "hiddenLocation": "location",
+  "hiddenMicrophone": "microphone",
+  "hiddenCamera": "camera",
+  "hiddenSms": "text messages",
+  "hiddenCallLog": "call log",
+  "ruleQuietData": "Unopened apps that still use data",
+  "findingQuietData": "{app} was not opened for 90 days and still sent and received {amount}",
+  "@findingQuietData": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "findingQuietDataAtLeast": "{app} was not opened for 90 days and still sent and received at least {amount}",
+  "@findingQuietDataAtLeast": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whyQuietData": "You have not opened this app for 90 days, yet in that time it sent or received data over Wi-Fi or mobile data. Android does not say what was sent or to whom. Some apps do their work without being opened, such as a widget, a backup or an app that syncs a watch. If you no longer use this one, remove it. If you want to keep it, its page in Settings shows its data use and lets you switch off background data.",
+  "appNoIcon": "Has no icon of its own in the app list",
+  "appDataUsed": "Sent and received {amount} in the last 90 days",
+  "@appDataUsed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "appDataUsedAtLeast": "Sent and received at least {amount} in the last 90 days. Android gave only part of the count.",
+  "@appDataUsedAtLeast": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "appNoDataUsed": "Android counted no data for it in the last 90 days",
+  "checkScreenLock": "Screen lock",
+  "checkEncryption": "Storage encryption",
+  "checkWhyEncryption": "Everything stored on the phone is encrypted, and opens only with your screen lock.",
+  "checkSecurityPatch": "Security update",
+  "checkUsbDebugging": "USB debugging",
+  "checkWirelessDebugging": "Wireless debugging",
+  "checkDeveloperOptions": "Developer options",
+  "checkLockScreenContent": "Message text on the lock screen",
+  "checkWifiScanning": "Wi-Fi scanning while Wi-Fi is off",
+  "checkBluetoothScanning": "Bluetooth scanning while Bluetooth is off",
+  "checkPrivateDns": "Private DNS",
+  "checkWhyPrivateDns": "Private DNS hides the names of the sites you look up from the network you are on, and can block trackers if you pick a filtering service.",
+  "checkVpn": "VPN",
+  "checkWhyVpn": "A VPN hides what you do from the network you are on, and your address from the sites you visit. It moves that trust to the VPN provider.",
+  "checkAdvancedProtection": "Advanced Protection",
+  "checkWhyAdvancedProtection": "Android's Advanced Protection switches on its strongest safeguards at once. Worth it if you are at higher risk.",
+  "checkAlwaysOnVpn": "VPN always on, with nothing allowed outside it",
+  "checkWhyAlwaysOnVpn": "With \"Always-on VPN\" and \"Block connections without VPN\", nothing leaves the phone outside the VPN, not even for a moment while it reconnects. Android does not let apps read this setting.",
+  "checkAdvertisingId": "Advertising ID deleted",
+  "checkWhyAdvertisingId": "The advertising ID lets apps link what you do across them. Delete it under Settings, Privacy, Ads.",
+  "checkAutoReboot": "Auto reboot",
+  "checkWhyAutoReboot": "GrapheneOS can restart the phone when it has not been unlocked for a while, which puts your data back at rest, fully encrypted. Look under Settings, Security & privacy, Exploit protection.",
+  "checkUsbPort": "USB-C port closed while the phone is locked",
+  "checkWhyUsbPort": "GrapheneOS can refuse new USB connections while the phone is locked. Look under Settings, Security & privacy, Exploit protection.",
+  "checkWifiAutoOff": "Wi-Fi switches itself off when not connected",
+  "checkWhyWifiAutoOff": "GrapheneOS can switch Wi-Fi off after it has had no connection for a while. Look under Settings, Network & internet, Internet, Network preferences.",
+  "checkBluetoothAutoOff": "Bluetooth switches itself off when not connected",
+  "checkWhyBluetoothAutoOff": "GrapheneOS can switch Bluetooth off after it has had no connection for a while. Look under Settings, Connected devices, Connection preferences, Bluetooth.",
+  "checkPinScrambling": "Scrambled PIN keypad",
+  "checkWhyPinScrambling": "A keypad with the digits in a new order each time stops someone learning your PIN from where you tap. Look under Settings, Security & privacy, Device unlock.",
+  "checkDuressPin": "Duress PIN",
+  "checkWhyDuressPin": "A second PIN that erases the phone when it is entered. Look under Settings, Security & privacy, Device unlock.",
+  "checkNetworkSensors": "Network and Sensors permissions reviewed",
+  "checkWhyNetworkSensors": "On GrapheneOS every app has a Network and a Sensors permission that you can switch off. Go through your apps and take them away where an app has no need for them.",
+  "findingCostsEach": "Each one takes {points} off the score, and all of this kind together {cap} at most.",
+  "@findingCostsEach": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "acceptedHeading": "You are fine with these",
+  "nothingToLookAt": "Nothing to look at here.",
+  "aboutThisApp": "About this app",
+  "readingPhone": "Reading the phone…",
+  "lastUsedNeedsAccess": "Switch on Usage access to see when it was last used",
+  "lastUsedUnknown": "Android did not say when it was last used",
+  "holdersTitle": "Apps that hold this",
+  "trackersTile": "Trackers",
+  "trackersTileWaiting": "Getting ready…",
+  "trackersScanning": "Checking apps: {done} of {total}",
+  "@trackersScanning": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trackersTileSub": "{count, plural, =0{No tracker code found in your {apps} apps} =1{1 of your {apps} apps contains tracker code} other{{count} of your {apps} apps contain tracker code}}",
+  "@trackersTileSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "apps": {
+        "type": "int"
+      }
+    }
+  },
+  "trackersIntro": "A tracker is code made to collect data about you or about how you use an app. ZT Privacy reads the names of the code inside each app on this phone and compares them with Exodus Privacy's list of known trackers. Nothing is sent anywhere: the list is inside this app.",
+  "trackersCaveat": "This shows that the code is in the app. It does not prove that the code runs, or what it sends. Code whose names were scrambled cannot be seen.",
+  "trackersCredit": "Tracker list: Exodus Privacy, under the Open Database License (ODbL 1.0). {count} trackers, newest entry {date}.",
+  "@trackersCredit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tabByTracker": "By tracker",
+  "appTrackerCount": "{count, plural, =1{Code from 1 tracker} other{Code from {count} trackers}}",
+  "@appTrackerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appNoTrackers": "No tracker code found",
+  "appNotChecked": "Not checked yet",
+  "appUnreadable": "Its code could not be read",
+  "noTrackersAnywhere": "No tracker code was found in these apps.",
+  "noTrackersYet": "No tracker code found so far.",
+  "trackerInApps": "{count, plural, =1{In 1 app} other{In {count} apps}}",
+  "@trackerInApps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appTrackersTitle": "Tracker code",
+  "appTrackersFound": "Contains code from:",
+  "appTrackersNone": "No code from known trackers was found in this app.",
+  "appTrackersNotChecked": "This app has not been checked yet.",
+  "appTrackersUnreadable": "ZT Privacy could not read this app's code.",
+  "kindAds": "Advertising",
+  "kindAnalytics": "Analytics",
+  "kindLocation": "Location",
+  "kindProfiling": "Profiling",
+  "kindIdentification": "Identification",
+  "kindCrashReporting": "Crash reporting",
+  "kindUnknown": "Kind not stated",
+  "trackerAppsTitle": "Apps that contain this code",
+  "trackerNoApps": "No app on this list contains it now.",
+  "trackerReadMore": "Read about it at Exodus Privacy",
+  "ruleTrackerCode": "Tracker code with permissions",
+  "findingTrackerCode": "{count, plural, =1{{app} contains code from 1 tracker and holds sensitive permissions} other{{app} contains code from {count} trackers and holds sensitive permissions}}",
+  "@findingTrackerCode": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whyTrackerCode": "This app contains code made for advertising, analytics or the like, and it also holds a permission that tells it something about you, such as location, contacts, camera or microphone. Finding the code does not prove that it runs or what it sends. The two together are still worth a look: take away the permissions the app does not need, or look for an app without this code.",
+  "appIncomplete": "Part of its code could not be read",
+  "appTrackersIncompleteNone": "No tracker code was found in the part of this app that could be read. The rest could not be read, so it is not known whether the app is free of it.",
+  "appTrackersIncomplete": "Part of this app's code could not be read, so there may be more.",
+  "changesTile": "What changed",
+  "changesTileNew": "{count, plural, =1{1 new change since you last looked} other{{count} new changes since you last looked}}",
+  "@changesTileNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changesTileNothingNew": "Nothing new since you last looked",
+  "changesTileNone": "Nothing has changed yet",
+  "changesIntro": "Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission. The list is kept on this phone only.",
+  "changesEmpty": "Nothing has changed since ZT Privacy first looked at this phone.",
+  "changesNew": "New",
+  "changeNewApp": "{app} was installed. It contains code from: {names}",
+  "@changeNewApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "changeTrackersAdded": "An update of {app} added code from: {names}",
+  "@changeTrackersAdded": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "changeTrackersRemoved": "An update of {app} removed code from: {names}",
+  "@changeTrackersRemoved": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "changePermissionsAdded": "An update of {app} started asking for: {names}",
+  "@changePermissionsAdded": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAppGone": "{app} is no longer on this phone.",
+  "@changeAppGone": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "breachTile": "Breach watch",
+  "breachTileStart": "See whether services you use were breached",
+  "breachTileNoServices": "Pick the services you use",
+  "breachTileOpen": "{count, plural, =1{1 breach to deal with} other{{count} breaches to deal with}}",
+  "@breachTileOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breachTileClear": "{count, plural, =1{Nothing to deal with in 1 service} other{Nothing to deal with in {count} services}}",
+  "@breachTileClear": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breachIntro": "A breach is when a service loses its users' data to someone who should not have it. Pick the services you use, and ZT Privacy tells you which of them were breached, what leaked and what to do about it.",
+  "breachStartExplain": "For this, ZT Privacy downloads the public list of known breaches from Have I Been Pwned. It is the same list for everyone. Nothing about you or the services you pick is sent: the comparison happens on this phone.",
+  "breachDownload": "Download the list",
+  "breachDownloading": "Asking Have I Been Pwned…",
+  "breachDownloadFailed": "The list could not be downloaded ({reason}). Check the connection and try again.",
+  "@breachDownloadFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "breachRefreshFailed": "Could not look for new breaches ({reason}). This is the list of {date}.",
+  "@breachRefreshFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "breachRefresh": "Look for new breaches",
+  "breachOpenTitle": "To deal with",
+  "breachNoServices": "You have not picked any services yet.",
+  "breachNothingOpen": "Nothing to deal with: no known breach of your services is left open.",
+  "breachLeaked": "Leaked: {what}",
+  "@breachLeaked": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "breachServicesTitle": "Services you use",
+  "breachServiceHandled": "{count, plural, =1{1 known breach, dealt with} other{{count} known breaches, all dealt with}}",
+  "@breachServiceHandled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breachServiceNone": "No known breach",
+  "breachAddServices": "Add services",
+  "breachMoreTitle": "Also here",
+  "passwordCheckTile": "Check a password",
+  "passwordCheckTileSub": "See whether a password shows up in known breaches",
+  "breachCredit": "Breach data: Have I Been Pwned, under the Creative Commons Attribution 4.0 licence. {count} breaches, list of {date}.",
+  "@breachCredit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "breachSourceLink": "Open haveibeenpwned.com",
+  "breachUpToDate": "The list is up to date.",
+  "serviceBreachesTitle": "Known breaches",
+  "serviceNoBreaches": "No breach of {name} is known. ZT Privacy looks for new breaches when you open it, once a day at most, and shows one here when it is added to the list.",
+  "@serviceNoBreaches": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceHandleAll": "I dealt with all of these",
+  "serviceRemove": "Stop watching",
+  "serviceRemoved": "{name} is no longer watched.",
+  "@serviceRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "breachStateOpen": "To deal with",
+  "breachStateHandled": "Dealt with",
+  "breachHappened": "Happened: {date}",
+  "@breachHappened": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "breachAddedOn": "Known since: {date}",
+  "@breachAddedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "breachAccounts": "Accounts in it: {count}",
+  "@breachAccounts": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "breachLeakedTitle": "What leaked",
+  "breachUnverified": "Nobody could confirm that this breach is real.",
+  "breachFabricated": "Part of this data was made up.",
+  "breachAdviceTitle": "What to do",
+  "advicePassword": "Change your password at {service}. If you used the same password anywhere else, change it there too.",
+  "@advicePassword": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceSecondStep": "Turn on a second step for signing in (two-factor) where {service} offers it.",
+  "@adviceSecondStep": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceEmail": "Expect more spam and fake emails that mention {service}. Do not follow links in them.",
+  "@adviceEmail": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "advicePhone": "Expect scam calls and text messages. A caller who knows your details is not proof of who they are.",
+  "adviceMoney": "Watch your bank and card statements. Ask your bank for a new card if anything looks wrong.",
+  "adviceQuestions": "Change your security questions, here and wherever you gave the same answers.",
+  "adviceIdentity": "Be careful with anyone who knows these details and says they are a company or an authority.",
+  "adviceUnused": "If you no longer use {service}, ask them to delete your account.",
+  "@adviceUnused": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "breachAboutTitle": "About this breach",
+  "breachEnglishOnly": "The description comes from Have I Been Pwned, in English.",
+  "breachHandle": "I dealt with this",
+  "breachUnhandle": "Not dealt with yet",
+  "breachDisclosure": "Open the service's own notice",
+  "breachSourceNote": "Source: Have I Been Pwned",
+  "breachGone": "This breach is no longer in the list.",
+  "pickerSearch": "Search by name or site",
+  "pickerIntro": "These are the services with a known breach. To watch a service that is not listed, type its site, for example example.com.",
+  "pickerBreaches": "{count, plural, =1{1 known breach} other{{count} known breaches}}",
+  "@pickerBreaches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pickerWatching": "Watching",
+  "pickerCustom": "Watch {site}",
+  "@pickerCustom": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerCustomSub": "No known breach yet. You will see it here if one is added.",
+  "pickerNothing": "No service with a known breach matches. Type a full site name, like example.com, to watch it anyway.",
+  "pickerAdded": "{name} added.",
+  "@pickerAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordIntro": "Type a password to see whether it shows up in known breaches. A password that leaked once is among the first that anyone breaking into accounts will try.",
+  "passwordHow": "The password does not leave this phone. ZT Privacy scrambles it here and sends only the first five characters of the scrambled form to Have I Been Pwned, which answers with about a thousand possible matches. The comparison happens on this phone, and nothing is kept.",
+  "passwordField": "Password",
+  "passwordShow": "Show the password",
+  "passwordHide": "Hide the password",
+  "passwordCheck": "Check",
+  "passwordFound": "{count, plural, =1{This password was seen once in known breaches.} other{This password was seen {shown} times in known breaches.}}",
+  "@passwordFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordFoundAdvice": "Do not use it. If you use it anywhere, change it there.",
+  "passwordNotFound": "This password is not in the known breaches.",
+  "passwordNotFoundNote": "That does not make it a strong password. Long, and different for every service, is what counts.",
+  "passwordFailed": "The check could not be done ({reason}). Check the connection and try again.",
+  "@passwordFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
+}
