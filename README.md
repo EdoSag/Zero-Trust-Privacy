@@ -68,6 +68,16 @@ The first part of the dashboard is here:
   amount. Android says how much, never what or to whom. An app's page
   shows both facts.
 
+- **Check an APK before installing it**: share an APK file to ZT Privacy,
+  or pick one from its dashboard. Without installing it, the app shows who
+  signed it (the key's SHA-256 fingerprint, to compare with the one its
+  maker publishes), the strong access it can ask for (accessibility,
+  notification access, device admin, keyboard, VPN), its permissions and
+  the tracker code in it. When the same app is installed, it also says
+  whether the file comes from the same signing key, whether it is older,
+  and which permissions are new. The file is copied into the app's own
+  folder to be read and deleted when the page closes; nothing is sent.
+
 Still to come: a daily re-scan in the background with a notification, a
 check of an email address against breaches, and the state of the Zero-Trust
 account.

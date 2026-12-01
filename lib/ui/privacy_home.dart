@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../apk/apk_source.dart';
 import '../breaches/breach_providers.dart';
 import '../choices/choices.dart';
 import '../l10n/l10n.dart';
@@ -11,6 +12,7 @@ import '../phone/phone_providers.dart';
 import '../rules/checklist.dart';
 import '../rules/score.dart';
 import '../trackers/tracker_providers.dart';
+import 'apk_check_page.dart';
 import 'apps_page.dart';
 import 'breach_watch_page.dart';
 import 'changes_page.dart';
@@ -31,18 +33,43 @@ class PrivacyHome extends ConsumerStatefulWidget {
 
 class _PrivacyHomeState extends ConsumerState<PrivacyHome>
     with WidgetsBindingObserver {
+  StreamSubscription<void>? _shares;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     // After an unlock the phone may have changed while the app was away.
     Future.microtask(_refresh);
+    // An APK shared to the app: shown once the app is open and unlocked,
+    // whether it came before this screen or while it shows.
+    final apks = ref.read(apkSourceProvider);
+    _shares = apks.shared.listen((_) => _openSharedApk());
+    Future.microtask(_openSharedApk);
   }
 
   @override
   void dispose() {
+    unawaited(_shares?.cancel());
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  Future<void> _openSharedApk() async {
+    if (!mounted) return;
+    final source = ref.read(apkSourceProvider);
+    final ApkCopy? copy;
+    try {
+      copy = await source.takeShared();
+    } on Object {
+      return;
+    }
+    if (copy == null) return;
+    if (!mounted) {
+      if (copy.file case final file?) unawaited(source.delete(file.path));
+      return;
+    }
+    showApkCopy(context, copy);
   }
 
   /// Back from Settings: what was just changed there shows right away.
@@ -272,6 +299,13 @@ class _Dashboard extends ConsumerWidget {
               : l.breachTileOpen(breaches.open.length),
           badge: breaches.open.length,
           onTap: () => push(const BreachWatchPage()),
+        ),
+        _Door(
+          key: const Key('home-apk'),
+          icon: Icons.install_mobile,
+          title: l.apkTile,
+          subtitle: l.apkTileSub,
+          onTap: () => pickAndCheckApk(context, ref),
         ),
         _Door(
           key: const Key('home-checklist'),

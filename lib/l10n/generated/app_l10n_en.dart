@@ -1494,4 +1494,223 @@ class AppL10nEn extends AppL10n {
   String passwordFailed(String reason) {
     return 'The check could not be done ($reason). Check the connection and try again.';
   }
+
+  @override
+  String get apkTile => 'Check an APK';
+
+  @override
+  String get apkTileSub => 'Before installing an app from outside a store';
+
+  @override
+  String get apkTitle => 'Check an APK';
+
+  @override
+  String get apkReading => 'Reading the file…';
+
+  @override
+  String get apkScanning => 'Looking for tracker code…';
+
+  @override
+  String get apkNotAnApp =>
+      'This file is not an app Android can read. Only single .apk files can be checked, not bundles such as .apks or .xapk.';
+
+  @override
+  String get apkTooLarge => 'This file is too large to be an app.';
+
+  @override
+  String get apkNoPicker => 'This phone has no file picker to open.';
+
+  @override
+  String get apkUnreadable => 'The file could not be read.';
+
+  @override
+  String apkVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String apkFile(String name, String size) {
+    return 'File: $name, $size';
+  }
+
+  @override
+  String get apkNotesTitle => 'What to know';
+
+  @override
+  String get apkDifferentKey =>
+      'Signed with another key than the installed app';
+
+  @override
+  String apkDifferentKeyWhy(String app) {
+    return 'Android will not install this file over the installed $app. It may not come from the same maker. Installing it would mean removing the installed app and its data first.';
+  }
+
+  @override
+  String get apkKeyUnknown => 'The signing keys could not be compared';
+
+  @override
+  String get apkKeyUnknownWhy =>
+      'Android did not give the signing key of the file or of the installed app.';
+
+  @override
+  String get apkOlder => 'Older than the installed version';
+
+  @override
+  String apkOlderWhy(String version) {
+    return 'The installed version is $version. An older version can bring back problems fixed since, and installing it means removing the installed app and its data first.';
+  }
+
+  @override
+  String apkBuiltFor(String version) {
+    return 'Built for Android $version';
+  }
+
+  @override
+  String get apkRefusedTargetWhy =>
+      'New Android versions refuse to install apps built for Android 6 or older. An app this old also skips years of protections.';
+
+  @override
+  String get apkAskAccessibility => 'Can ask to be an accessibility service';
+
+  @override
+  String get apkAskNotifications => 'Can ask to read notifications';
+
+  @override
+  String get apkAskDeviceAdmin => 'Can ask to be a device admin';
+
+  @override
+  String get apkAskKeyboard => 'Can be used as a keyboard';
+
+  @override
+  String get apkAskVpn => 'Can run as a VPN';
+
+  @override
+  String get apkWhyKeyboard =>
+      'A keyboard sees everything typed with it. Use one only from a maker you trust.';
+
+  @override
+  String get apkWhyVpn =>
+      'A VPN app can see where all of the phone\'s internet traffic goes. Use one only from a maker you trust.';
+
+  @override
+  String get apkAccessNote =>
+      'Android gives these only once they are switched on by hand in Settings.';
+
+  @override
+  String apkTrackers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Code from $count trackers',
+      one: 'Code from 1 tracker',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkTrackersWhy =>
+      'Kits from other companies are built into it. The list is below.';
+
+  @override
+  String get apkNewPermissions => 'Asks for more than the installed version';
+
+  @override
+  String apkNewPermissionsWhy(String names) {
+    return 'New: $names';
+  }
+
+  @override
+  String get apkNothingStandsOut =>
+      'Nothing stands out. Still, install apps only from makers you trust.';
+
+  @override
+  String get apkInstalledTitle => 'The installed app';
+
+  @override
+  String get apkNotInstalled => 'Not installed on this phone.';
+
+  @override
+  String apkInstalledVersion(String version) {
+    return 'Installed: version $version.';
+  }
+
+  @override
+  String get apkIsNewer => 'This file is a newer version.';
+
+  @override
+  String get apkIsSame => 'This file is the same version.';
+
+  @override
+  String get apkIsOlder => 'This file is an older version.';
+
+  @override
+  String get apkSameKey =>
+      'Signed with the same key as the installed app, so it comes from the same maker.';
+
+  @override
+  String get apkDifferentKeyShort =>
+      'Signed with another key than the installed app.';
+
+  @override
+  String get apkKeyUnknownShort => 'The signing keys could not be compared.';
+
+  @override
+  String get apkNoNewPermissions =>
+      'Asks for no permission the installed version does not.';
+
+  @override
+  String apkNewPermissionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Asks for $count permissions the installed version does not.',
+      one: 'Asks for 1 permission the installed version does not.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkPermissionsTitle => 'Permissions it asks for';
+
+  @override
+  String get apkNoPermissions => 'It asks for no permissions.';
+
+  @override
+  String get apkNoNamedPermissions =>
+      'None of the permissions ZT Privacy points out.';
+
+  @override
+  String apkAllPermissions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count by Android\'s names',
+      one: '1 permission by Android\'s name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkKeyTitle => 'Signing key';
+
+  @override
+  String get apkKeyWhy =>
+      'Some makers publish this fingerprint so that it can be compared before installing.';
+
+  @override
+  String get apkKeyNotRead => 'Android did not give the file\'s signing key.';
+
+  @override
+  String get apkKeyCopy => 'Copy';
+
+  @override
+  String get apkKeyCopied => 'Fingerprint copied';
+
+  @override
+  String get apkPhoneOnly =>
+      'The file was read on this phone only. Nothing was installed or sent, and the copy is deleted when this page closes.';
+
+  @override
+  String get apkHowToInstall =>
+      'To install it, open the file from where it was saved.';
 }

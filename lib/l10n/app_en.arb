@@ -1067,5 +1067,133 @@
         "type": "String"
       }
     }
-  }
+  },
+  "apkTile": "Check an APK",
+  "apkTileSub": "Before installing an app from outside a store",
+  "apkTitle": "Check an APK",
+  "apkReading": "Reading the file…",
+  "apkScanning": "Looking for tracker code…",
+  "apkNotAnApp": "This file is not an app Android can read. Only single .apk files can be checked, not bundles such as .apks or .xapk.",
+  "apkTooLarge": "This file is too large to be an app.",
+  "apkNoPicker": "This phone has no file picker to open.",
+  "apkUnreadable": "The file could not be read.",
+  "apkVersion": "Version {version}",
+  "@apkVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "apkFile": "File: {name}, {size}",
+  "@apkFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "apkNotesTitle": "What to know",
+  "apkDifferentKey": "Signed with another key than the installed app",
+  "apkDifferentKeyWhy": "Android will not install this file over the installed {app}. It may not come from the same maker. Installing it would mean removing the installed app and its data first.",
+  "@apkDifferentKeyWhy": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "apkKeyUnknown": "The signing keys could not be compared",
+  "apkKeyUnknownWhy": "Android did not give the signing key of the file or of the installed app.",
+  "apkOlder": "Older than the installed version",
+  "apkOlderWhy": "The installed version is {version}. An older version can bring back problems fixed since, and installing it means removing the installed app and its data first.",
+  "@apkOlderWhy": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "apkBuiltFor": "Built for Android {version}",
+  "@apkBuiltFor": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "apkRefusedTargetWhy": "New Android versions refuse to install apps built for Android 6 or older. An app this old also skips years of protections.",
+  "apkAskAccessibility": "Can ask to be an accessibility service",
+  "apkAskNotifications": "Can ask to read notifications",
+  "apkAskDeviceAdmin": "Can ask to be a device admin",
+  "apkAskKeyboard": "Can be used as a keyboard",
+  "apkAskVpn": "Can run as a VPN",
+  "apkWhyKeyboard": "A keyboard sees everything typed with it. Use one only from a maker you trust.",
+  "apkWhyVpn": "A VPN app can see where all of the phone's internet traffic goes. Use one only from a maker you trust.",
+  "apkAccessNote": "Android gives these only once they are switched on by hand in Settings.",
+  "apkTrackers": "{count, plural, =1{Code from 1 tracker} other{Code from {count} trackers}}",
+  "@apkTrackers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "apkTrackersWhy": "Kits from other companies are built into it. The list is below.",
+  "apkNewPermissions": "Asks for more than the installed version",
+  "apkNewPermissionsWhy": "New: {names}",
+  "@apkNewPermissionsWhy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "apkNothingStandsOut": "Nothing stands out. Still, install apps only from makers you trust.",
+  "apkInstalledTitle": "The installed app",
+  "apkNotInstalled": "Not installed on this phone.",
+  "apkInstalledVersion": "Installed: version {version}.",
+  "@apkInstalledVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "apkIsNewer": "This file is a newer version.",
+  "apkIsSame": "This file is the same version.",
+  "apkIsOlder": "This file is an older version.",
+  "apkSameKey": "Signed with the same key as the installed app, so it comes from the same maker.",
+  "apkDifferentKeyShort": "Signed with another key than the installed app.",
+  "apkKeyUnknownShort": "The signing keys could not be compared.",
+  "apkNoNewPermissions": "Asks for no permission the installed version does not.",
+  "apkNewPermissionCount": "{count, plural, =1{Asks for 1 permission the installed version does not.} other{Asks for {count} permissions the installed version does not.}}",
+  "@apkNewPermissionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "apkPermissionsTitle": "Permissions it asks for",
+  "apkNoPermissions": "It asks for no permissions.",
+  "apkNoNamedPermissions": "None of the permissions ZT Privacy points out.",
+  "apkAllPermissions": "{count, plural, =1{1 permission by Android's name} other{All {count} by Android's names}}",
+  "@apkAllPermissions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "apkKeyTitle": "Signing key",
+  "apkKeyWhy": "Some makers publish this fingerprint so that it can be compared before installing.",
+  "apkKeyNotRead": "Android did not give the file's signing key.",
+  "apkKeyCopy": "Copy",
+  "apkKeyCopied": "Fingerprint copied",
+  "apkPhoneOnly": "The file was read on this phone only. Nothing was installed or sent, and the copy is deleted when this page closes.",
+  "apkHowToInstall": "To install it, open the file from where it was saved."
 }

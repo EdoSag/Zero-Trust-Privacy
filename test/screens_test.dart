@@ -26,6 +26,7 @@ const dashboardParts = [
   'home-trackers',
   'home-changes',
   'home-breaches',
+  'home-apk',
   'home-checklist',
 ];
 
