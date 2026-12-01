@@ -875,6 +875,8 @@ void main() {
       scans.probe.lists = {
         for (final list in AccessChange.lists) list: listOf(const []),
       };
+      // Readable, and no always-on VPN.
+      setFact(scans.probe, vpnFact, '');
       await scans.open();
 
       scans.probe.lists = {
