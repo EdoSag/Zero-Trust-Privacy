@@ -53,7 +53,8 @@ The first part of the dashboard is here:
   keyboard or always-on VPN, special access such as drawing over other
   apps, or a sensitive permission newly allowed. A permission Android takes
   back and gives again (allowed only this time, or while in use) is told
-  once. A list Android does not give at one look changes nothing.
+  once. A list Android does not give at one look changes nothing, and
+  access Android had never answered about starts at its first answer.
 
 - **Breach watch**: pick the services you use, and the app says which of
   them were breached, when, what leaked and what to do about it. Each breach

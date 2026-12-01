@@ -964,6 +964,62 @@ void main() {
       expect(scans.state.changes, isEmpty);
     });
 
+    test('access Android never answered about starts at its first '
+        'answer', () async {
+      final scans = Scans(
+        probe: phoneWith([
+          maps,
+          userApp('com.bubble', 'Bubble', permissions: {overlay: false}),
+        ]),
+      );
+      // At the first look the admins list, the VPN and Bubble's special
+      // access give no answer.
+      scans.probe
+        ..lists = {
+          for (final list in AccessChange.lists) list: listOf(const []),
+          AccessChange.deviceAdmin: const AccessList(
+            ok: false,
+            items: [],
+            error: 'no',
+          ),
+        }
+        ..mode = (_) => 'SecurityException: busy';
+      await scans.open();
+      expect(scans.cache.kept!.unread['com.maps'], [
+        AccessChange.deviceAdmin,
+        AccessChange.alwaysOnVpn,
+      ]);
+      expect(scans.cache.kept!.unread['com.bubble'], [
+        AccessChange.deviceAdmin,
+        AccessChange.alwaysOnVpn,
+        // Only the special access it asks for was a question.
+        overlay,
+      ]);
+
+      // Answered later, already on: the starting point, not a change.
+      scans.probe
+        ..lists = {
+          for (final list in AccessChange.lists) list: listOf(const []),
+          AccessChange.deviceAdmin: listOf(['com.maps']),
+        }
+        ..mode = (_) => 'allowed';
+      setFact(scans.probe, vpnFact, 'com.maps');
+      await scans.readAgain();
+      expect(scans.state.changes, isEmpty);
+      expect(scans.cache.kept!.unread, isEmpty);
+
+      // From then on, off and on again is told.
+      scans.probe.lists = {AccessChange.deviceAdmin: listOf(const [])};
+      await scans.readAgain();
+      scans.probe.lists = {
+        AccessChange.deviceAdmin: listOf(['com.maps']),
+      };
+      await scans.readAgain();
+      expect(told(scans), [
+        (ChangeKind.accessTurnedOn, 'com.maps', j([AccessChange.deviceAdmin])),
+      ]);
+    });
+
     test('a sensitive permission newly allowed is told once, even when '
         'allowed only this time', () async {
       final torch = userApp(
@@ -1111,6 +1167,9 @@ void main() {
         held: {
           'com.maps': [AccessChange.keyboard, location],
         },
+        unread: {
+          'com.maps': [AccessChange.alwaysOnVpn],
+        },
         heldBaselined: true,
       );
       final back = ScanMemory.fromJson(memory.toJson());
@@ -1118,6 +1177,9 @@ void main() {
         'com.maps': [AccessChange.keyboard, location],
       });
       expect(back.heldBaselined, isTrue);
+      expect(back.unread, {
+        'com.maps': [AccessChange.alwaysOnVpn],
+      });
       // Kept by an older version: nothing held, and not yet started.
       final older = ScanMemory.fromJson({'listVersion': 'v'});
       expect(older.held, isEmpty);

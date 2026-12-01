@@ -20,11 +20,13 @@ class ScanMemory {
     Map<String, AppTrackers>? apps,
     Map<String, List<String>>? asked,
     Map<String, List<String>>? held,
+    Map<String, List<String>>? unread,
     Set<String>? fresh,
     List<Change>? changes,
   }) : apps = apps ?? {},
        asked = asked ?? {},
        held = held ?? {},
+       unread = unread ?? {},
        fresh = fresh ?? {},
        changes = changes ?? [];
 
@@ -47,13 +49,8 @@ class ScanMemory {
             if (name is String) name,
         ],
     },
-    held: {
-      for (final entry in ((json['held'] as Map?) ?? const {}).entries)
-        entry.key as String: [
-          for (final name in entry.value as List)
-            if (name is String) name,
-        ],
-    },
+    held: _lists(json['held']),
+    unread: _lists(json['unread']),
     fresh: {
       for (final package in (json['fresh'] as List?) ?? const [])
         if (package is String) package,
@@ -93,6 +90,11 @@ class ScanMemory {
   /// "only this time" would otherwise be told again at every look.
   final Map<String, List<String>> held;
 
+  /// For each of the user's apps, the access Android never answered about
+  /// since the app was first seen. Its first answer is the starting point,
+  /// not a change. Apps with nothing unread are left out.
+  final Map<String, List<String>> unread;
+
   /// [held] was filled once: from then on an app that is not in it is a
   /// newly installed one.
   bool heldBaselined;
@@ -121,6 +123,7 @@ class ScanMemory {
     'apps': {for (final entry in apps.entries) entry.key: entry.value.toJson()},
     'asked': asked,
     'held': held,
+    'unread': unread,
     'heldBaselined': heldBaselined,
     'fresh': fresh.toList(),
     'changes': [for (final change in changes) change.toJson()],
@@ -241,3 +244,11 @@ class SealedFileScanCache implements ScanCache {
     _key.fillRange(0, _key.length, 0);
   }
 }
+
+Map<String, List<String>> _lists(Object? json) => {
+  for (final entry in ((json as Map?) ?? const {}).entries)
+    entry.key as String: [
+      for (final name in entry.value as List)
+        if (name is String) name,
+    ],
+};

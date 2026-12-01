@@ -312,7 +312,9 @@ class _ScanRun {
   /// permission an update just asked for is told there, not here.
   ///
   /// A list Android did not give this time says nothing: what was known
-  /// from it is kept as it was. True when anything was written down.
+  /// from it is kept as it was. Access Android never answered about for an
+  /// app is not told when the first answer comes: that is its starting
+  /// point. True when anything was written down.
   bool _lookAtAccess(PhoneSnapshot phone, ScanMemory memory) {
     var changed = false;
     final wasBaselined = memory.heldBaselined;
@@ -329,6 +331,14 @@ class _ScanRun {
       final before = memory.held[app.package];
       final kept = before?.toSet() ?? const <String>{};
       bool known(String token) => kept.contains(token);
+      final unanswered = <String>{
+        for (final list in AccessChange.lists)
+          if (!lists.containsKey(list)) list,
+        if (!vpnKnown) AccessChange.alwaysOnVpn,
+        for (final permission in _specialWatched)
+          if (!phone.knowsSpecial(permission, app.package)) permission,
+      };
+      final wasUnread = memory.unread[app.package]?.toSet() ?? const {};
       final now = <String>[
         for (final list in AccessChange.lists)
           if (lists[list]?.contains(app.package) ?? known(list)) list,
@@ -363,24 +373,43 @@ class _ScanRun {
         final added = [
           for (final token in now)
             if (!kept.contains(token) &&
+                !wasUnread.contains(token) &&
                 (!token.contains('.') || askedBefore.contains(token)))
               token,
         ];
         if (added.isNotEmpty) {
           _note(ChangeKind.accessTurnedOn, app, permissions: added);
         }
-        if (now.length == before.length && now.every(kept.contains)) continue;
+      }
+      // A new app starts with all it got no answer about; a known one
+      // keeps those still waiting for their first answer.
+      final unread = before == null
+          ? unanswered
+          : wasUnread.intersection(unanswered);
+      if (unread.length != wasUnread.length) {
+        if (unread.isEmpty) {
+          memory.unread.remove(app.package);
+        } else {
+          memory.unread[app.package] = unread.toList();
+        }
+        changed = true;
+      }
+      if (before != null &&
+          now.length == before.length &&
+          now.every(kept.contains)) {
+        continue;
       }
       memory.held[app.package] = now;
       changed = true;
     }
-    final count = memory.held.length;
+    final count = memory.held.length + memory.unread.length;
     memory.held.removeWhere((package, _) => !mine.contains(package));
+    memory.unread.removeWhere((package, _) => !mine.contains(package));
     if (!wasBaselined) {
       memory.heldBaselined = true;
       changed = true;
     }
-    return changed || memory.held.length != count;
+    return changed || memory.held.length + memory.unread.length != count;
   }
 
   /// Compares what the user's apps ask for with the last look. True when
