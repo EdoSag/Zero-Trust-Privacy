@@ -1485,4 +1485,221 @@ class AppL10nHe extends AppL10n {
   String passwordFailed(String reason) {
     return 'לא ניתן היה לבצע את הבדיקה ($reason). כדאי לבדוק את החיבור ולנסות שוב.';
   }
+
+  @override
+  String get apkTile => 'בדיקת APK';
+
+  @override
+  String get apkTileSub => 'לפני התקנת אפליקציה שלא מחנות';
+
+  @override
+  String get apkTitle => 'בדיקת APK';
+
+  @override
+  String get apkReading => 'קורא את הקובץ…';
+
+  @override
+  String get apkScanning => 'מחפש קוד של רכיבי מעקב…';
+
+  @override
+  String get apkNotAnApp =>
+      'הקובץ הזה אינו אפליקציה שאנדרואיד יכול לקרוא. אפשר לבדוק רק קובצי APK בודדים, לא חבילות כמו APKS או XAPK.';
+
+  @override
+  String get apkTooLarge => 'הקובץ גדול מכדי להיות אפליקציה.';
+
+  @override
+  String get apkNoPicker => 'בטלפון הזה אין בוחר קבצים לפתיחה.';
+
+  @override
+  String get apkUnreadable => 'לא ניתן היה לקרוא את הקובץ.';
+
+  @override
+  String apkVersion(String version) {
+    return 'גרסה $version';
+  }
+
+  @override
+  String apkFile(String name, String size) {
+    return 'קובץ: $name, $size';
+  }
+
+  @override
+  String get apkNotesTitle => 'מה כדאי לדעת';
+
+  @override
+  String get apkDifferentKey => 'חתום במפתח אחר מזה של האפליקציה המותקנת';
+
+  @override
+  String apkDifferentKeyWhy(String app) {
+    return 'אנדרואיד לא יתקין את הקובץ הזה מעל $app המותקנת. ייתכן שהוא לא מאותו יוצר. כדי להתקין אותו צריך קודם להסיר את האפליקציה המותקנת ואת הנתונים שלה.';
+  }
+
+  @override
+  String get apkKeyUnknown => 'לא ניתן היה להשוות את מפתחות החתימה';
+
+  @override
+  String get apkKeyUnknownWhy =>
+      'אנדרואיד לא מסר את מפתח החתימה של הקובץ או של האפליקציה המותקנת.';
+
+  @override
+  String get apkOlder => 'ישן יותר מהגרסה המותקנת';
+
+  @override
+  String apkOlderWhy(String version) {
+    return 'הגרסה המותקנת היא $version. גרסה ישנה יותר עלולה להחזיר בעיות שתוקנו מאז, וכדי להתקין אותה צריך קודם להסיר את האפליקציה המותקנת ואת הנתונים שלה.';
+  }
+
+  @override
+  String apkBuiltFor(String version) {
+    return 'נבנתה עבור אנדרואיד $version';
+  }
+
+  @override
+  String get apkRefusedTargetWhy =>
+      'גרסאות אנדרואיד חדשות מסרבות להתקין אפליקציות שנבנו עבור אנדרואיד 6 או ישן יותר. אפליקציה ישנה כל כך גם מדלגת על שנים של הגנות.';
+
+  @override
+  String get apkAskAccessibility => 'יכולה לבקש להיות שירות נגישות';
+
+  @override
+  String get apkAskNotifications => 'יכולה לבקש לקרוא התראות';
+
+  @override
+  String get apkAskDeviceAdmin => 'יכולה לבקש לנהל את המכשיר';
+
+  @override
+  String get apkAskKeyboard => 'יכולה לשמש כמקלדת';
+
+  @override
+  String get apkAskVpn => 'יכולה לפעול כ-VPN';
+
+  @override
+  String get apkWhyKeyboard =>
+      'מקלדת רואה כל מה שמוקלד בה. כדאי להשתמש רק במקלדת של יוצר אמין.';
+
+  @override
+  String get apkWhyVpn =>
+      'אפליקציית VPN יכולה לראות לאן הולכת כל תעבורת האינטרנט של הטלפון. כדאי להשתמש רק ב-VPN של יוצר אמין.';
+
+  @override
+  String get apkAccessNote =>
+      'אנדרואיד נותן גישות כאלה רק אחרי הפעלה ידנית בהגדרות.';
+
+  @override
+  String apkTrackers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'קוד של $count רכיבי מעקב',
+      one: 'קוד של רכיב מעקב אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkTrackersWhy =>
+      'ערכות של חברות אחרות בנויות בתוכה. הרשימה למטה.';
+
+  @override
+  String get apkNewPermissions => 'מבקשת יותר מהגרסה המותקנת';
+
+  @override
+  String apkNewPermissionsWhy(String names) {
+    return 'חדש: $names';
+  }
+
+  @override
+  String get apkNothingStandsOut =>
+      'שום דבר לא בולט. ובכל זאת, כדאי להתקין אפליקציות רק מיוצרים אמינים.';
+
+  @override
+  String get apkInstalledTitle => 'האפליקציה המותקנת';
+
+  @override
+  String get apkNotInstalled => 'לא מותקנת בטלפון הזה.';
+
+  @override
+  String apkInstalledVersion(String version) {
+    return 'מותקנת: גרסה $version.';
+  }
+
+  @override
+  String get apkIsNewer => 'הקובץ הוא גרסה חדשה יותר.';
+
+  @override
+  String get apkIsSame => 'הקובץ הוא אותה גרסה.';
+
+  @override
+  String get apkIsOlder => 'הקובץ הוא גרסה ישנה יותר.';
+
+  @override
+  String get apkSameKey =>
+      'חתום באותו מפתח כמו האפליקציה המותקנת, כלומר מאותו יוצר.';
+
+  @override
+  String get apkDifferentKeyShort => 'חתום במפתח אחר מזה של האפליקציה המותקנת.';
+
+  @override
+  String get apkKeyUnknownShort => 'לא ניתן היה להשוות את מפתחות החתימה.';
+
+  @override
+  String get apkNoNewPermissions =>
+      'לא מבקשת אף הרשאה שהגרסה המותקנת לא מבקשת.';
+
+  @override
+  String apkNewPermissionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'מבקשת $count הרשאות שהגרסה המותקנת לא מבקשת.',
+      one: 'מבקשת הרשאה אחת שהגרסה המותקנת לא מבקשת.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkPermissionsTitle => 'הרשאות שהיא מבקשת';
+
+  @override
+  String get apkNoPermissions => 'לא מבקשת אף הרשאה.';
+
+  @override
+  String get apkNoNamedPermissions =>
+      'אף אחת מההרשאות ש-ZT Privacy מצביע עליהן.';
+
+  @override
+  String apkAllPermissions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'כל $count ההרשאות בשמות של אנדרואיד',
+      one: 'הרשאה אחת בשם של אנדרואיד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkKeyTitle => 'מפתח חתימה';
+
+  @override
+  String get apkKeyWhy =>
+      'יש יוצרים שמפרסמים את טביעת האצבע הזו, כדי שאפשר יהיה להשוות לפני ההתקנה.';
+
+  @override
+  String get apkKeyNotRead => 'אנדרואיד לא מסר את מפתח החתימה של הקובץ.';
+
+  @override
+  String get apkKeyCopy => 'העתקה';
+
+  @override
+  String get apkKeyCopied => 'טביעת האצבע הועתקה';
+
+  @override
+  String get apkPhoneOnly =>
+      'הקובץ נקרא בטלפון הזה בלבד. שום דבר לא הותקן או נשלח, והעותק נמחק כשהדף הזה נסגר.';
+
+  @override
+  String get apkHowToInstall =>
+      'כדי להתקין אותו, יש לפתוח את הקובץ מהמקום שבו נשמר.';
 }

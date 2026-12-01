@@ -1,7 +1,7 @@
 name: zerotrust_privacy
 description: "Zero-Trust Privacy: see how private your phone is, and what to fix first."
 publish_to: none
-version: 0.6.1+7
+version: 0.7.0+8
 
 environment:
   sdk: ^3.10.7

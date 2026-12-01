@@ -2388,6 +2388,336 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The check could not be done ({reason}). Check the connection and try again.'**
   String passwordFailed(String reason);
+
+  /// No description provided for @apkTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Check an APK'**
+  String get apkTile;
+
+  /// No description provided for @apkTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Before installing an app from outside a store'**
+  String get apkTileSub;
+
+  /// No description provided for @apkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check an APK'**
+  String get apkTitle;
+
+  /// No description provided for @apkReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the file…'**
+  String get apkReading;
+
+  /// No description provided for @apkScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for tracker code…'**
+  String get apkScanning;
+
+  /// No description provided for @apkNotAnApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not an app Android can read. Only single .apk files can be checked, not bundles such as .apks or .xapk.'**
+  String get apkNotAnApp;
+
+  /// No description provided for @apkTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large to be an app.'**
+  String get apkTooLarge;
+
+  /// No description provided for @apkNoPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no file picker to open.'**
+  String get apkNoPicker;
+
+  /// No description provided for @apkUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read.'**
+  String get apkUnreadable;
+
+  /// No description provided for @apkVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String apkVersion(String version);
+
+  /// No description provided for @apkFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File: {name}, {size}'**
+  String apkFile(String name, String size);
+
+  /// No description provided for @apkNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What to know'**
+  String get apkNotesTitle;
+
+  /// No description provided for @apkDifferentKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed with another key than the installed app'**
+  String get apkDifferentKey;
+
+  /// No description provided for @apkDifferentKeyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Android will not install this file over the installed {app}. It may not come from the same maker. Installing it would mean removing the installed app and its data first.'**
+  String apkDifferentKeyWhy(String app);
+
+  /// No description provided for @apkKeyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The signing keys could not be compared'**
+  String get apkKeyUnknown;
+
+  /// No description provided for @apkKeyUnknownWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Android did not give the signing key of the file or of the installed app.'**
+  String get apkKeyUnknownWhy;
+
+  /// No description provided for @apkOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older than the installed version'**
+  String get apkOlder;
+
+  /// No description provided for @apkOlderWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The installed version is {version}. An older version can bring back problems fixed since, and installing it means removing the installed app and its data first.'**
+  String apkOlderWhy(String version);
+
+  /// No description provided for @apkBuiltFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Built for Android {version}'**
+  String apkBuiltFor(String version);
+
+  /// No description provided for @apkRefusedTargetWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'New Android versions refuse to install apps built for Android 6 or older. An app this old also skips years of protections.'**
+  String get apkRefusedTargetWhy;
+
+  /// No description provided for @apkAskAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Can ask to be an accessibility service'**
+  String get apkAskAccessibility;
+
+  /// No description provided for @apkAskNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Can ask to read notifications'**
+  String get apkAskNotifications;
+
+  /// No description provided for @apkAskDeviceAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Can ask to be a device admin'**
+  String get apkAskDeviceAdmin;
+
+  /// No description provided for @apkAskKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be used as a keyboard'**
+  String get apkAskKeyboard;
+
+  /// No description provided for @apkAskVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'Can run as a VPN'**
+  String get apkAskVpn;
+
+  /// No description provided for @apkWhyKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'A keyboard sees everything typed with it. Use one only from a maker you trust.'**
+  String get apkWhyKeyboard;
+
+  /// No description provided for @apkWhyVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'A VPN app can see where all of the phone\'s internet traffic goes. Use one only from a maker you trust.'**
+  String get apkWhyVpn;
+
+  /// No description provided for @apkAccessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Android gives these only once they are switched on by hand in Settings.'**
+  String get apkAccessNote;
+
+  /// No description provided for @apkTrackers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Code from 1 tracker} other{Code from {count} trackers}}'**
+  String apkTrackers(int count);
+
+  /// No description provided for @apkTrackersWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Kits from other companies are built into it. The list is below.'**
+  String get apkTrackersWhy;
+
+  /// No description provided for @apkNewPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for more than the installed version'**
+  String get apkNewPermissions;
+
+  /// No description provided for @apkNewPermissionsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'New: {names}'**
+  String apkNewPermissionsWhy(String names);
+
+  /// No description provided for @apkNothingStandsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing stands out. Still, install apps only from makers you trust.'**
+  String get apkNothingStandsOut;
+
+  /// No description provided for @apkInstalledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The installed app'**
+  String get apkInstalledTitle;
+
+  /// No description provided for @apkNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not installed on this phone.'**
+  String get apkNotInstalled;
+
+  /// No description provided for @apkInstalledVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed: version {version}.'**
+  String apkInstalledVersion(String version);
+
+  /// No description provided for @apkIsNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is a newer version.'**
+  String get apkIsNewer;
+
+  /// No description provided for @apkIsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is the same version.'**
+  String get apkIsSame;
+
+  /// No description provided for @apkIsOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is an older version.'**
+  String get apkIsOlder;
+
+  /// No description provided for @apkSameKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed with the same key as the installed app, so it comes from the same maker.'**
+  String get apkSameKey;
+
+  /// No description provided for @apkDifferentKeyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed with another key than the installed app.'**
+  String get apkDifferentKeyShort;
+
+  /// No description provided for @apkKeyUnknownShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The signing keys could not be compared.'**
+  String get apkKeyUnknownShort;
+
+  /// No description provided for @apkNoNewPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for no permission the installed version does not.'**
+  String get apkNoNewPermissions;
+
+  /// No description provided for @apkNewPermissionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Asks for 1 permission the installed version does not.} other{Asks for {count} permissions the installed version does not.}}'**
+  String apkNewPermissionCount(int count);
+
+  /// No description provided for @apkPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions it asks for'**
+  String get apkPermissionsTitle;
+
+  /// No description provided for @apkNoPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'It asks for no permissions.'**
+  String get apkNoPermissions;
+
+  /// No description provided for @apkNoNamedPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the permissions ZT Privacy points out.'**
+  String get apkNoNamedPermissions;
+
+  /// No description provided for @apkAllPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 permission by Android\'s name} other{All {count} by Android\'s names}}'**
+  String apkAllPermissions(int count);
+
+  /// No description provided for @apkKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing key'**
+  String get apkKeyTitle;
+
+  /// No description provided for @apkKeyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Some makers publish this fingerprint so that it can be compared before installing.'**
+  String get apkKeyWhy;
+
+  /// No description provided for @apkKeyNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Android did not give the file\'s signing key.'**
+  String get apkKeyNotRead;
+
+  /// No description provided for @apkKeyCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get apkKeyCopy;
+
+  /// No description provided for @apkKeyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint copied'**
+  String get apkKeyCopied;
+
+  /// No description provided for @apkPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was read on this phone only. Nothing was installed or sent, and the copy is deleted when this page closes.'**
+  String get apkPhoneOnly;
+
+  /// No description provided for @apkHowToInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'To install it, open the file from where it was saved.'**
+  String get apkHowToInstall;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

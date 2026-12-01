@@ -60,6 +60,15 @@
                  IncomingLinks), not Flutter's router: AppGate has no route
                  for them. -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
+            <!-- "Check an APK": an app file shared from a file manager or a
+                 browser's downloads is read before it is installed. Only
+                 sharing, not opening: the phone's installer stays the app
+                 that opens an APK. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="application/vnd.android.package-archive"/>
+            </intent-filter>
             <!-- Password-reset emails: https://zerotrust.bz/auth/privacy/#token_hash=… -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>

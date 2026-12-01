@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
+import 'package:zerotrust_privacy/apk/apk_source.dart';
 import 'package:zerotrust_privacy/app/privacy_config.dart';
 import 'package:zerotrust_privacy/breaches/breach.dart';
 import 'package:zerotrust_privacy/breaches/breach_providers.dart';
@@ -20,6 +21,7 @@ import 'package:zerotrust_privacy/scan/tracker_scan.dart';
 import 'package:zerotrust_privacy/trackers/tracker_providers.dart';
 import 'package:zerotrust_privacy/ui/widgets.dart';
 
+import 'fake_apk.dart';
 import 'fake_breaches.dart';
 import 'fake_phone.dart';
 
@@ -191,6 +193,9 @@ class World {
   final breachStore = MemoryBreachStore();
   final watch = MemoryWatch();
 
+  /// APK files picked or shared, and what Android says about them.
+  final apks = FakeApkSource();
+
   /// The time Breach watch goes by.
   DateTime now = DateTime(2026, 11, 28, 12);
 
@@ -225,6 +230,7 @@ class World {
     breachParserProvider.overrideWithValue((body) async => parseBreaches(body)),
     breachClockProvider.overrideWithValue(() => now),
     watchRepositoryProvider.overrideWithValue(watch),
+    apkSourceProvider.overrideWithValue(apks),
     linkOpenerProvider.overrideWithValue((url) async {
       links.add(url);
       return true;
