@@ -16,12 +16,15 @@ class ScanMemory {
     this.system = '',
     this.baselined = false,
     this.seenAt = 0,
+    this.heldBaselined = false,
     Map<String, AppTrackers>? apps,
     Map<String, List<String>>? asked,
+    Map<String, List<String>>? held,
     Set<String>? fresh,
     List<Change>? changes,
   }) : apps = apps ?? {},
        asked = asked ?? {},
+       held = held ?? {},
        fresh = fresh ?? {},
        changes = changes ?? [];
 
@@ -30,6 +33,7 @@ class ScanMemory {
     system: json['system'] as String? ?? '',
     baselined: json['baselined'] == true,
     seenAt: (json['seenAt'] as num?)?.toInt() ?? 0,
+    heldBaselined: json['heldBaselined'] == true,
     apps: {
       for (final entry in ((json['apps'] as Map?) ?? const {}).entries)
         entry.key as String: AppTrackers.fromJson(
@@ -38,6 +42,13 @@ class ScanMemory {
     },
     asked: {
       for (final entry in ((json['asked'] as Map?) ?? const {}).entries)
+        entry.key as String: [
+          for (final name in entry.value as List)
+            if (name is String) name,
+        ],
+    },
+    held: {
+      for (final entry in ((json['held'] as Map?) ?? const {}).entries)
         entry.key as String: [
           for (final name in entry.value as List)
             if (name is String) name,
@@ -76,6 +87,16 @@ class ScanMemory {
   /// when the phone was last looked at.
   final Map<String, List<String>> asked;
 
+  /// For each of the user's apps, the strong access it held when the phone
+  /// was last looked at ([ChangeKind.accessTurnedOn]). A sensitive
+  /// permission stays here once seen held, as long as the app asks for it:
+  /// "only this time" would otherwise be told again at every look.
+  final Map<String, List<String>> held;
+
+  /// [held] was filled once: from then on an app that is not in it is a
+  /// newly installed one.
+  bool heldBaselined;
+
   /// Newly installed apps whose code was not read yet.
   final Set<String> fresh;
 
@@ -99,6 +120,8 @@ class ScanMemory {
     'seenAt': seenAt,
     'apps': {for (final entry in apps.entries) entry.key: entry.value.toJson()},
     'asked': asked,
+    'held': held,
+    'heldBaselined': heldBaselined,
     'fresh': fresh.toList(),
     'changes': [for (final change in changes) change.toJson()],
   };

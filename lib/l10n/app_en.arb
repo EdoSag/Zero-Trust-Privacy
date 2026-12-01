@@ -783,7 +783,7 @@
   },
   "changesTileNothingNew": "Nothing new since you last looked",
   "changesTileNone": "Nothing has changed yet",
-  "changesIntro": "Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission. The list is kept on this phone only.",
+  "changesIntro": "Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission, and strong access switched on for an app, such as an accessibility service or a sensitive permission it now holds. The list is kept on this phone only.",
   "changesEmpty": "Nothing has changed since ZT Privacy first looked at this phone.",
   "changesNew": "New",
   "changeNewApp": "{app} was installed. It contains code from: {names}",
@@ -1195,5 +1195,18 @@
   "apkKeyCopy": "Copy",
   "apkKeyCopied": "Fingerprint copied",
   "apkPhoneOnly": "The file was read on this phone only. Nothing was installed or sent, and the copy is deleted when this page closes.",
-  "apkHowToInstall": "To install it, open the file from where it was saved."
+  "apkHowToInstall": "To install it, open the file from where it was saved.",
+  "changeAccessTurnedOn": "Access switched on for {app}: {names}",
+  "@changeAccessTurnedOn": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKeyboard": "keyboard",
+  "accessAlwaysOnVpn": "always-on VPN"
 }

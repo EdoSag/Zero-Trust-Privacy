@@ -48,6 +48,12 @@ The first part of the dashboard is here:
   for a sensitive permission. The first look at a phone is the starting
   point, not a change, and a newer tracker list is never told as a change in
   an app. The dashboard counts what is new since the list was last opened.
+  It also tells when access is switched on for an app with no update at
+  all: a new accessibility service, device admin, notification access,
+  keyboard or always-on VPN, special access such as drawing over other
+  apps, or a sensitive permission newly allowed. A permission Android takes
+  back and gives again (allowed only this time, or while in use) is told
+  once. A list Android does not give at one look changes nothing.
 
 - **Breach watch**: pick the services you use, and the app says which of
   them were breached, when, what leaked and what to do about it. Each breach

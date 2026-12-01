@@ -83,6 +83,15 @@ final scanActivityProvider = Provider<void Function()>(
 /// The time, for the date on a change. Tests set their own.
 final scanClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
+/// The special accesses whose switching on is told in What changed: the
+/// ones the app names everywhere else.
+const _specialWatched = [
+  allFilesPermission,
+  overlayPermission,
+  installAppsPermission,
+  usageAccessPermission,
+];
+
 /// Where the scan of the phone's apps stands.
 class TrackerScanState {
   const TrackerScanState({
@@ -297,6 +306,84 @@ class _ScanRun {
     );
   }
 
+  /// Compares the strong access the user's apps hold with the last look,
+  /// and tells what was switched on. Runs before [_lookAtPermissions], so
+  /// that what an app asked for at the last look is still known: a
+  /// permission an update just asked for is told there, not here.
+  ///
+  /// A list Android did not give this time says nothing: what was known
+  /// from it is kept as it was. True when anything was written down.
+  bool _lookAtAccess(PhoneSnapshot phone, ScanMemory memory) {
+    var changed = false;
+    final wasBaselined = memory.heldBaselined;
+    final lists = {
+      for (final list in AccessChange.lists)
+        if (phone.accessLists[list]?.ok ?? false) list: phone.listed(list),
+    };
+    final vpnKnown = phone.facts['secure.always_on_vpn_app']?.ok ?? false;
+    final vpn = phone.fact('secure.always_on_vpn_app');
+    final specialKnown = !phone.errors.containsKey('accessAnswers');
+    final mine = <String>{};
+    for (final app in phone.userApps) {
+      if (app.package == DeepModeReport.ownPackage) continue;
+      mine.add(app.package);
+      final before = memory.held[app.package];
+      final kept = before?.toSet() ?? const <String>{};
+      bool known(String token) => kept.contains(token);
+      final now = <String>[
+        for (final list in AccessChange.lists)
+          if (lists[list]?.contains(app.package) ?? known(list)) list,
+        if (vpnKnown ? vpn == app.package : known(AccessChange.alwaysOnVpn))
+          AccessChange.alwaysOnVpn,
+        for (final permission in _specialWatched)
+          if (specialKnown
+              ? phone.holdsSpecial(permission, app.package)
+              : known(permission))
+            permission,
+        for (final permission in sensitivePermissions)
+          if (app.holds(permission) ||
+              (known(permission) && app.requests(permission)))
+            permission,
+      ];
+      if (before == null) {
+        // Installed since the last look (unless this is the first look of
+        // all): what it was given at once is told, all but the permissions
+        // every new app asks for while it is set up.
+        if (wasBaselined) {
+          final given = [
+            for (final token in now)
+              if (!token.contains('.') || _specialWatched.contains(token))
+                token,
+          ];
+          if (given.isNotEmpty) {
+            _note(ChangeKind.accessTurnedOn, app, permissions: given);
+          }
+        }
+      } else {
+        final askedBefore = memory.asked[app.package]?.toSet() ?? const {};
+        final added = [
+          for (final token in now)
+            if (!kept.contains(token) &&
+                (!token.contains('.') || askedBefore.contains(token)))
+              token,
+        ];
+        if (added.isNotEmpty) {
+          _note(ChangeKind.accessTurnedOn, app, permissions: added);
+        }
+        if (now.length == before.length && now.every(kept.contains)) continue;
+      }
+      memory.held[app.package] = now;
+      changed = true;
+    }
+    final count = memory.held.length;
+    memory.held.removeWhere((package, _) => !mine.contains(package));
+    if (!wasBaselined) {
+      memory.heldBaselined = true;
+      changed = true;
+    }
+    return changed || memory.held.length != count;
+  }
+
   /// Compares what the user's apps ask for with the last look. True when
   /// anything was written down.
   bool _lookAtPermissions(PhoneSnapshot phone, ScanMemory memory) {
@@ -350,7 +437,8 @@ class _ScanRun {
     }
 
     final installed = phone.byPackage;
-    var changed = _lookAtPermissions(phone, memory);
+    var changed = _lookAtAccess(phone, memory);
+    changed = _lookAtPermissions(phone, memory) || changed;
     final system = phone.fact('build.display') ?? '';
     if (memory.system != system) {
       // The phone was updated: its own apps were replaced under the same

@@ -836,6 +836,274 @@ void main() {
     });
   });
 
+  group('strong access switched on', () {
+    const location = 'android.permission.ACCESS_FINE_LOCATION';
+    const contacts = 'android.permission.READ_CONTACTS';
+    const overlay = 'android.permission.SYSTEM_ALERT_WINDOW';
+    const vpnFact = 'secure.always_on_vpn_app';
+
+    String j(List<String> names) => names.join(', ');
+
+    List<(ChangeKind, String, String)> told(Scans scans) => [
+      for (final change in scans.state.changes)
+        if (change.kind == ChangeKind.accessTurnedOn)
+          (change.kind, change.package, j(change.permissions)),
+    ];
+
+    AccessList listOf(List<String> packages) =>
+        AccessList(ok: true, items: [for (final p in packages) '$p/.Part']);
+
+    test(
+      'the first look with this version is the start, not a change',
+      () async {
+        final scans = Scans(probe: phoneWith([maps, notes]));
+        scans.probe.lists = {
+          'accessibilityServices': listOf(['com.maps']),
+        };
+        await scans.open();
+        expect(scans.state.changes, isEmpty);
+        expect(scans.cache.kept!.heldBaselined, isTrue);
+        expect(scans.cache.kept!.held, {
+          'com.maps': [AccessChange.accessibility],
+          'com.notes': <String>[],
+        });
+      },
+    );
+
+    test('a list Android gives is compared, app by app', () async {
+      final scans = Scans(probe: phoneWith([maps, notes, game]));
+      scans.probe.lists = {
+        for (final list in AccessChange.lists) list: listOf(const []),
+      };
+      await scans.open();
+
+      scans.probe.lists = {
+        AccessChange.accessibility: listOf(['com.notes']),
+        AccessChange.deviceAdmin: listOf(['com.notes', 'com.game']),
+        AccessChange.notificationAccess: listOf(['com.maps']),
+        AccessChange.keyboard: listOf(['com.game']),
+      };
+      setFact(scans.probe, vpnFact, 'com.maps');
+      await scans.readAgain();
+
+      // In the order of Android's lists, the always-on VPN after them.
+      expect(told(scans).toSet(), {
+        (
+          ChangeKind.accessTurnedOn,
+          'com.notes',
+          j([AccessChange.accessibility, AccessChange.deviceAdmin]),
+        ),
+        (
+          ChangeKind.accessTurnedOn,
+          'com.game',
+          j([AccessChange.deviceAdmin, AccessChange.keyboard]),
+        ),
+        (
+          ChangeKind.accessTurnedOn,
+          'com.maps',
+          j([AccessChange.notificationAccess, AccessChange.alwaysOnVpn]),
+        ),
+      });
+      expect(scans.state.changes.length, 3);
+
+      // Told once; switched off and on again is told again.
+      await scans.readAgain();
+      expect(scans.state.changes.length, 3);
+      scans.probe.lists = {
+        for (final list in AccessChange.lists) list: listOf(const []),
+      };
+      await scans.readAgain();
+      expect(scans.state.changes.length, 3);
+      scans.probe.lists = {
+        AccessChange.keyboard: listOf(['com.game']),
+      };
+      await scans.readAgain();
+      expect(told(scans).first, (
+        ChangeKind.accessTurnedOn,
+        'com.game',
+        j([AccessChange.keyboard]),
+      ));
+    });
+
+    test('a list Android did not give this time changes nothing', () async {
+      final scans = Scans(probe: phoneWith([maps, notes]));
+      scans.probe.lists = {
+        AccessChange.accessibility: listOf(['com.maps']),
+      };
+      setFact(scans.probe, vpnFact, 'com.maps');
+      await scans.open();
+
+      // Not readable this time: Maps still counts as holding it, and Notes
+      // is not said to have gained anything.
+      scans.probe
+        ..lists = const {
+          'accessibilityServices': AccessList(
+            ok: false,
+            items: [],
+            error: 'SecurityException: no',
+          ),
+        }
+        ..values = [
+          for (final fact in scans.probe.values)
+            if (fact.id != vpnFact) fact,
+          const ProbeValue(id: vpnFact, ok: false, error: 'refused'),
+        ];
+      await scans.readAgain();
+      expect(scans.state.changes, isEmpty);
+      expect(scans.cache.kept!.held['com.maps'], [
+        AccessChange.accessibility,
+        AccessChange.alwaysOnVpn,
+      ]);
+
+      // Readable again, the same as before: nothing to tell.
+      scans.probe.lists = {
+        AccessChange.accessibility: listOf(['com.maps']),
+      };
+      setFact(scans.probe, vpnFact, 'com.maps');
+      await scans.readAgain();
+      expect(scans.state.changes, isEmpty);
+    });
+
+    test('a sensitive permission newly allowed is told once, even when '
+        'allowed only this time', () async {
+      final torch = userApp(
+        'com.torch',
+        'Torch',
+        permissions: {location: false, contacts: false},
+      );
+      final scans = Scans(probe: phoneWith([torch]));
+      await scans.open();
+
+      scans.probe.installed = [
+        userApp(
+          'com.torch',
+          'Torch',
+          permissions: {location: true, contacts: false},
+        ),
+      ];
+      await scans.readAgain();
+      expect(told(scans), [
+        (ChangeKind.accessTurnedOn, 'com.torch', j([location])),
+      ]);
+
+      // Allowed only while in use, or only this time: Android takes it back
+      // and gives it again. That is not told again.
+      scans.probe.installed = [torch];
+      await scans.readAgain();
+      scans.probe.installed = [
+        userApp(
+          'com.torch',
+          'Torch',
+          permissions: {location: true, contacts: false},
+        ),
+      ];
+      await scans.readAgain();
+      expect(told(scans).length, 1);
+    });
+
+    test('a permission an update just asked for is told as asked for, not '
+        'as given', () async {
+      final torch = userApp('com.torch', 'Torch', lastUpdate: 1);
+      final scans = Scans(probe: phoneWith([torch]));
+      await scans.open();
+
+      scans.probe.installed = [
+        userApp(
+          'com.torch',
+          'Torch',
+          lastUpdate: 2,
+          permissions: {location: true, overlay: true},
+        ),
+      ];
+      await scans.readAgain();
+      expect(scans.state.changes.map((c) => c.kind), [
+        ChangeKind.permissionsAdded,
+      ]);
+    });
+
+    test('special access switched on is told', () async {
+      final scans = Scans(
+        probe: phoneWith([
+          userApp('com.bubble', 'Bubble', permissions: {overlay: false}),
+        ]),
+      );
+      scans.probe.mode = (_) => 'default';
+      await scans.open();
+
+      scans.probe.mode = (_) => 'allowed';
+      await scans.readAgain();
+      expect(told(scans), [
+        (ChangeKind.accessTurnedOn, 'com.bubble', j([overlay])),
+      ]);
+    });
+
+    test('a new app is told with the access it was given, not with '
+        'permissions', () async {
+      final scans = Scans(probe: phoneWith([maps]));
+      await scans.open();
+
+      scans.probe
+        ..installed = [
+          maps,
+          userApp('com.reader', 'Reader', permissions: {location: true}),
+          userApp('com.calm', 'Calm', permissions: {location: true}),
+        ]
+        ..lists = {
+          AccessChange.accessibility: listOf(['com.reader']),
+        };
+      await scans.readAgain();
+      // A permission is asked for in front of the user when the app opens;
+      // an accessibility service is switched on deep in Settings.
+      expect(told(scans), [
+        (
+          ChangeKind.accessTurnedOn,
+          'com.reader',
+          j([AccessChange.accessibility]),
+        ),
+      ]);
+    });
+
+    test('ZT Privacy itself, the system\'s apps and removed apps are left '
+        'out', () async {
+      final own = userApp(DeepModeReport.ownPackage, 'ZT Privacy');
+      final scans = Scans(probe: phoneWith([maps, own, system]));
+      await scans.open();
+      expect(scans.cache.kept!.held.keys, ['com.maps']);
+
+      scans.probe
+        ..installed = [own, system]
+        ..lists = {
+          AccessChange.accessibility: listOf([
+            DeepModeReport.ownPackage,
+            'android.thing',
+          ]),
+        };
+      await scans.readAgain();
+      expect(scans.state.changes, isEmpty);
+      expect(scans.cache.kept!.held, isEmpty);
+      expect(scans.cache.kept!.heldBaselined, isTrue);
+    });
+
+    test('what was held survives being written and read', () {
+      final memory = ScanMemory(
+        listVersion: 'v',
+        held: {
+          'com.maps': [AccessChange.keyboard, location],
+        },
+        heldBaselined: true,
+      );
+      final back = ScanMemory.fromJson(memory.toJson());
+      expect(back.held, {
+        'com.maps': [AccessChange.keyboard, location],
+      });
+      expect(back.heldBaselined, isTrue);
+      // Kept by an older version: nothing held, and not yet started.
+      final older = ScanMemory.fromJson({'listVersion': 'v'});
+      expect(older.held, isEmpty);
+      expect(older.heldBaselined, isFalse);
+    });
+  });
+
   test('kept results survive being written and read', () {
     final memory = ScanMemory(listVersion: 'v', system: 'BUILD.1')
       ..apps['com.maps'] = const AppTrackers(lastUpdate: 5, trackerIds: [1, 2])

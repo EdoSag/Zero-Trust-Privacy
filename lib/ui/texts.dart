@@ -5,6 +5,7 @@ import '../rules/checklist.dart';
 import '../rules/finding.dart';
 import '../rules/rules.dart';
 import '../scan/tracker_list.dart';
+import '../trackers/changes.dart';
 
 /// A permission the app shows by a plain name.
 class WatchedPermission {
@@ -141,6 +142,25 @@ List<String> permissionNames(AppL10n l, Iterable<String> permissions) {
       if (asked.contains(access.permission)) access.rule.kind(l),
     for (final permission in watchedPermissions)
       if (permission.permissions.any(asked.contains)) permission.name(l),
+  ];
+}
+
+/// What [ChangeKind.accessTurnedOn] lists, by plain names, in the order
+/// the app shows access everywhere else: Android's lists first, then the
+/// special accesses and the permissions.
+List<String> accessNames(AppL10n l, Iterable<String> tokens) {
+  final given = tokens.toSet();
+  return [
+    for (final list in AccessChange.lists)
+      if (given.contains(list))
+        switch (list) {
+          AccessChange.accessibility => l.hiddenAccessibility,
+          AccessChange.deviceAdmin => l.hiddenDeviceAdmin,
+          AccessChange.notificationAccess => l.hiddenNotificationAccess,
+          _ => l.accessKeyboard,
+        },
+    if (given.contains(AccessChange.alwaysOnVpn)) l.accessAlwaysOnVpn,
+    ...permissionNames(l, given),
   ];
 }
 

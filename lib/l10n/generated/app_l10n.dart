@@ -1900,7 +1900,7 @@ abstract class AppL10n {
   /// No description provided for @changesIntro.
   ///
   /// In en, this message translates to:
-  /// **'Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission. The list is kept on this phone only.'**
+  /// **'Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission, and strong access switched on for an app, such as an accessibility service or a sensitive permission it now holds. The list is kept on this phone only.'**
   String get changesIntro;
 
   /// No description provided for @changesEmpty.
@@ -2718,6 +2718,24 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'To install it, open the file from where it was saved.'**
   String get apkHowToInstall;
+
+  /// No description provided for @changeAccessTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Access switched on for {app}: {names}'**
+  String changeAccessTurnedOn(String app, String names);
+
+  /// No description provided for @accessKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'keyboard'**
+  String get accessKeyboard;
+
+  /// No description provided for @accessAlwaysOnVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'always-on VPN'**
+  String get accessAlwaysOnVpn;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
