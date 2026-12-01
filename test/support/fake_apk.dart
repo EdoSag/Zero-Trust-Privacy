@@ -90,10 +90,14 @@ class FakeApkSource implements ApkSource {
   @override
   Stream<void> get shared => _shared.stream;
 
+  /// When set, the picker answers only once this completes.
+  Completer<ApkCopy?>? slowPick;
+
   @override
   Future<ApkCopy?> pick() async {
     picks++;
-    return picked;
+    final slow = slowPick;
+    return slow == null ? picked : slow.future;
   }
 
   @override

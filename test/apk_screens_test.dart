@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -48,6 +50,46 @@ void main() {
       expect(find.text('Notes Plus'), findsOneWidget);
     });
 
+    testWidgets('the app stays unlocked while the picker shows', (
+      tester,
+    ) async {
+      var inside = false;
+      final picksInside = <bool>[];
+      world
+        ..hold = (wait) async {
+          inside = true;
+          await wait();
+          inside = false;
+        }
+        ..apks.picked = const ApkCopy.made(apkFile)
+        ..apks.infos[apkFile.path] = apkInfo();
+      await show(tester, const PrivacyHome(), world);
+      world.apks.slowPick = Completer();
+      await tester.tap(byKey('home-apk'));
+      await tester.pump();
+      picksInside.add(inside);
+      world.apks.slowPick!.complete(const ApkCopy.made(apkFile));
+      await tester.pumpAndSettle();
+      expect(picksInside, [true]);
+      expect(inside, isFalse);
+      expect(find.byType(ApkCheckPage), findsOneWidget);
+    });
+
+    testWidgets('a file picked after the screen is gone is deleted', (
+      tester,
+    ) async {
+      world.apks.slowPick = Completer();
+      await show(tester, const PrivacyHome(), world);
+      await tester.tap(byKey('home-apk'));
+      await tester.pump();
+
+      // The app locked meanwhile: the dashboard is gone.
+      await tester.pumpWidget(const SizedBox());
+      world.apks.slowPick!.complete(const ApkCopy.made(apkFile));
+      await tester.pumpAndSettle();
+      expect(world.apks.deleted, [apkFile.path]);
+    });
+
     testWidgets('a picker closed without a file opens nothing', (tester) async {
       await openFromHome(tester);
       expect(world.apks.picks, 1);
@@ -89,7 +131,10 @@ void main() {
 
       expect(find.text('Notes Plus'), findsOneWidget);
       expect(find.text('com.notesplus'), findsOneWidget);
-      expect(tester.widget<Text>(byKey('apk-version')).data, 'Version \u20662.0\u2069');
+      expect(
+        tester.widget<Text>(byKey('apk-version')).data,
+        'Version \u20662.0\u2069',
+      );
       expect(
         tester.widget<Text>(byKey('apk-file')).data,
         'File: \u2066notes-plus.apk\u2069, \u206612 MB\u2069',

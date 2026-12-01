@@ -193,6 +193,10 @@ class World {
   final breachStore = MemoryBreachStore();
   final watch = MemoryWatch();
 
+  /// Stands in for the vault's "keep the app unlocked while a system screen
+  /// shows". None unless a test sets one.
+  Hold? hold;
+
   /// APK files picked or shared, and what Android says about them.
   final apks = FakeApkSource();
 
@@ -236,7 +240,9 @@ class World {
       return true;
     }),
     // No vault in a test: nothing to keep open while Settings is in front.
-    systemScreensProvider.overrideWith((ref) => SystemScreens(probe)),
+    systemScreensProvider.overrideWith(
+      (ref) => SystemScreens(probe, hold: hold, watchLifecycle: false),
+    ),
   ];
 }
 

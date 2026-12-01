@@ -55,6 +55,16 @@ class SystemScreens {
     return result;
   }
 
+  /// Runs [action], which puts one of Android's own screens in front (a
+  /// file picker), with the app kept unlocked until it is done.
+  Future<R> whileAway<R>(Future<R> Function() action) async {
+    final hold = _hold;
+    if (hold == null) return action();
+    late R result;
+    await hold(() async => result = await action());
+    return result;
+  }
+
   /// Hands [text] to another app through Android's share sheet.
   Future<ActionResult> share(String subject, String text) async {
     _expectToLeave();

@@ -8,6 +8,7 @@ import 'package:zero_trust_core/zero_trust_core.dart';
 import '../apk/apk_check.dart';
 import '../apk/apk_source.dart';
 import '../l10n/l10n.dart';
+import '../phone/system_screens.dart';
 import '../rules/finding.dart';
 import '../rules/rules.dart';
 import '../scan/tracker_list.dart';
@@ -19,14 +20,24 @@ import 'widgets.dart';
 
 /// Opens Android's file picker and, once a file is picked, the page that
 /// checks it. Nothing happens when the picker is closed without a file.
+///
+/// The app stays unlocked while the picker shows, as on a trip to Settings.
+/// A file that arrives when the screen that asked for it is gone is
+/// deleted, never left behind.
 Future<void> pickAndCheckApk(BuildContext context, WidgetRef ref) async {
+  final source = ref.read(apkSourceProvider);
+  final screens = ref.read(systemScreensProvider);
   final ApkCopy? copy;
   try {
-    copy = await ref.read(apkSourceProvider).pick();
+    copy = await screens.whileAway(source.pick);
   } on PlatformException {
     return;
   }
-  if (copy == null || !context.mounted) return;
+  if (copy == null) return;
+  if (!context.mounted) {
+    if (copy.file case final file?) unawaited(source.delete(file.path));
+    return;
+  }
   showApkCopy(context, copy);
 }
 
