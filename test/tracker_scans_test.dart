@@ -1037,6 +1037,27 @@ void main() {
       ]);
     });
 
+    test('a special access Android gave no answer about keeps what was '
+        'known', () async {
+      final scans = Scans(
+        probe: phoneWith([
+          userApp('com.bubble', 'Bubble', permissions: {overlay: false}),
+        ]),
+      );
+      await scans.open();
+      expect(scans.cache.kept!.held['com.bubble'], [overlay]);
+
+      // One question fails: Bubble still counts as holding it.
+      scans.probe.mode = (_) => 'SecurityException: busy';
+      await scans.readAgain();
+      expect(scans.cache.kept!.held['com.bubble'], [overlay]);
+
+      // Answered again, the same as before: nothing switched on.
+      scans.probe.mode = (_) => 'allowed';
+      await scans.readAgain();
+      expect(scans.state.changes, isEmpty);
+    });
+
     test('a new app is told with the access it was given, not with '
         'permissions', () async {
       final scans = Scans(probe: phoneWith([maps]));

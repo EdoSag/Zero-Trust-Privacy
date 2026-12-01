@@ -322,7 +322,6 @@ class _ScanRun {
     };
     final vpnKnown = phone.facts['secure.always_on_vpn_app']?.ok ?? false;
     final vpn = phone.fact('secure.always_on_vpn_app');
-    final specialKnown = !phone.errors.containsKey('accessAnswers');
     final mine = <String>{};
     for (final app in phone.userApps) {
       if (app.package == DeepModeReport.ownPackage) continue;
@@ -336,7 +335,7 @@ class _ScanRun {
         if (vpnKnown ? vpn == app.package : known(AccessChange.alwaysOnVpn))
           AccessChange.alwaysOnVpn,
         for (final permission in _specialWatched)
-          if (specialKnown
+          if (phone.knowsSpecial(permission, app.package)
               ? phone.holdsSpecial(permission, app.package)
               : known(permission))
             permission,
