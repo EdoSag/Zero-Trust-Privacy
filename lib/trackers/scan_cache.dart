@@ -16,12 +16,17 @@ class ScanMemory {
     this.system = '',
     this.baselined = false,
     this.seenAt = 0,
+    this.heldBaselined = false,
     Map<String, AppTrackers>? apps,
     Map<String, List<String>>? asked,
+    Map<String, List<String>>? held,
+    Map<String, List<String>>? unread,
     Set<String>? fresh,
     List<Change>? changes,
   }) : apps = apps ?? {},
        asked = asked ?? {},
+       held = held ?? {},
+       unread = unread ?? {},
        fresh = fresh ?? {},
        changes = changes ?? [];
 
@@ -30,6 +35,7 @@ class ScanMemory {
     system: json['system'] as String? ?? '',
     baselined: json['baselined'] == true,
     seenAt: (json['seenAt'] as num?)?.toInt() ?? 0,
+    heldBaselined: json['heldBaselined'] == true,
     apps: {
       for (final entry in ((json['apps'] as Map?) ?? const {}).entries)
         entry.key as String: AppTrackers.fromJson(
@@ -43,6 +49,8 @@ class ScanMemory {
             if (name is String) name,
         ],
     },
+    held: _lists(json['held']),
+    unread: _lists(json['unread']),
     fresh: {
       for (final package in (json['fresh'] as List?) ?? const [])
         if (package is String) package,
@@ -76,6 +84,21 @@ class ScanMemory {
   /// when the phone was last looked at.
   final Map<String, List<String>> asked;
 
+  /// For each of the user's apps, the strong access it held when the phone
+  /// was last looked at ([ChangeKind.accessTurnedOn]). A sensitive
+  /// permission stays here once seen held, as long as the app asks for it:
+  /// "only this time" would otherwise be told again at every look.
+  final Map<String, List<String>> held;
+
+  /// For each of the user's apps, the access Android never answered about
+  /// since the app was first seen. Its first answer is the starting point,
+  /// not a change. Apps with nothing unread are left out.
+  final Map<String, List<String>> unread;
+
+  /// [held] was filled once: from then on an app that is not in it is a
+  /// newly installed one.
+  bool heldBaselined;
+
   /// Newly installed apps whose code was not read yet.
   final Set<String> fresh;
 
@@ -99,6 +122,9 @@ class ScanMemory {
     'seenAt': seenAt,
     'apps': {for (final entry in apps.entries) entry.key: entry.value.toJson()},
     'asked': asked,
+    'held': held,
+    'unread': unread,
+    'heldBaselined': heldBaselined,
     'fresh': fresh.toList(),
     'changes': [for (final change in changes) change.toJson()],
   };
@@ -218,3 +244,11 @@ class SealedFileScanCache implements ScanCache {
     _key.fillRange(0, _key.length, 0);
   }
 }
+
+Map<String, List<String>> _lists(Object? json) => {
+  for (final entry in ((json as Map?) ?? const {}).entries)
+    entry.key as String: [
+      for (final name in entry.value as List)
+        if (name is String) name,
+    ],
+};

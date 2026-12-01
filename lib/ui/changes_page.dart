@@ -18,6 +18,7 @@ extension ChangeTexts on Change {
     ChangeKind.trackersAdded => Icons.add_circle_outline,
     ChangeKind.trackersRemoved => Icons.remove_circle_outline,
     ChangeKind.permissionsAdded => Icons.key_outlined,
+    ChangeKind.accessTurnedOn => Icons.lock_open_outlined,
   };
 
   /// One sentence that says what happened. [list] gives the trackers
@@ -35,6 +36,10 @@ extension ChangeTexts on Change {
         app,
         // Some of these names have a comma of their own.
         permissionNames(l, permissions).join('; '),
+      ),
+      ChangeKind.accessTurnedOn => l.changeAccessTurnedOn(
+        app,
+        accessNames(l, permissions).join('; '),
       ),
     };
   }

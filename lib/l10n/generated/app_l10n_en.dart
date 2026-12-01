@@ -1150,7 +1150,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get changesIntro =>
-      'Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission. The list is kept on this phone only.';
+      'Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission, and strong access switched on for an app, such as an accessibility service or a sensitive permission it now holds. The list is kept on this phone only.';
 
   @override
   String get changesEmpty =>
@@ -1713,4 +1713,15 @@ class AppL10nEn extends AppL10n {
   @override
   String get apkHowToInstall =>
       'To install it, open the file from where it was saved.';
+
+  @override
+  String changeAccessTurnedOn(String app, String names) {
+    return 'Access switched on for $app: $names';
+  }
+
+  @override
+  String get accessKeyboard => 'keyboard';
+
+  @override
+  String get accessAlwaysOnVpn => 'always-on VPN';
 }

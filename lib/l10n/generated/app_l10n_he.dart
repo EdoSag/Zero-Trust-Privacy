@@ -1144,7 +1144,7 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get changesIntro =>
-      'בכל פתיחה של ZT Privacy האפליקציות שלך מושוות לפעם הקודמת. אפליקציה חדשה שמכילה קוד מעקב מופיעה כאן, וגם עדכון שהוסיף קוד מעקב או התחיל לבקש הרשאה רגישה. הרשימה נשמרת בטלפון הזה בלבד.';
+      'בכל פתיחה של ZT Privacy האפליקציות שלך מושוות לפעם הקודמת. אפליקציה חדשה שמכילה קוד מעקב מופיעה כאן, וגם עדכון שהוסיף קוד מעקב או התחיל לבקש הרשאה רגישה, וגם גישה חזקה שהופעלה לאפליקציה, כמו שירות נגישות או הרשאה רגישה שניתנה לה. הרשימה נשמרת בטלפון הזה בלבד.';
 
   @override
   String get changesEmpty =>
@@ -1702,4 +1702,15 @@ class AppL10nHe extends AppL10n {
   @override
   String get apkHowToInstall =>
       'כדי להתקין אותו, יש לפתוח את הקובץ מהמקום שבו נשמר.';
+
+  @override
+  String changeAccessTurnedOn(String app, String names) {
+    return 'הופעלה גישה עבור $app: $names';
+  }
+
+  @override
+  String get accessKeyboard => 'מקלדת';
+
+  @override
+  String get accessAlwaysOnVpn => 'VPN שפועל תמיד';
 }

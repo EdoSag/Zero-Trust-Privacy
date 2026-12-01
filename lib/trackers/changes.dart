@@ -11,6 +11,33 @@ enum ChangeKind {
 
   /// An update of an app asks for sensitive permissions it did not ask for.
   permissionsAdded,
+
+  /// Strong access was switched on for an app, with no update needed: an
+  /// accessibility service, device admin, notification access, a keyboard,
+  /// the always-on VPN, a special access, or a sensitive permission it
+  /// asked for before and now holds. Listed in [Change.permissions] as
+  /// [AccessChange] names and Android permission names.
+  accessTurnedOn,
+}
+
+/// The access that [ChangeKind.accessTurnedOn] tells about, other than
+/// permissions, by the name of Android's list it shows up in.
+abstract final class AccessChange {
+  static const accessibility = 'accessibilityServices';
+  static const deviceAdmin = 'deviceAdmins';
+  static const notificationAccess = 'notificationListeners';
+  static const keyboard = 'keyboards';
+
+  /// The app chosen as the always-on VPN.
+  static const alwaysOnVpn = 'alwaysOnVpn';
+
+  /// Android's lists, in the order they are told.
+  static const lists = [
+    accessibility,
+    deviceAdmin,
+    notificationAccess,
+    keyboard,
+  ];
 }
 
 /// One thing that changed in an app since the phone was last looked at.
