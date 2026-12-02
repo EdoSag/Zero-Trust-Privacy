@@ -412,8 +412,10 @@ void main() {
           locale: locale,
         );
         expect(tester.takeException(), isNull);
-        expect(find.byKey(const Key('change-new')), findsNWidgets(4));
         for (var i = 0; i < 4; i++) {
+          // Below the daily check's switch: scrolled to.
+          await tester.scrollUntilVisible(byKey('change-$i'), 200);
+          expect(newMarkIn('change-$i'), findsOneWidget, reason: 'change-$i');
           final row = tester.getRect(byKey('change-$i'));
           final mark = tester.getRect(newMarkIn('change-$i'));
           expect(mark.left, greaterThanOrEqualTo(0), reason: 'change-$i');

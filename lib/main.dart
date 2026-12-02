@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -9,6 +11,8 @@ import 'package:zero_trust_core/zero_trust_core.dart';
 import 'app/app_gate.dart';
 import 'app/incoming_links.dart';
 import 'app/privacy_config.dart';
+import 'daily/daily_check.dart';
+import 'daily/daily_run.dart';
 import 'l10n/l10n.dart';
 
 Future<void> main() async {
@@ -27,6 +31,27 @@ Future<void> main() async {
       child: const ZeroTrustPrivacyApp(),
     ),
   );
+}
+
+/// The daily check of What changed, started by Android once a day with no
+/// screen (DailyCheck.kt). No account, no network: it reads the phone and
+/// the apps, and keeps what it finds sealed on the phone.
+@pragma('vm:entry-point')
+Future<void> dailyCheck() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  const host = ChannelDailyHost();
+  try {
+    await runDailyCheck(
+      store: SecurePreferencesStore(),
+      host: host,
+      folder: getApplicationSupportDirectory,
+    );
+  } on Object {
+    // Tried again tomorrow, or when the app opens.
+  } finally {
+    await host.finish();
+  }
 }
 
 class ZeroTrustPrivacyApp extends ConsumerWidget {

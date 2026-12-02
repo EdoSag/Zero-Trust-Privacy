@@ -29,6 +29,15 @@
     <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE"/>
     <!-- Whether Private DNS or a VPN is in use. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- The daily check of What changed, when the user switches it on: one
+         notification that says how many changes there are, never which
+         apps. Asked for when the check is switched on. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- WorkManager, which runs the daily check, asks for this one too; the
+         check never runs as a foreground service. -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:node="remove"/>
 
     <application
         android:supportsRtl="true"

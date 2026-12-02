@@ -1,19 +1,20 @@
 package dev.sagron.zerotrustprivacy
 
+import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import kotlin.concurrent.thread
 
 // FlutterFragmentActivity, not FlutterActivity: the fingerprint prompt that
 // unlocks the app needs a fragment activity.
-class MainActivity : FlutterFragmentActivity() {
+class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
     private lateinit var apk: ApkReader
     private var apkChannel: MethodChannel? = null
 
@@ -23,6 +24,9 @@ class MainActivity : FlutterFragmentActivity() {
 
     // The answer owed for the file picker that is open.
     private var pickResult: MethodChannel.Result? = null
+
+    // The answer owed for Android's question about notifications.
+    private var notificationsResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -53,43 +57,65 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
         }
-        val probe = DeviceProbe(applicationContext)
-        val appOps = AppOpsReader(applicationContext)
-        // Read by lib/probe/device_probe.dart. Everything that walks the app
-        // list runs off the main thread, so the screen never waits for it.
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/probe")
+        // Read by lib/probe/device_probe.dart.
+        ProbeChannel.register(flutterEngine.dartExecutor.binaryMessenger, applicationContext, this)
+        // Read by lib/daily/daily_check.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/daily")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
-                    "apps" -> background(result) { probe.apps() }
-                    "device" -> background(result) { probe.device() }
-                    "specialAccess" -> background(result) { probe.specialAccess() }
-                    "specialAccessModes" -> {
-                        val requests =
-                            call.argument<List<Map<String, Any?>>>("requests") ?: emptyList()
-                        background(result) { probe.specialAccessModes(requests) }
+                    "schedule" -> {
+                        DailyCheck.schedule(applicationContext)
+                        result.success(null)
                     }
-                    "usage" -> background(result) { probe.usage() }
-                    "appOps" -> background(result) { appOps.read() }
-                    "saveToDownloads" -> {
-                        val name = call.argument<String>("name") ?: "zt-privacy.txt"
-                        val text = call.argument<String>("text") ?: ""
-                        background(result) { probe.saveToDownloads(name, text) }
+                    "cancel" -> {
+                        DailyCheck.cancel(applicationContext)
+                        result.success(null)
                     }
-                    "openSettings" -> result.success(
-                        openSettings(
-                            call.argument<String>("screen") ?: "",
-                            call.argument<String>("package"),
-                        ),
-                    )
-                    "shareText" -> result.success(
-                        shareText(
-                            call.argument<String>("subject") ?: "",
-                            call.argument<String>("text") ?: "",
-                        ),
-                    )
+                    "holding" -> {
+                        DailyCheck.holding = call.arguments as? Boolean ?: false
+                        result.success(null)
+                    }
+                    "notificationsAllowed" ->
+                        result.success(DailyCheck.notificationsAllowed(applicationContext))
+                    "askNotifications" -> askNotifications(result)
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    override fun onDestroy() {
+        // The screen is gone: its results are no longer held open.
+        DailyCheck.holding = false
+        super.onDestroy()
+    }
+
+    // Android 13 and newer ask the user before an app may notify.
+    private fun askNotifications(result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < 33 ||
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            result.success(DailyCheck.notificationsAllowed(applicationContext))
+            return
+        }
+        if (notificationsResult != null) {
+            result.error("daily", "already asking", null)
+            return
+        }
+        notificationsResult = result
+        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), ASK_NOTIFICATIONS)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != ASK_NOTIFICATIONS) return
+        val result = notificationsResult ?: return
+        notificationsResult = null
+        result.success(DailyCheck.notificationsAllowed(applicationContext))
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -153,21 +179,12 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
-    private fun background(result: MethodChannel.Result, work: () -> Any?) {
-        thread {
-            val outcome = runCatching(work)
-            runOnUiThread {
-                outcome.fold(
-                    onSuccess = { result.success(it) },
-                    onFailure = { result.error("probe", it.toString(), null) },
-                )
-            }
-        }
-    }
+    private fun background(result: MethodChannel.Result, work: () -> Any?) =
+        ProbeChannel.background(result, work)
 
     // Opens a system screen. The answer says whether Android let us, which
     // is itself one of the things the phone test records.
-    private fun openSettings(screen: String, packageName: String?): Map<String, Any?> {
+    override fun openSettings(screen: String, packageName: String?): Map<String, Any?> {
         val intent = when (screen) {
             "usageAccess" -> Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
             "privacy" -> Intent(Settings.ACTION_PRIVACY_SETTINGS)
@@ -176,6 +193,9 @@ class MainActivity : FlutterFragmentActivity() {
             "privacyDashboard" -> Intent("android.intent.action.REVIEW_PERMISSION_USAGE")
             "permissionManager" -> Intent("android.intent.action.MANAGE_PERMISSIONS")
             "developer" -> Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+            // This app's own notification switches, for the daily check.
+            "appNotifications" -> Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, this.packageName)
             "appDetails" -> Intent(
                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 Uri.fromParts("package", packageName ?: this.packageName, null),
@@ -202,7 +222,7 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
-    private fun shareText(subject: String, text: String): Map<String, Any?> {
+    override fun shareText(subject: String, text: String): Map<String, Any?> {
         val send = Intent(Intent.ACTION_SEND)
             .setType("text/plain")
             .putExtra(Intent.EXTRA_SUBJECT, subject)
@@ -218,6 +238,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     companion object {
         private const val PICK_APK = 4201
+        private const val ASK_NOTIFICATIONS = 4202
         private const val APK_TYPE = "application/vnd.android.package-archive"
     }
 }

@@ -1713,4 +1713,21 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get accessAlwaysOnVpn => 'VPN שפועל תמיד';
+
+  @override
+  String get dailyCheckChannel => 'בדיקה יומית';
+
+  @override
+  String get dailyCheckTitle => 'בדיקה בכל יום';
+
+  @override
+  String get dailyCheckBody =>
+      'פעם ביום, גם כש-ZT Privacy נעול, האפליקציות מושוות לפעם הקודמת, והתראה מציינת כמה שינויים יש, אף פעם לא באילו אפליקציות. לשם כך הרשימה נחתמת במפתח שנשמר בטלפון הזה במקום במפתח של החשבון. בכל מקרה היא נשארת בטלפון הזה.';
+
+  @override
+  String get dailyCheckNoNotifications =>
+      'ההתראות של ZT Privacy כבויות, ולכן הבדיקה היומית ממלאת את הרשימה הזו בלי הודעה.';
+
+  @override
+  String get dailyCheckAllowNotifications => 'הפעלת התראות';
 }

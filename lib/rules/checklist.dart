@@ -68,6 +68,9 @@ abstract final class Screens {
   static const systemUpdate = 'android.settings.SYSTEM_UPDATE_SETTINGS';
   static const developer = 'android.settings.APPLICATION_DEVELOPMENT_SETTINGS';
   static const notifications = 'android.settings.NOTIFICATION_SETTINGS';
+
+  /// This app's own notification switches (MainActivity.kt adds the app).
+  static const appNotifications = 'appNotifications';
   static const location = 'android.settings.LOCATION_SOURCE_SETTINGS';
   static const network = 'android.settings.WIRELESS_SETTINGS';
   static const vpn = 'android.settings.VPN_SETTINGS';

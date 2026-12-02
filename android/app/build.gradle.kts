@@ -81,4 +81,7 @@ dependencies {
     // camera, microphone or location needs methods Android keeps off its
     // public list. Pinned exactly; a version change gets its own PR.
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
+    // The daily check of What changed (DailyCheck.kt): Android's own way to
+    // run something once a day, also after a restart of the phone.
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
 }
