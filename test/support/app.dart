@@ -322,7 +322,12 @@ class FakeDailyHost implements DailyHost {
   /// What Android answers when asked to let the app notify.
   bool answer = true;
   int asked = 0;
-  bool? holds;
+
+  /// The daily check runs; the app's screen holds the file.
+  bool checkRuns = false;
+  bool appHolds = false;
+  bool stop = false;
+  int claims = 0;
   bool finished = false;
   final notes = <(String, String, String)>[];
 
@@ -346,7 +351,23 @@ class FakeDailyHost implements DailyHost {
   }
 
   @override
-  Future<void> holding(bool holding) async => holds = holding;
+  Future<bool> claim() async {
+    claims++;
+    if (checkRuns) {
+      stop = true;
+      return false;
+    }
+    return appHolds = true;
+  }
+
+  @override
+  Future<void> release() async => appHolds = false;
+
+  /// Asked for when this says so, if set.
+  bool Function()? stopWhen;
+
+  @override
+  Future<bool> stopAsked() async => stop || (stopWhen?.call() ?? false);
 
   @override
   Future<bool> notify({

@@ -9,6 +9,7 @@ import 'package:zerotrust_privacy/daily/daily_check.dart';
 import 'package:zerotrust_privacy/daily/daily_run.dart';
 import 'package:zerotrust_privacy/phone/phone_providers.dart';
 import 'package:zerotrust_privacy/rules/checklist.dart';
+import 'package:zerotrust_privacy/trackers/changes.dart';
 import 'package:zerotrust_privacy/trackers/scan_cache.dart';
 import 'package:zerotrust_privacy/trackers/tracker_providers.dart';
 import 'package:zerotrust_privacy/trackers/tracker_results.dart';
@@ -328,6 +329,61 @@ void main() {
       probe.installed = [maps, game, other];
       await run();
       expect(host.notes.last.$3, '2 new changes since you last looked');
+    });
+
+    test('with two hundred changes unread, a new one is still told', () async {
+      await switchOn();
+      await run();
+      // Two hundred unread changes are kept, the most there can be.
+      final key = (await DailyCheckStore.keyOf(store))!;
+      final file = SealedFileScanCache(
+        SealedFileScanCache.fileIn(folder, 'user-1', phone: true),
+        await SealedFileScanCache.phoneKeyFrom(key),
+      );
+      final kept = (await file.load())!;
+      for (var i = 0; i < 200; i++) {
+        kept.addChange(
+          Change(
+            at: 10 + i,
+            kind: ChangeKind.permissionsAdded,
+            package: 'com.maps',
+            label: 'Maps',
+            permissions: const [fineLocation],
+          ),
+        );
+      }
+      await file.save(kept);
+
+      scanner.found = {
+        'com.secret.game': ['Ad Network'],
+      };
+      probe.installed = [maps, game];
+      expect(await run(), DailyOutcome.told);
+      expect(host.notes.last.$3, '200 new changes since you last looked');
+    });
+
+    test('stops when the app is opened, keeping what it read', () async {
+      await switchOn();
+      await run();
+      probe.installed = [maps, game];
+      final slow = FakeScanner();
+      // Asked once the new app is being read.
+      host.stopWhen = () => slow.controller != null;
+      final outcome = runDailyCheck(
+        store: store,
+        host: host,
+        folder: () async => folder,
+        overrides: [
+          deviceProbeProvider.overrideWithValue(probe),
+          trackerListProvider.overrideWith((ref) async => someTrackers()),
+          trackerScannerProvider.overrideWithValue(slow),
+        ],
+      );
+      expect(await outcome, DailyOutcome.stopped);
+      expect(host.notes, isEmpty);
+      // The scan was cut, not left running.
+      expect(slow.targets.single.package, 'com.secret.game');
+      expect(slow.cancelled, isTrue);
     });
 
     test('in the language picked in the app, or the phone\'s', () async {

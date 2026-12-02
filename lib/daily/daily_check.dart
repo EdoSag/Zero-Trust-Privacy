@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../app/auth_providers.dart';
+
 /// The Android side of the daily check (DailyCheck.kt): Android's job
 /// scheduler, and the one notification. Tests put a made-up one here.
 abstract class DailyHost {
@@ -18,9 +20,17 @@ abstract class DailyHost {
   /// user). True when it may.
   Future<bool> askNotifications();
 
-  /// The app's screen holds the scan results with the vault open: the
-  /// daily check waits meanwhile, since both would write the same file.
-  Future<void> holding(bool holding);
+  /// The app's screen asks for the scan results file, which the daily
+  /// check also writes. False while the check runs: it is asked to stop,
+  /// and the app asks again in a moment. The check does not start while
+  /// the app holds the file.
+  Future<bool> claim();
+
+  /// The app's screen is done with the file (locked, or closed).
+  Future<void> release();
+
+  /// From the daily check only: the app was opened and wants the file.
+  Future<bool> stopAsked();
 
   /// From the daily check only. False when Android did not show it.
   Future<bool> notify({
@@ -64,7 +74,13 @@ class ChannelDailyHost implements DailyHost {
       await _call<bool>('askNotifications') ?? false;
 
   @override
-  Future<void> holding(bool holding) => _call<void>('holding', holding);
+  Future<bool> claim() async => await _call<bool>('claim') ?? true;
+
+  @override
+  Future<void> release() => _call<void>('release');
+
+  @override
+  Future<bool> stopAsked() async => await _call<bool>('stopAsked') ?? false;
 
   @override
   Future<bool> notify({
@@ -89,7 +105,7 @@ final dailyHostProvider = Provider<DailyHost>(
 
 /// The account signed in on this phone. Tests set their own.
 final currentUserIdProvider = Provider<String?>(
-  (ref) => ref.watch(accountServiceProvider).currentUserId,
+  (ref) => ref.watch(currentUserProvider)?.id,
 );
 
 /// Where the daily check's choice and the phone's own key are kept:

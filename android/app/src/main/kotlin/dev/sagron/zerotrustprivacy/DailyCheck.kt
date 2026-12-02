@@ -38,12 +38,48 @@ object DailyCheck {
     private const val CHANNEL_ID = "daily_check"
     private const val NOTIFICATION_ID = 4301
 
-    /**
-     * True while the app's screen holds the scan results with the vault
-     * open. The daily check waits then: both would write the same file.
-     */
+    // Who has the scan results file open: the app's screen (with the
+    // vault open) or the daily check. Never both, since both write it.
+    private val lock = Any()
+    private var appHolds = false
+    private var checkRuns = false
+
+    /** Set when the app asks for the file while the check runs. */
     @Volatile
-    var holding = false
+    private var stopAsked = false
+
+    /**
+     * The app's screen asks for the file. False while the daily check
+     * runs: it is asked to stop, and the app asks again in a moment.
+     */
+    fun claimForApp(): Boolean = synchronized(lock) {
+        if (checkRuns) {
+            stopAsked = true
+            false
+        } else {
+            appHolds = true
+            true
+        }
+    }
+
+    fun releaseForApp() = synchronized(lock) { appHolds = false }
+
+    internal fun claimForCheck(): Boolean = synchronized(lock) {
+        if (appHolds || checkRuns) {
+            false
+        } else {
+            checkRuns = true
+            stopAsked = false
+            true
+        }
+    }
+
+    internal fun releaseForCheck() = synchronized(lock) {
+        checkRuns = false
+        stopAsked = false
+    }
+
+    internal fun shouldStop() = stopAsked
 
     fun schedule(context: Context) {
         val request = PeriodicWorkRequestBuilder<DailyCheckWorker>(1, TimeUnit.DAYS)
@@ -108,7 +144,16 @@ class DailyCheckWorker(context: Context, params: WorkerParameters) :
     override suspend fun doWork(): Result {
         // The app is open with its results: it does the same check itself.
         // Tried again in an hour.
-        if (DailyCheck.holding) return Result.retry()
+        if (!DailyCheck.claimForCheck()) return Result.retry()
+        try {
+            run()
+        } finally {
+            DailyCheck.releaseForCheck()
+        }
+        return Result.success()
+    }
+
+    private suspend fun run() {
         val context = applicationContext
         val finished = CompletableDeferred<Unit>()
         val engine = withContext(Dispatchers.Main) {
@@ -130,6 +175,8 @@ class DailyCheckWorker(context: Context, params: WorkerParameters) :
                         )
                         "notificationsAllowed" ->
                             result.success(DailyCheck.notificationsAllowed(context))
+                        // The app was opened meanwhile and wants the file.
+                        "stopAsked" -> result.success(DailyCheck.shouldStop())
                         "finish" -> {
                             result.success(null)
                             finished.complete(Unit)
@@ -150,6 +197,5 @@ class DailyCheckWorker(context: Context, params: WorkerParameters) :
         } finally {
             withContext(Dispatchers.Main) { engine.destroy() }
         }
-        return Result.success()
     }
 }

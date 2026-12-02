@@ -71,8 +71,9 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
                         DailyCheck.cancel(applicationContext)
                         result.success(null)
                     }
-                    "holding" -> {
-                        DailyCheck.holding = call.arguments as? Boolean ?: false
+                    "claim" -> result.success(DailyCheck.claimForApp())
+                    "release" -> {
+                        DailyCheck.releaseForApp()
                         result.success(null)
                     }
                     "notificationsAllowed" ->
@@ -85,7 +86,7 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
 
     override fun onDestroy() {
         // The screen is gone: its results are no longer held open.
-        DailyCheck.holding = false
+        DailyCheck.releaseForApp()
         super.onDestroy()
     }
 

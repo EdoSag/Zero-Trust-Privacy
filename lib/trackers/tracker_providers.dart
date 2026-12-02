@@ -41,11 +41,12 @@ final scanCacheProvider = FutureProvider<ScanCache?>((ref) async {
   final appKey = Uint8List.fromList(unlocked);
   SealedFileScanCache? cache;
   var disposed = false;
+  var claimed = false;
   final host = ref.watch(dailyHostProvider);
   ref.onDispose(() {
     disposed = true;
     cache?.close();
-    unawaited(host.holding(false));
+    if (claimed) unawaited(host.release());
   });
   final userId = ref.watch(currentUserIdProvider);
   final store = ref.watch(privacyPreferencesProvider);
@@ -61,6 +62,18 @@ final scanCacheProvider = FutureProvider<ScanCache?>((ref) async {
       ).catchError((Object _) => null);
       final folder = await getApplicationSupportDirectory();
       await folder.create(recursive: true);
+      // The daily check may be writing the file: it is asked to stop, and
+      // is given a moment to write what it has.
+      final giveUp = DateTime.now().add(const Duration(seconds: 30));
+      while (!(claimed = await host.claim()) &&
+          DateTime.now().isBefore(giveUp)) {
+        if (disposed) return null;
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+      if (disposed) {
+        key.fillRange(0, key.length, 0);
+        return null;
+      }
       final opened = await SealedFileScanCache.openFor(
         folder: folder,
         userId: userId,
@@ -72,7 +85,6 @@ final scanCacheProvider = FutureProvider<ScanCache?>((ref) async {
         opened.close();
         return null;
       }
-      unawaited(host.holding(true));
       return cache = opened;
     } on Object {
       // No folder to keep results in: the apps are still read, and read
