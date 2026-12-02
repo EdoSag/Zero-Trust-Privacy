@@ -195,6 +195,23 @@ jobs:
             echo "APK=$APK"
           } >> "$GITHUB_ENV"
 
+      - name: Check R8 kept what is made by name
+        # ZT Mail 0.9.0 crashed on launch: R8 removed the constructor Room
+        # uses to open WorkManager's database. This app has the same setup
+        # (the daily check), so the build fails if either one goes missing.
+        run: |
+          set -e
+          ANALYZER="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          "$ANALYZER" dex packages --defined-only "$APK" > dex.txt
+          for want in 'androidx.work.impl.WorkDatabase_Impl.*<init>' \
+                      'dev.sagron.zerotrustprivacy.DailyCheckWorker.*<init>'; do
+            if ! grep -Eq "$want" dex.txt; then
+              echo "::error::Missing from the release APK: $want"
+              exit 1
+            fi
+          done
+          echo "Release APK keeps WorkManager's database and the daily check."
+
       - name: No tracker code in our own app
         # The app that looks for tracker code in other apps must have none
         # itself. This reads the class names in the APK just built and
