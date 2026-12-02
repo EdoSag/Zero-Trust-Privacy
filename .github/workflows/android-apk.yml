@@ -166,6 +166,9 @@ jobs:
           #   QUERY_ALL_PACKAGES, PACKAGE_USAGE_STATS, GET_APP_OPS_STATS,
           #   QUERY_ADVANCED_PROTECTION_MODE, ACCESS_NETWORK_STATE: the checks
           #   DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: AndroidX's own guard
+          #   POST_NOTIFICATIONS: the daily check's notification (counts only)
+          #   WAKE_LOCK, RECEIVE_BOOT_COMPLETED: WorkManager, which runs the
+          #   daily check and schedules it again after a restart
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$AAPT" dump permissions "$APK" | tee permissions.txt
           ALLOWED="android.permission.INTERNET
@@ -176,6 +179,9 @@ jobs:
           android.permission.GET_APP_OPS_STATS
           android.permission.QUERY_ADVANCED_PROTECTION_MODE
           android.permission.ACCESS_NETWORK_STATE
+          android.permission.POST_NOTIFICATIONS
+          android.permission.WAKE_LOCK
+          android.permission.RECEIVE_BOOT_COMPLETED
           dev.sagron.zerotrustprivacy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
           EXTRA=$(sed -nE "s/^uses-permission: name='([^']+)'.*/\1/p" permissions.txt \
             | grep -vxF -f <(printf '%s\n' "$ALLOWED" | sed 's/^ *//') || true)

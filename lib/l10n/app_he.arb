@@ -439,5 +439,10 @@
   "apkHowToInstall": "כדי להתקין אותו, יש לפתוח את הקובץ מהמקום שבו נשמר.",
   "changeAccessTurnedOn": "הופעלה גישה עבור {app}: {names}",
   "accessKeyboard": "מקלדת",
-  "accessAlwaysOnVpn": "VPN שפועל תמיד"
+  "accessAlwaysOnVpn": "VPN שפועל תמיד",
+  "dailyCheckChannel": "בדיקה יומית",
+  "dailyCheckTitle": "בדיקה בכל יום",
+  "dailyCheckBody": "פעם ביום, גם כש-ZT Privacy נעול, האפליקציות מושוות לפעם הקודמת, והתראה מציינת כמה שינויים יש, אף פעם לא באילו אפליקציות. לשם כך הרשימה נחתמת במפתח שנשמר בטלפון הזה במקום במפתח של החשבון. בכל מקרה היא נשארת בטלפון הזה.",
+  "dailyCheckNoNotifications": "ההתראות של ZT Privacy כבויות, ולכן הבדיקה היומית ממלאת את הרשימה הזו בלי הודעה.",
+  "dailyCheckAllowNotifications": "הפעלת התראות"
 }

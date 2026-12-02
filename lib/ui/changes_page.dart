@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../daily/daily_check.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
+import '../phone/system_screens.dart';
+import '../rules/checklist.dart';
 import '../scan/tracker_list.dart';
 import '../trackers/changes.dart';
 import '../trackers/tracker_providers.dart';
@@ -105,6 +108,7 @@ class _ChangesPageState extends ConsumerState<ChangesPage> {
               children: [
                 const SizedBox(height: ZtSpacing.sm),
                 Paragraph(l.changesIntro, key: const Key('changes-intro')),
+                const _DailySwitch(),
                 const ScanProgress(),
                 if (scan.changes.isEmpty)
                   Padding(
@@ -127,6 +131,87 @@ class _ChangesPageState extends ConsumerState<ChangesPage> {
                 const SizedBox(height: ZtSpacing.lg),
               ],
             ),
+    );
+  }
+}
+
+/// Switches the daily check of this list on or off.
+class _DailySwitch extends ConsumerStatefulWidget {
+  const _DailySwitch();
+
+  @override
+  ConsumerState<_DailySwitch> createState() => _DailySwitchState();
+}
+
+class _DailySwitchState extends ConsumerState<_DailySwitch> {
+  /// Back from Android's notification settings: asked again.
+  late final _lifecycle = AppLifecycleListener(
+    onResume: () =>
+        ref.read(dailyCheckProvider.notifier).recheckNotifications(),
+  );
+  bool _switching = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle;
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  Future<void> _switch(bool on) async {
+    setState(() => _switching = true);
+    try {
+      // Android may ask about notifications on a screen of its own: the
+      // app stays unlocked meanwhile.
+      await ref
+          .read(systemScreensProvider)
+          .whileAway(() => ref.read(dailyCheckProvider.notifier).setOn(on));
+    } finally {
+      if (mounted) setState(() => _switching = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final check = ref.watch(dailyCheckProvider).value;
+    final on = check?.on ?? false;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SwitchListTile(
+          key: const Key('changes-daily'),
+          value: on,
+          onChanged: check == null || _switching ? null : _switch,
+          title: Text(l.dailyCheckTitle),
+          subtitle: Text(l.dailyCheckBody),
+          isThreeLine: true,
+        ),
+        if (on && !check!.notifications) ...[
+          Paragraph(
+            l.dailyCheckNoNotifications,
+            key: const Key('changes-daily-quiet'),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: ZtSpacing.sm),
+              child: TextButton(
+                key: const Key('changes-daily-allow'),
+                onPressed: () => ref
+                    .read(systemScreensProvider)
+                    .open(Screens.appNotifications),
+                child: Text(l.dailyCheckAllowNotifications),
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

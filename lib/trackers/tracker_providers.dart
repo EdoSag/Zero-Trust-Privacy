@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../daily/daily_check.dart';
 import '../phone/phone_providers.dart';
 import '../phone/phone_snapshot.dart';
 import '../probe/device_probe.dart';
@@ -29,7 +30,8 @@ final trackerScannerProvider = Provider<TrackerScanner>(
 );
 
 /// Where results are kept on this phone: null while the app is locked.
-/// A new one for every unlock and every account.
+/// A new one for every unlock, every account, and every switch of the
+/// daily check.
 final scanCacheProvider = FutureProvider<ScanCache?>((ref) async {
   final unlocked = ref.watch(
     vaultControllerProvider.select((s) => s is VaultUnlocked ? s.appKey : null),
@@ -39,20 +41,46 @@ final scanCacheProvider = FutureProvider<ScanCache?>((ref) async {
   final appKey = Uint8List.fromList(unlocked);
   SealedFileScanCache? cache;
   var disposed = false;
+  var claimed = false;
+  final host = ref.watch(dailyHostProvider);
   ref.onDispose(() {
     disposed = true;
     cache?.close();
+    if (claimed) unawaited(host.release());
   });
-  final userId = ref.watch(accountServiceProvider).currentUserId;
+  final userId = ref.watch(currentUserIdProvider);
+  final store = ref.watch(privacyPreferencesProvider);
+  final daily = ref.watch(dailyCheckProvider.selectAsync((check) => check.on));
   try {
     if (userId == null) return null;
     final key = await SealedFileScanCache.keyFrom(appKey);
     try {
+      // Not readable: the account's key, as before the daily check.
+      final on = await daily.catchError((Object _) => false);
+      final phoneKey = await DailyCheckStore.keyOf(
+        store,
+      ).catchError((Object _) => null);
       final folder = await getApplicationSupportDirectory();
       await folder.create(recursive: true);
-      final file = SealedFileScanCache.fileIn(folder, userId);
-      await SealedFileScanCache.removeOthers(folder, file);
-      final opened = SealedFileScanCache(file, key);
+      // The daily check may be writing the file: it is asked to stop, and
+      // is given a moment to write what it has.
+      final giveUp = DateTime.now().add(const Duration(seconds: 30));
+      while (!(claimed = await host.claim()) &&
+          DateTime.now().isBefore(giveUp)) {
+        if (disposed) return null;
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+      if (disposed) {
+        key.fillRange(0, key.length, 0);
+        return null;
+      }
+      final opened = await SealedFileScanCache.openFor(
+        folder: folder,
+        userId: userId,
+        accountKey: key,
+        phoneKey: phoneKey,
+        daily: on,
+      );
       if (disposed) {
         opened.close();
         return null;
@@ -182,6 +210,19 @@ class TrackerScans extends Notifier<TrackerScanState> {
 
   /// The user has the list of changes in front of them: none is new now.
   void markChangesSeen() => _run?.markSeen();
+
+  /// Done when everything noticed so far is written to the phone.
+  Future<void> saved() async {
+    final run = _run;
+    if (run == null) return;
+    // A write can queue another one while it runs.
+    var last = run._saved;
+    while (true) {
+      await last;
+      if (identical(last, run._saved)) return;
+      last = run._saved;
+    }
+  }
 }
 
 class _ScanRun {

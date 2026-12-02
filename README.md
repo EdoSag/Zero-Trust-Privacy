@@ -56,6 +56,16 @@ The first part of the dashboard is here:
   once. A list Android does not give at one look changes nothing, and
   access Android had never answered about starts at its first answer.
 
+- **Daily check** (switch on the What changed page, off until switched on):
+  once a day, also while the app is locked, Android runs the same
+  comparison in the background (WorkManager, `DailyCheck.kt` and
+  `dailyCheck` in `lib/main.dart`) and posts one notification that says how
+  many changes are new, never which apps. To run while locked, the results
+  are then sealed with a key kept in this phone's keystore instead of the
+  account's key; switching the check off moves them back. They stay on the
+  phone either way. While the app is open with its results, the check waits
+  an hour, so the two never write the same file at once.
+
 - **Breach watch**: pick the services you use, and the app says which of
   them were breached, when, what leaked and what to do about it. Each breach
   stays on the list until you mark "I dealt with this". The list of known

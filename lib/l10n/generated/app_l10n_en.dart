@@ -1724,4 +1724,21 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get accessAlwaysOnVpn => 'always-on VPN';
+
+  @override
+  String get dailyCheckChannel => 'Daily check';
+
+  @override
+  String get dailyCheckTitle => 'Check every day';
+
+  @override
+  String get dailyCheckBody =>
+      'Once a day, also while ZT Privacy is locked, your apps are compared with the last time, and a notification says how many changes there are, never which apps. For this, the list is sealed with a key kept on this phone instead of your account\'s key. It stays on this phone either way.';
+
+  @override
+  String get dailyCheckNoNotifications =>
+      'Notifications are off for ZT Privacy, so the daily check fills in this list without telling.';
+
+  @override
+  String get dailyCheckAllowNotifications => 'Allow notifications';
 }

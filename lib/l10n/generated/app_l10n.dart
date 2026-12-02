@@ -2736,6 +2736,36 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'always-on VPN'**
   String get accessAlwaysOnVpn;
+
+  /// No description provided for @dailyCheckChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check'**
+  String get dailyCheckChannel;
+
+  /// No description provided for @dailyCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check every day'**
+  String get dailyCheckTitle;
+
+  /// No description provided for @dailyCheckBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day, also while ZT Privacy is locked, your apps are compared with the last time, and a notification says how many changes there are, never which apps. For this, the list is sealed with a key kept on this phone instead of your account\'s key. It stays on this phone either way.'**
+  String get dailyCheckBody;
+
+  /// No description provided for @dailyCheckNoNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for ZT Privacy, so the daily check fills in this list without telling.'**
+  String get dailyCheckNoNotifications;
+
+  /// No description provided for @dailyCheckAllowNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get dailyCheckAllowNotifications;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

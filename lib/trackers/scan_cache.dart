@@ -108,6 +108,9 @@ class ScanMemory {
   /// When the user last opened the list of changes.
   int seenAt;
 
+  /// Changes noticed since the user last opened the list.
+  int get unseen => changes.where((change) => change.at > seenAt).length;
+
   void addChange(Change change) {
     changes.add(change);
     if (changes.length > mostChanges) {
@@ -154,7 +157,10 @@ class NoScanCache implements ScanCache {
 }
 
 /// One file in the app's own folder, sealed with a key made from the
-/// account's key for this app. Without the vault open it cannot be read.
+/// account's key for this app: without the vault open it cannot be read.
+/// While the daily check is on, the file is sealed with a key kept on this
+/// phone instead ([phoneKeyFrom]), so the check can run while the app is
+/// locked.
 class SealedFileScanCache implements ScanCache {
   /// Takes [key] as its own and wipes it in [close].
   SealedFileScanCache(this.file, Uint8List key) : _key = key;
@@ -163,9 +169,65 @@ class SealedFileScanCache implements ScanCache {
   static Future<Uint8List> keyFrom(List<int> appKey) =>
       Kdf.hkdf(appKey, _purpose);
 
-  /// The file of one account, in [folder].
-  static File fileIn(Directory folder, String userId) =>
-      File('${folder.path}/$_prefix$userId$_suffix');
+  /// The key for the file while the daily check is on, from the phone's
+  /// own key.
+  static Future<Uint8List> phoneKeyFrom(List<int> phoneKey) =>
+      Kdf.hkdf(phoneKey, _phonePurpose);
+
+  /// The file of one account, in [folder]: [phone] for the one sealed with
+  /// the phone's own key.
+  static File fileIn(Directory folder, String userId, {bool phone = false}) =>
+      File('${folder.path}/$_prefix$userId${phone ? _phoneSuffix : _suffix}');
+
+  /// The file of [userId] in [folder], sealed with [accountKey] (from
+  /// [keyFrom]) or, when [daily], with [phoneKey] (the phone's own key, as
+  /// it is kept). A file kept the other way is moved over first, so that
+  /// switching the daily check on or off keeps what changed. Takes both
+  /// keys as its own.
+  static Future<SealedFileScanCache> openFor({
+    required Directory folder,
+    required String userId,
+    required Uint8List accountKey,
+    Uint8List? phoneKey,
+    bool daily = false,
+  }) async {
+    final account = SealedFileScanCache(fileIn(folder, userId), accountKey);
+    SealedFileScanCache? phone;
+    if (phoneKey != null) {
+      try {
+        phone = SealedFileScanCache(
+          fileIn(folder, userId, phone: true),
+          await phoneKeyFrom(phoneKey),
+        );
+      } finally {
+        phoneKey.fillRange(0, phoneKey.length, 0);
+      }
+    }
+    final current = daily && phone != null ? phone : account;
+    final other = identical(current, phone) ? account : phone;
+    if (other != null && _exists(other.file)) {
+      if (!_exists(current.file)) {
+        final kept = await other.load();
+        if (kept != null) await current.save(kept);
+      }
+      try {
+        await other.file.delete();
+      } on FileSystemException {
+        // Removed by [removeOthers] next time.
+      }
+    }
+    other?.close();
+    await removeOthers(folder, current.file);
+    return current;
+  }
+
+  static bool _exists(File file) {
+    try {
+      return file.existsSync();
+    } on FileSystemException {
+      return false;
+    }
+  }
 
   /// Removes what other accounts left in [folder]. Without their keys the
   /// files are noise, and a list of apps should not outlive its account.
@@ -186,7 +248,9 @@ class SealedFileScanCache implements ScanCache {
 
   static const _prefix = 'zt_privacy_tracker_scans_';
   static const _suffix = '.sealed';
+  static const _phoneSuffix = '.phone.sealed';
   static const _purpose = 'zt/privacy/tracker-scans/v1';
+  static const _phonePurpose = 'zt/privacy/tracker-scans/phone/v1';
   static final _aad = utf8.encode(_purpose);
 
   final File file;
@@ -232,6 +296,11 @@ class SealedFileScanCache implements ScanCache {
       // the app closing leaves the old file whole.
       final next = File('${file.path}.new');
       await next.writeAsBytes(sealed, flush: true);
+      if (_closed) {
+        // Closed meanwhile: the file may have moved to the other key.
+        await next.delete();
+        return;
+      }
       await next.rename(file.path);
     } finally {
       key.fillRange(0, key.length, 0);

@@ -13,6 +13,7 @@ import 'package:zerotrust_privacy/breaches/breach_providers.dart';
 import 'package:zerotrust_privacy/breaches/breach_store.dart';
 import 'package:zerotrust_privacy/breaches/watched_service.dart';
 import 'package:zerotrust_privacy/choices/choices.dart';
+import 'package:zerotrust_privacy/daily/daily_check.dart';
 import 'package:zerotrust_privacy/l10n/l10n.dart';
 import 'package:zerotrust_privacy/phone/phone_providers.dart';
 import 'package:zerotrust_privacy/phone/system_screens.dart';
@@ -200,6 +201,14 @@ class World {
   /// APK files picked or shared, and what Android says about them.
   final apks = FakeApkSource();
 
+  /// The daily check's Android side, and the keystore it keeps its choice
+  /// and the phone's key in.
+  final daily = FakeDailyHost();
+  final preferences = InMemoryPreferencesStore();
+
+  /// The account signed in.
+  String? userId = 'user-1';
+
   /// The time Breach watch goes by.
   DateTime now = DateTime(2026, 11, 28, 12);
 
@@ -235,6 +244,9 @@ class World {
     breachClockProvider.overrideWithValue(() => now),
     watchRepositoryProvider.overrideWithValue(watch),
     apkSourceProvider.overrideWithValue(apks),
+    dailyHostProvider.overrideWithValue(daily),
+    privacyPreferencesProvider.overrideWithValue(preferences),
+    currentUserIdProvider.overrideWithValue(userId),
     linkOpenerProvider.overrideWithValue((url) async {
       links.add(url);
       return true;
@@ -300,4 +312,73 @@ void expectButtonsFit(WidgetTester tester, double width, {int atLeast = 1}) {
     expect(rect.width, greaterThan(40), reason: reason);
     expect(rect.height, greaterThanOrEqualTo(40), reason: reason);
   }
+}
+
+/// Stands in for DailyCheck.kt.
+class FakeDailyHost implements DailyHost {
+  bool scheduled = false;
+  bool allowed = true;
+
+  /// What Android answers when asked to let the app notify.
+  bool answer = true;
+  int asked = 0;
+
+  /// The daily check runs; the app's screen holds the file.
+  bool checkRuns = false;
+  bool appHolds = false;
+  bool stop = false;
+  int claims = 0;
+  bool finished = false;
+  final notes = <(String, String, String)>[];
+
+  @override
+  Future<void> schedule() async => scheduled = true;
+
+  @override
+  Future<void> cancel() async => scheduled = false;
+
+  @override
+  Future<bool> notificationsAllowed() async => allowed;
+
+  /// Called when Android is asked.
+  void Function()? onAsk;
+
+  @override
+  Future<bool> askNotifications() async {
+    asked++;
+    onAsk?.call();
+    return allowed = answer;
+  }
+
+  @override
+  Future<bool> claim() async {
+    claims++;
+    if (checkRuns) {
+      stop = true;
+      return false;
+    }
+    return appHolds = true;
+  }
+
+  @override
+  Future<void> release() async => appHolds = false;
+
+  /// Asked for when this says so, if set.
+  bool Function()? stopWhen;
+
+  @override
+  Future<bool> stopAsked() async => stop || (stopWhen?.call() ?? false);
+
+  @override
+  Future<bool> notify({
+    required String channel,
+    required String title,
+    required String text,
+  }) async {
+    notes.add((channel, title, text));
+    return allowed;
+  }
+
+  @override
+  Future<void> finish() async => finished = true;
 }
