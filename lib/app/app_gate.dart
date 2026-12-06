@@ -77,7 +77,7 @@ class _AppGateState extends ConsumerState<AppGate> with WidgetsBindingObserver {
     // Signed out: the home screen widget no longer shows the score.
     ref.listen(currentUserProvider, (previous, next) {
       if (previous != null && next == null) {
-        ref.read(scoreWidgetHostProvider).clear();
+        ref.read(scoreWidgetProvider).clear();
       }
     });
     ref.listen(vaultControllerProvider, (_, VaultState next) {

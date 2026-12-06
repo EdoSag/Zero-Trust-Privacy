@@ -71,7 +71,6 @@ final reportProvider = Provider<AsyncValue<PrivacyReport>>((ref) {
 /// The home screen widget gets the same score, with how many things are
 /// open.
 final scoreRecorderProvider = Provider<void>((ref) {
-  ScoreWidgetView? shown;
   void record(AsyncValue<PrivacyReport>? _, AsyncValue<PrivacyReport> next) {
     final report = next.value;
     if (report == null) return;
@@ -86,9 +85,7 @@ final scoreRecorderProvider = Provider<void>((ref) {
         report,
         DateTime.now(),
       );
-      if (view == shown) return;
-      shown = view;
-      ref.read(scoreWidgetHostProvider).show(view);
+      ref.read(scoreWidgetProvider).show(view);
     });
   }
 

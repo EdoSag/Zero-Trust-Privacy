@@ -75,6 +75,31 @@ void main() {
       expect(world.widget.shown, hasLength(1));
     });
 
+    test(
+      'a view no widget took, or sent before signing out, is sent again',
+      () async {
+        final host = FakeScoreWidgetHost()..placed = false;
+        final sender = ScoreWidgetSender(host);
+        const view = ScoreWidgetView(
+          score: 80,
+          title: 'Privacy score',
+          open: '2 things to look at',
+          checked: 'Checked 6 Dec',
+        );
+        await sender.show(view);
+        // Placed afterwards: the same view goes out again, and then once only.
+        host.placed = true;
+        await sender.show(view);
+        await sender.show(view);
+        expect(host.shown, hasLength(2));
+        // Signed out and in again with the same score: the widget gets it.
+        await sender.clear();
+        await sender.show(view);
+        expect(host.cleared, 1);
+        expect(host.shown, hasLength(3));
+      },
+    );
+
     testWidgets('the score page says the widget exists, at its end', (
       tester,
     ) async {
