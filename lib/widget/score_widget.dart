@@ -53,9 +53,9 @@ class ScoreWidgetView {
 
 /// The home screen widget (ScoreWidget.kt).
 abstract class ScoreWidgetHost {
-  /// Shows [view] on every placed widget. Nothing is kept when no widget
-  /// is placed.
-  Future<void> show(ScoreWidgetView view);
+  /// Shows [view] on every placed widget, and says whether one took it.
+  /// Nothing is kept when no widget is placed.
+  Future<bool> show(ScoreWidgetView view);
 
   /// Back to "open the app to see the score" (after signing out).
   Future<void> clear();
@@ -67,18 +67,18 @@ class ChannelScoreWidgetHost implements ScoreWidgetHost {
   static const _channel = MethodChannel('zt_privacy/widget');
 
   /// Not on Android (tests, a desktop run): there is no widget.
-  Future<void> _call(String method, [Object? arguments]) async {
+  Future<bool> _call(String method, [Object? arguments]) async {
     try {
-      await _channel.invokeMethod<void>(method, arguments);
+      return await _channel.invokeMethod<bool>(method, arguments) ?? false;
     } on MissingPluginException {
-      return;
+      return false;
     } on PlatformException {
-      return;
+      return false;
     }
   }
 
   @override
-  Future<void> show(ScoreWidgetView view) => _call('show', view.toMap());
+  Future<bool> show(ScoreWidgetView view) => _call('show', view.toMap());
 
   @override
   Future<void> clear() => _call('clear');
@@ -86,4 +86,29 @@ class ChannelScoreWidgetHost implements ScoreWidgetHost {
 
 final scoreWidgetHostProvider = Provider<ScoreWidgetHost>(
   (ref) => const ChannelScoreWidgetHost(),
+);
+
+/// Sends the widget a view only when it differs from what a placed widget
+/// already shows. A view no widget took (none placed yet) is sent again
+/// next time, and so is everything after the widget is cleared.
+class ScoreWidgetSender {
+  ScoreWidgetSender(this._host);
+
+  final ScoreWidgetHost _host;
+  ScoreWidgetView? _shown;
+
+  Future<void> show(ScoreWidgetView view) async {
+    if (view == _shown) return;
+    final took = await _host.show(view);
+    _shown = took ? view : null;
+  }
+
+  Future<void> clear() async {
+    _shown = null;
+    await _host.clear();
+  }
+}
+
+final scoreWidgetProvider = Provider<ScoreWidgetSender>(
+  (ref) => ScoreWidgetSender(ref.watch(scoreWidgetHostProvider)),
 );
