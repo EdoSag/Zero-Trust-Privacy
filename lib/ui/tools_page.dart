@@ -6,13 +6,14 @@ import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
 import '../tools/dns_check.dart';
 import '../tools/tools_source.dart';
+import 'alternatives_page.dart';
 import 'dns_guide_page.dart';
 import 'link_cleaner_page.dart';
 import 'photo_check_page.dart';
 import 'widgets.dart';
 
-/// Small tools that work on the phone only: photo check, link cleaner and
-/// the tracker-blocking DNS guide.
+/// Small tools that work on the phone only: photo check, link cleaner, the
+/// tracker-blocking DNS guide and friendlier apps.
 class ToolsPage extends ConsumerWidget {
   const ToolsPage({super.key});
 
@@ -58,6 +59,13 @@ class ToolsPage extends ConsumerWidget {
                     _ => l.dnsToolSub,
                   },
             onTap: () => push(const DnsGuidePage()),
+          ),
+          _Tool(
+            key: const Key('tools-alternatives'),
+            icon: Icons.swap_horiz,
+            title: l.altTitle,
+            subtitle: l.altToolSub,
+            onTap: () => push(const AlternativesPage()),
           ),
         ],
       ),

@@ -2520,4 +2520,44 @@ class AppL10nHe extends AppL10n {
   @override
   String get widgetHint =>
       'וידג\'ט במסך הבית יכול להציג את הציון הזה ואת מספר הדברים לבדיקה, אף פעם לא אילו. הוא נמצא ברשימת הווידג\'טים של מסך הבית.';
+
+  @override
+  String get altTitle => 'אפליקציות ידידותיות יותר';
+
+  @override
+  String get altToolSub => 'אפליקציות אחרות לאותן מטרות ששולחות פחות מידע';
+
+  @override
+  String get altIntro =>
+      'אפליקציות שעושות את אותה עבודה כמו אפליקציות בטלפון הזה ושולחות פחות מידע. הרשימה נמצאת בתוך האפליקציה וההתאמה נעשית בטלפון: שום דבר לא נבדק או נשלח. נגיעה באחת פותחת את האתר שלה.';
+
+  @override
+  String get altNone =>
+      'אף אחת מהאפליקציות שהרשימה מכירה לא נמצאת בטלפון הזה, או שהחלופות שלהן כבר כאן.';
+
+  @override
+  String altFor(String app) {
+    return 'במקום $app';
+  }
+
+  @override
+  String get appAltTitle => 'חלופות ידידותיות יותר';
+
+  @override
+  String get altZt => 'נחתם בטלפון לפני הסנכרון';
+
+  @override
+  String get altOpenSource => 'קוד פתוח';
+
+  @override
+  String get altNoAccount => 'בלי חשבון';
+
+  @override
+  String get altNoAds => 'בלי פרסומות';
+
+  @override
+  String get altEndToEnd => 'מוצפן מקצה לקצה';
+
+  @override
+  String get altOffline => 'עובד בלי אינטרנט';
 }

@@ -116,6 +116,12 @@ The first part of the dashboard is here:
     (AdGuard DNS, AdGuard DNS Family, DNS4EU), and a test that looks up five
     tracker servers and `zerotrust.bz` with the phone's own DNS to show
     whether blocking works.
+  - *Friendlier apps*: for apps on the phone that a short list inside the
+    app knows (browsers, maps, chats, email, notes, keyboards and others),
+    apps that do the same job and send less about you, ZT apps first, with
+    what each is known for (open source, no account, no ads, end-to-end
+    encrypted, works without internet). Also on each app's page. Matched on
+    the phone; a tap opens the alternative's website.
 
 - **ZT account** (a door on the dashboard): where the account is signed in
   (each ZT app signs in on its own; an app that says what it is shows by
@@ -160,7 +166,7 @@ settings, when apps were used) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
 
 When it signs in, the app tells the account server its name, version and
-system (`ZT Privacy/0.13.0 (android)`, nothing about the phone itself), so
+system (`ZT Privacy/0.14.0 (android)`, nothing about the phone itself), so
 the ZT account page can name it in the list of sign-ins. That page asks the
 server only for the account's own records, as counts, sizes and dates.
 
@@ -263,6 +269,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/breaches/` | Breach watch: the list of breaches and how it is kept up to date, the questions to Have I Been Pwned, the watched services (encrypted in the account), the password check. |
 | `lib/account/` | The ZT account page's records: sign-ins, what the server keeps and shares, and the findings. |
 | `lib/tools/` | Photo check, link cleaner and the DNS test (`PhotoTools.kt` and `DnsTest.kt` on the Android side). |
+| `lib/alternatives/` | The list of friendlier apps and what each is known for. |
 | `lib/history/` | The score line and the monthly report. |
 | `lib/widget/` | What the home screen widget shows (`ScoreWidget.kt` on the Android side). |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |

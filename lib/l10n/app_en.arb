@@ -1750,5 +1750,24 @@
       }
     }
   },
-  "widgetHint": "A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen's widget list."
+  "widgetHint": "A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen's widget list.",
+  "altTitle": "Friendlier apps",
+  "altToolSub": "Other apps for the same jobs that send less about you",
+  "altIntro": "Apps that do the same job as ones on this phone and send less about you. The list is inside the app and is matched on the phone: nothing is looked up or sent. Tapping one opens its website.",
+  "altNone": "None of the apps this list knows are on this phone, or their alternatives are already here.",
+  "altFor": "Instead of {app}",
+  "@altFor": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "appAltTitle": "Friendlier alternatives",
+  "altZt": "Sealed on the phone before it syncs",
+  "altOpenSource": "Open source",
+  "altNoAccount": "No account needed",
+  "altNoAds": "No ads",
+  "altEndToEnd": "End-to-end encrypted",
+  "altOffline": "Works without internet"
 }
