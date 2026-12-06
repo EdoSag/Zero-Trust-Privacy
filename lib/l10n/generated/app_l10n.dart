@@ -3882,6 +3882,18 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'A few minutes: what changed this month, and what to fix next.'**
   String get checkupText;
+
+  /// No description provided for @widgetChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {date}'**
+  String widgetChecked(DateTime date);
+
+  /// No description provided for @widgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen\'s widget list.'**
+  String get widgetHint;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -135,6 +135,11 @@ The first part of the dashboard is here:
   (needs the daily check) sends one notification a month that only says
   it's time for a look.
 
+- **Home screen widget**: the score and how many things there are to look
+  at, with the day it was checked, in the app's language. Never which
+  ones or which apps. Tapping it opens the app. It is updated when the app
+  is opened; signing out sets it back to "open the app".
+
 Still to come: a check of an email address against breaches, and each ZT
 app's own lock and status on this phone.
 
@@ -155,7 +160,7 @@ settings, when apps were used) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
 
 When it signs in, the app tells the account server its name, version and
-system (`ZT Privacy/0.12.0 (android)`, nothing about the phone itself), so
+system (`ZT Privacy/0.13.0 (android)`, nothing about the phone itself), so
 the ZT account page can name it in the list of sign-ins. That page asks the
 server only for the account's own records, as counts, sizes and dates.
 
@@ -177,6 +182,11 @@ score and how many things are open) for up to 400 days, and, for the
 monthly report, which findings were open on the recent days and on the
 first day of each older month. Like the rest of the file it stays on the
 phone.
+
+While a home screen widget is placed, the app keeps the widget's few words
+(the score, how many things to look at, the day) in Android's own storage
+for the app, so the home screen can draw them. They are removed when the
+last widget is removed.
 
 ### Breach watch and Have I Been Pwned
 
@@ -254,6 +264,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/account/` | The ZT account page's records: sign-ins, what the server keeps and shares, and the findings. |
 | `lib/tools/` | Photo check, link cleaner and the DNS test (`PhotoTools.kt` and `DnsTest.kt` on the Android side). |
 | `lib/history/` | The score line and the monthly report. |
+| `lib/widget/` | What the home screen widget shows (`ScoreWidget.kt` on the Android side). |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |
 | `lib/report/` | The phone test's reports. |
 | `assets/trackers/`, `tool/` | The tracker list, its licence notice, and the tool that makes it. |

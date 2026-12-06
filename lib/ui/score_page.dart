@@ -85,6 +85,11 @@ class ScorePage extends ConsumerWidget {
                     MaterialPageRoute<void>(builder: (_) => const MonthPage()),
                   ),
                 ),
+                Paragraph(
+                  l.widgetHint,
+                  key: const Key('score-widget-hint'),
+                  small: true,
+                ),
                 const SizedBox(height: ZtSpacing.lg),
               ],
             ),

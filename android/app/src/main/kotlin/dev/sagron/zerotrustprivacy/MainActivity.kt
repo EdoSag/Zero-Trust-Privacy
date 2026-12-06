@@ -127,6 +127,26 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
         }
         // Read by lib/probe/device_probe.dart.
         ProbeChannel.register(flutterEngine.dartExecutor.binaryMessenger, applicationContext, this)
+        // Read by lib/widget/score_widget.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/widget")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "show" -> result.success(
+                        ScoreWidget.show(
+                            applicationContext,
+                            call.argument<Int>("score") ?: 0,
+                            call.argument<String>("title") ?: "",
+                            call.argument<String>("open") ?: "",
+                            call.argument<String>("checked") ?: "",
+                        ),
+                    )
+                    "clear" -> {
+                        ScoreWidget.clear(applicationContext)
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
         // Read by lib/daily/daily_check.dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/daily")
             .setMethodCallHandler { call, result ->

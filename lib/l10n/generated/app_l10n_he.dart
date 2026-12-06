@@ -2508,4 +2508,16 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get checkupText => 'כמה דקות: מה השתנה החודש, ומה כדאי לתקן עכשיו.';
+
+  @override
+  String widgetChecked(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'נבדק ב-$dateString';
+  }
+
+  @override
+  String get widgetHint =>
+      'וידג\'ט במסך הבית יכול להציג את הציון הזה ואת מספר הדברים לבדיקה, אף פעם לא אילו. הוא נמצא ברשימת הווידג\'טים של מסך הבית.';
 }

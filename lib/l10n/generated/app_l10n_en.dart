@@ -2527,4 +2527,16 @@ class AppL10nEn extends AppL10n {
   @override
   String get checkupText =>
       'A few minutes: what changed this month, and what to fix next.';
+
+  @override
+  String widgetChecked(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Checked $dateString';
+  }
+
+  @override
+  String get widgetHint =>
+      'A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen\'s widget list.';
 }
