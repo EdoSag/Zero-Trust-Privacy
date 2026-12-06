@@ -28,6 +28,9 @@ enum DailyOutcome {
   /// New changes: a notification was asked for.
   told,
 
+  /// Nothing new, and the monthly check-up reminder was due.
+  reminded,
+
   /// Ran out of time; what was read is kept.
   timedOut,
 
@@ -50,6 +53,7 @@ Future<DailyOutcome> runDailyCheck({
   List<Override> overrides = const [],
   Duration limit = dailyCheckLimit,
   Locale? phoneLocale,
+  DateTime Function() clock = DateTime.now,
 }) async {
   final userId = await DailyCheckStore.userOf(store);
   final phoneKey = await DailyCheckStore.keyOf(store);
@@ -111,7 +115,19 @@ Future<DailyOutcome> runDailyCheck({
         ? null
         : jsonEncode(state.changes.first.toJson());
     final unseen = state.unseenChanges;
-    if (newest == newestBefore || unseen == 0) return DailyOutcome.nothingNew;
+    if (newest == newestBefore || unseen == 0) {
+      // A quiet night is when the monthly reminder comes, if it is on.
+      if (await CheckupReminder.due(store, clock())) {
+        final l = lookupAppL10n(await _language(store, phoneLocale));
+        await host.notify(
+          channel: l.dailyCheckChannel,
+          title: l.checkupTitle,
+          text: l.checkupText,
+        );
+        return DailyOutcome.reminded;
+      }
+      return DailyOutcome.nothingNew;
+    }
     final l = lookupAppL10n(await _language(store, phoneLocale));
     await host.notify(
       channel: l.dailyCheckChannel,

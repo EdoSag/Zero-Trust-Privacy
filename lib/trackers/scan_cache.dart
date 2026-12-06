@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../history/score_history.dart';
 import 'changes.dart';
 import 'tracker_results.dart';
 
@@ -23,12 +24,14 @@ class ScanMemory {
     Map<String, List<String>>? unread,
     Set<String>? fresh,
     List<Change>? changes,
+    List<ScorePoint>? history,
   }) : apps = apps ?? {},
        asked = asked ?? {},
        held = held ?? {},
        unread = unread ?? {},
        fresh = fresh ?? {},
-       changes = changes ?? [];
+       changes = changes ?? [],
+       history = history ?? [];
 
   factory ScanMemory.fromJson(Map<String, Object?> json) => ScanMemory(
     listVersion: json['list'] as String? ?? '',
@@ -60,6 +63,10 @@ class ScanMemory {
         if (Change.fromJson((change as Map).cast<String, Object?>())
             case final change?)
           change,
+    ],
+    history: [
+      for (final point in (json['history'] as List?) ?? const [])
+        if (point is Map) ScorePoint.fromJson(point.cast<String, Object?>()),
     ],
   );
 
@@ -108,6 +115,9 @@ class ScanMemory {
   /// When the user last opened the list of changes.
   int seenAt;
 
+  /// The score on each day the app was opened ([ScoreHistory]).
+  List<ScorePoint> history;
+
   /// Changes noticed since the user last opened the list.
   int get unseen => changes.where((change) => change.at > seenAt).length;
 
@@ -130,6 +140,7 @@ class ScanMemory {
     'heldBaselined': heldBaselined,
     'fresh': fresh.toList(),
     'changes': [for (final change in changes) change.toJson()],
+    'history': [for (final point in history) point.toJson()],
   };
 }
 

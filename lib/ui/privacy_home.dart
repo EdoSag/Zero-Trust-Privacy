@@ -189,6 +189,8 @@ class _Dashboard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Today's score goes into the history kept on the phone.
+    ref.watch(scoreRecorderProvider);
     final l = context.l10n;
     final theme = Theme.of(context);
     final phone = report.phone;

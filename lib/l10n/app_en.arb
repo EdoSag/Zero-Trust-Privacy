@@ -1661,5 +1661,84 @@
     }
   },
   "accountPasswordTitle": "Password",
-  "accountPrivacy": "This page asks the account server only for the account's own records, as counts, sizes and dates. Nothing about the phone or its apps is sent."
+  "accountPrivacy": "This page asks the account server only for the account's own records, as counts, sizes and dates. Nothing about the phone or its apps is sent.",
+  "historyTitle": "Over time",
+  "historyEmpty": "The score is noted each day the app is opened, on this phone only. The line starts from the second day.",
+  "historyRange": "{from} to {to}: lowest {low}, highest {high}",
+  "@historyRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "monthTile": "This month",
+  "monthTileSub": "What was fixed and what is new",
+  "monthNone": "There's no earlier day to compare with yet. It shows from the second day the app is opened.",
+  "monthScore": "Since {date} the score went from {then} to {now}.",
+  "@monthScore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "then": {
+        "type": "int"
+      },
+      "now": {
+        "type": "int"
+      }
+    }
+  },
+  "monthScoreSame": "Since {date} the score stayed at {now}.",
+  "@monthScoreSame": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "now": {
+        "type": "int"
+      }
+    }
+  },
+  "monthFixed": "Fixed or gone ({count})",
+  "@monthFixed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthFixedNote": "This includes findings marked as fine and apps that were removed.",
+  "monthAdded": "New ({count})",
+  "@monthAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthNothingChanged": "No finding came or went.",
+  "monthChanges": "{count, plural, =0{No changes noticed in the apps} =1{One change noticed in the apps} other{{count} changes noticed in the apps}}",
+  "@monthChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthPhoneOnly": "Kept on this phone only, in the tracker scan's file. It is never put in the account.",
+  "checkupSetting": "Monthly check-up reminder",
+  "checkupSettingSub": "A notification once a month, from the daily check. It says only that it's time.",
+  "checkupNeedsDaily": "Needs the daily check, under What changed.",
+  "checkupTitle": "Monthly privacy check-up",
+  "checkupText": "A few minutes: what changed this month, and what to fix next."
 }

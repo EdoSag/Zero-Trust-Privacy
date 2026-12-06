@@ -2428,4 +2428,84 @@ class AppL10nHe extends AppL10n {
   @override
   String get accountPrivacy =>
       'הדף הזה מבקש משרת החשבון רק את הרשומות של החשבון עצמו, כמספרים, גדלים ותאריכים. שום דבר על הטלפון או על האפליקציות שבו לא נשלח.';
+
+  @override
+  String get historyTitle => 'לאורך זמן';
+
+  @override
+  String get historyEmpty =>
+      'הציון נרשם בכל יום שבו האפליקציה נפתחת, בטלפון הזה בלבד. הקו מתחיל מהיום השני.';
+
+  @override
+  String historyRange(String from, String to, int low, int high) {
+    return '$from עד $to: הכי נמוך $low, הכי גבוה $high';
+  }
+
+  @override
+  String get monthTile => 'החודש הזה';
+
+  @override
+  String get monthTileSub => 'מה תוקן ומה חדש';
+
+  @override
+  String get monthNone =>
+      'עוד אין יום קודם להשוות אליו. זה יופיע מהיום השני שבו האפליקציה נפתחת.';
+
+  @override
+  String monthScore(String date, int then, int now) {
+    return 'מאז $date הציון השתנה מ-$then ל-$now.';
+  }
+
+  @override
+  String monthScoreSame(String date, int now) {
+    return 'מאז $date הציון נשאר $now.';
+  }
+
+  @override
+  String monthFixed(int count) {
+    return 'תוקן או נעלם ($count)';
+  }
+
+  @override
+  String get monthFixedNote => 'זה כולל ממצאים שסומנו כבסדר ואפליקציות שהוסרו.';
+
+  @override
+  String monthAdded(int count) {
+    return 'חדש ($count)';
+  }
+
+  @override
+  String get monthNothingChanged => 'שום ממצא לא נוסף או נעלם.';
+
+  @override
+  String monthChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'נמצאו $count שינויים באפליקציות',
+      one: 'נמצא שינוי אחד באפליקציות',
+      zero: 'לא נמצאו שינויים באפליקציות',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthPhoneOnly =>
+      'נשמר בטלפון הזה בלבד, בקובץ של סריקת העוקבים. הוא אף פעם לא נשמר בחשבון.';
+
+  @override
+  String get checkupSetting => 'תזכורת חודשית לבדיקה';
+
+  @override
+  String get checkupSettingSub =>
+      'התראה פעם בחודש, מהבדיקה היומית. היא אומרת רק שהגיע הזמן.';
+
+  @override
+  String get checkupNeedsDaily => 'דורש את הבדיקה היומית, תחת \"מה השתנה\".';
+
+  @override
+  String get checkupTitle => 'בדיקת פרטיות חודשית';
+
+  @override
+  String get checkupText => 'כמה דקות: מה השתנה החודש, ומה כדאי לתקן עכשיו.';
 }
