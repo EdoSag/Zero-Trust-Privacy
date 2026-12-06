@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import 'app/app_gate.dart';
+import 'app_info.dart';
 import 'app/incoming_links.dart';
 import 'app/privacy_config.dart';
 import 'daily/daily_check.dart';
@@ -21,6 +22,9 @@ Future<void> main() async {
   await Supabase.initialize(
     url: dotenv.env['SUPABASE_URL']!,
     publishableKey: dotenv.env['SUPABASE_ANON_KEY']!,
+    // Names this app on the account page's list of sign-ins: the app and
+    // the system, nothing about the phone itself.
+    headers: {'User-Agent': signInName},
   );
   unawaited(IncomingLinks.listen());
   // English or Hebrew, as picked in Settings, from the first frame.

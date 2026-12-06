@@ -1433,5 +1433,233 @@
   "dnsHostAnswered": "Found",
   "dnsHostTimeout": "No answer in time",
   "dnsTestCache": "Just changed the setting? The phone remembers answers for a short while: wait a minute and test again.",
-  "dnsTestPrivacy": "The test only looks up these names with the phone's own DNS. Nothing is fetched from them, and nothing else is sent."
+  "dnsTestPrivacy": "The test only looks up these names with the phone's own DNS. Nothing is fetched from them, and nothing else is sent.",
+  "accountTile": "ZT account",
+  "accountTileSub": "Where it's signed in, what the server keeps, what is shared",
+  "accountLoadFailed": "The account server could not be reached: {error}",
+  "@accountLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Account: {email}",
+  "@accountEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeletion": "This account is set to be deleted on {date}. It can still be kept, in Settings.",
+  "@accountDeletion": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountAllGood": "Nothing in the account needs a look.",
+  "accountOldSignIns": "{count, plural, =1{One sign-in hasn't been used for 90 days} other{{count} sign-ins haven't been used for 90 days}}",
+  "@accountOldSignIns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountOldSignInsText": "Most likely an old phone or an app that was removed. Ending them does no harm: an app still in use asks to sign in again.",
+  "accountEndOld": "End them",
+  "accountAnswered": "{count, plural, =1{Someone answered an invite and waits to be let in} other{{count} people answered invites and wait to be let in}}",
+  "@accountAnswered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountAnsweredText": "Let them in, or cancel the invite, in the app it came from. Only someone expected should be let in.",
+  "accountRecovery": "Is the recovery key kept somewhere safe?",
+  "accountRecoveryText": "It's the only way back into the account if the password is forgotten. Nobody, not even Zero Trust, can reset the password and keep the data readable.",
+  "accountRecoveryKept": "It's kept somewhere safe",
+  "accountRecoveryNew": "Make a new one in Settings",
+  "accountOpenInvites": "{count, plural, =1{One invite link still works} other{{count} invite links still work}}",
+  "@accountOpenInvites": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountOpenInvitesText": "Anyone who has the link can ask to join until it ends. One that is no longer needed can be cancelled in its app.",
+  "accountSignInsTitle": "Signed in ({count})",
+  "@accountSignInsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSignInsIntro": "Each ZT app signs in on its own, so a phone shows once for every ZT app on it.",
+  "accountSignInUnknown": "A ZT app (an older version)",
+  "accountSignInThis": "This app on this phone",
+  "accountSignInDates": "Since {since}, last used {used}",
+  "@accountSignInDates": {
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSignInAddress": "From {address}",
+  "@accountSignInAddress": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEnd": "End this sign-in",
+  "accountEndTitle": "End this sign-in?",
+  "accountEndText": "That app is signed out within the hour and asks for the password next time. Nothing is deleted.",
+  "accountEndOldTitle": "End the sign-ins not used for 90 days?",
+  "accountEndOthers": "Sign out everywhere else",
+  "accountEndOthersTitle": "Sign out everywhere else?",
+  "accountEndOthersText": "Every other ZT app, on this phone and on others, is signed out within the hour and asks for the password next time. Nothing is deleted.",
+  "accountEndConfirm": "End",
+  "accountEndOthersConfirm": "Sign out",
+  "accountCancel": "Cancel",
+  "accountEnded": "{count, plural, =1{One sign-in ended.} other{{count} sign-ins ended.}}",
+  "@accountEnded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountEndedOthers": "Signed out everywhere else.",
+  "accountEndFailed": "That didn't work: {error}",
+  "@accountEndFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDataTitle": "On the server",
+  "accountDataIntro": "Sealed with the account's key on the phone before it leaves: the server keeps it but can't read it. In all, {size}.",
+  "@accountDataIntro": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDataNone": "Nothing is kept on the server yet.",
+  "accountItems": "{count, plural, =1{One item} other{{count} items}}",
+  "@accountItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountFiles": "{count, plural, =1{one file} other{{count} files}}",
+  "@accountFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountLastChange": "Last change {date}",
+  "@accountLastChange": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSettings": "Download the data, or delete the account, in Settings",
+  "accountShareTitle": "Shared",
+  "accountShareNone": "Nothing is shared.",
+  "accountSpaceAdmin": "{count, plural, =1{Run by this account, nobody else in it yet} other{Run by this account, {count} people in it}}",
+  "@accountSpaceAdmin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSpaceMember": "{count, plural, =1{Only this account in it} other{{count} people in it}}",
+  "@accountSpaceMember": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountInviteOpen": "Invite link, works until {date}",
+  "@accountInviteOpen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountInviteAnswered": "Invite answered, waiting to be let in",
+  "accountLocation": "{count, plural, =1{The last place is shared with one Family circle} other{The last place is shared with {count} Family circles}}",
+  "@accountLocation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountLocationSent": "Last sent {date}",
+  "@accountLocationSent": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPublicTitle": "Links anyone can open",
+  "accountPublicText": "They need no ZT account. They end by themselves, or can be stopped in their app.",
+  "accountTripLinks": "{count, plural, =1{One Family trip link, live until {date}} other{{count} Family trip links, the last live until {date}}}",
+  "@accountTripLinks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountBookingPages": "{count, plural, =1{One Calendar booking page} other{{count} Calendar booking pages}}",
+  "@accountBookingPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountPolls": "{count, plural, =1{One open meeting poll, until {date}} other{{count} open meeting polls, the last until {date}}}",
+  "@accountPolls": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPasswordTitle": "Password",
+  "accountPrivacy": "This page asks the account server only for the account's own records, as counts, sizes and dates. Nothing about the phone or its apps is sent."
 }
