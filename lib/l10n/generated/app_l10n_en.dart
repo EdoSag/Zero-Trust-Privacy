@@ -1741,4 +1741,401 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get dailyCheckAllowNotifications => 'Allow notifications';
+
+  @override
+  String get toolsTile => 'Tools';
+
+  @override
+  String get toolsTileSub => 'Photo check, link cleaner, tracker-blocking DNS';
+
+  @override
+  String get toolsTitle => 'Tools';
+
+  @override
+  String get toolsIntro =>
+      'Small tools that work on this phone only. Nothing you check here is sent anywhere.';
+
+  @override
+  String get photoTitle => 'Photo check';
+
+  @override
+  String get photoToolSub =>
+      'See where and with what a photo was taken, and share it without that';
+
+  @override
+  String get photoTooLarge => 'This file is too large to be a photo.';
+
+  @override
+  String get photoUnreadable => 'This file could not be read as a photo.';
+
+  @override
+  String get photoReading => 'Reading the photo…';
+
+  @override
+  String get photoNothing =>
+      'This photo carries no details about where, when or with what it was taken.';
+
+  @override
+  String photoTellsPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This photo tells where it was taken, and $count details in all',
+      one: 'This photo tells where it was taken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoTells(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This photo carries $count details',
+      one: 'This photo carries 1 detail',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoClean => 'Make a copy without these details';
+
+  @override
+  String get photoCleanAnyway => 'Make a clean copy anyway';
+
+  @override
+  String get photoCleanFailed =>
+      'The copy could not be made. The photo was left as it is.';
+
+  @override
+  String photoCleanMade(String name) {
+    return 'Made $name.';
+  }
+
+  @override
+  String photoCleanVerified(String name) {
+    return '$name is ready, and none of these details are in it: the copy was read again to make sure.';
+  }
+
+  @override
+  String photoCleanLeftover(String parts) {
+    return 'The copy still has: $parts. Share it with care.';
+  }
+
+  @override
+  String get photoRedrawn =>
+      'This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.';
+
+  @override
+  String get photoShare => 'Share the copy';
+
+  @override
+  String get photoSave => 'Save the copy';
+
+  @override
+  String get photoSaved => 'Saved.';
+
+  @override
+  String get photoSaveFailed => 'The copy could not be saved there.';
+
+  @override
+  String get photoShareFailed => 'The copy could not be shared.';
+
+  @override
+  String photoPhoneOnly(String size) {
+    return 'The photo ($size) and its copy stay on this phone and are deleted when you leave this page. The original photo is not changed.';
+  }
+
+  @override
+  String get photoKindLocation => 'Where';
+
+  @override
+  String get photoKindTime => 'When';
+
+  @override
+  String get photoKindDevice => 'With what';
+
+  @override
+  String get photoKindIdentity => 'Who';
+
+  @override
+  String get photoKindText => 'Words in the photo';
+
+  @override
+  String get photoKindHidden => 'Parts that can hold more';
+
+  @override
+  String get photoFieldLocation => 'Place (latitude, longitude)';
+
+  @override
+  String get photoFieldAltitude => 'Height above the sea';
+
+  @override
+  String get photoFieldGpsDate => 'Date of the location fix';
+
+  @override
+  String get photoFieldTaken => 'Taken';
+
+  @override
+  String get photoFieldChanged => 'Last changed';
+
+  @override
+  String get photoFieldOffset => 'Time zone';
+
+  @override
+  String get photoFieldMake => 'Made by';
+
+  @override
+  String get photoFieldModel => 'Phone or camera';
+
+  @override
+  String get photoFieldLensMake => 'Lens made by';
+
+  @override
+  String get photoFieldLensModel => 'Lens';
+
+  @override
+  String get photoFieldSoftware => 'App or software';
+
+  @override
+  String get photoFieldOwner => 'Camera owner';
+
+  @override
+  String get photoFieldArtist => 'Photographer';
+
+  @override
+  String get photoFieldCopyright => 'Copyright';
+
+  @override
+  String get photoFieldBodySerial => 'Camera serial number';
+
+  @override
+  String get photoFieldLensSerial => 'Lens serial number';
+
+  @override
+  String get photoFieldUniqueId => 'Photo id';
+
+  @override
+  String get photoFieldDescription => 'Caption';
+
+  @override
+  String get photoFieldComment => 'Comment';
+
+  @override
+  String get photoFieldMakerNote => 'Maker data';
+
+  @override
+  String get photoFieldXmp => 'XMP data';
+
+  @override
+  String get photoFieldFileComment => 'File comment';
+
+  @override
+  String get photoFieldAppended => 'Data after the picture';
+
+  @override
+  String get photoFieldPngText => 'Text parts';
+
+  @override
+  String get photoExplainMakerNote =>
+      'Data in the maker\'s own form. It can hold the serial number, settings and more.';
+
+  @override
+  String get photoExplainXmp =>
+      'Extra details written by apps: edits, ratings, sometimes names and places.';
+
+  @override
+  String get photoExplainFileComment => 'A note written into the file.';
+
+  @override
+  String get photoExplainAppended =>
+      'More stored after the picture: the video of a motion photo, or a second picture. It can carry its own details.';
+
+  @override
+  String get photoExplainPngText =>
+      'Text written into the file by the app that saved it.';
+
+  @override
+  String get linkTitle => 'Link cleaner';
+
+  @override
+  String get linkToolSub =>
+      'Take the tracking parts out of a link before you share it';
+
+  @override
+  String get linkIntro =>
+      'Sites and apps add parts to a link that tell who shared it and where it was clicked. Paste a link here, or share it to ZT Privacy from any app.';
+
+  @override
+  String get linkInputLabel => 'Link';
+
+  @override
+  String get linkPaste => 'Paste';
+
+  @override
+  String get linkNone => 'No web link in this text.';
+
+  @override
+  String get linkCleaned => 'Cleaned';
+
+  @override
+  String get linkAlreadyClean => 'No tracking parts known to ZT Privacy';
+
+  @override
+  String linkUnwrapped(String host) {
+    return 'Taken out of a $host link, which counts the click before sending you on.';
+  }
+
+  @override
+  String linkRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts taken out:',
+      one: '1 part taken out:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkCopy => 'Copy';
+
+  @override
+  String get linkShare => 'Share';
+
+  @override
+  String get linkCopied => 'Copied.';
+
+  @override
+  String get linkPhoneOnly =>
+      'The link is cleaned on this phone. It is not opened or looked up, and only parts known to track are taken out, so it still opens the same page.';
+
+  @override
+  String get dnsTitle => 'Block trackers with Private DNS';
+
+  @override
+  String get dnsToolSub => 'A guide and a test, without using the VPN slot';
+
+  @override
+  String dnsToolBlocking(String name) {
+    return 'In use: $name';
+  }
+
+  @override
+  String dnsToolOwn(String host) {
+    return 'In use: $host';
+  }
+
+  @override
+  String get dnsStateOff =>
+      'Private DNS is off: the network you are on can read which sites and services the phone looks up.';
+
+  @override
+  String get dnsStateAutomatic =>
+      'Private DNS is on \"Automatic\": lookups are hidden when the network allows it, and nothing is blocked.';
+
+  @override
+  String dnsStateService(String name) {
+    return 'Private DNS uses $name, which blocks trackers.';
+  }
+
+  @override
+  String dnsStateHost(String host) {
+    return 'Private DNS uses $host. Use the test below to see whether it blocks trackers.';
+  }
+
+  @override
+  String get dnsVpnNote =>
+      'A VPN is on. While it runs it may answer lookups itself; the test shows what the phone gets now.';
+
+  @override
+  String get dnsWhyTitle => 'Why';
+
+  @override
+  String get dnsWhy =>
+      'Before an app sends anything to a tracker company, the phone looks up the company\'s server by name. A DNS service that blocks trackers answers \"no such server\", so the data has nowhere to go. Android has this built in as Private DNS: no app is needed, and the one VPN slot stays free for a real VPN. It blocks by name only, so a site may now and then miss an ad or a link that goes through a tracker; switching Private DNS back takes a moment.';
+
+  @override
+  String get dnsServicesTitle => 'Services that block trackers';
+
+  @override
+  String get dnsCopy => 'Copy the name';
+
+  @override
+  String dnsCopied(String host) {
+    return 'Copied $host.';
+  }
+
+  @override
+  String get dnsAboutAdguard => 'Blocks ads and trackers. Free, no account.';
+
+  @override
+  String get dnsAboutAdguardFamily =>
+      'Also blocks adult sites and turns on safe search.';
+
+  @override
+  String get dnsAboutDns4eu =>
+      'Blocks ads and trackers. Backed by the European Union, free, no account.';
+
+  @override
+  String get dnsServicesNote =>
+      'The service you pick sees the names the phone looks up, as your internet provider does now. ZT Privacy has no tie to these services. Checked 6 December 2026.';
+
+  @override
+  String get dnsHowTitle => 'How to set it';
+
+  @override
+  String get dnsHow =>
+      '1. Copy a name above.\n2. Open Network & internet below, then Private DNS.\n3. Pick \"Private DNS provider hostname\", paste the name and save.\n4. Come back here and run the test.';
+
+  @override
+  String get dnsOpenSettings => 'Open Network & internet';
+
+  @override
+  String get dnsTestTitle => 'Test';
+
+  @override
+  String get dnsTestIntro =>
+      'Asks the phone\'s DNS for five tracker servers of different companies, and for zerotrust.bz to make sure the phone is online.';
+
+  @override
+  String get dnsTest => 'Test blocking';
+
+  @override
+  String get dnsTesting => 'Testing…';
+
+  @override
+  String dnsResultBlocks(int blocked, int total) {
+    return 'Blocking works: $blocked of $total tracker servers were refused.';
+  }
+
+  @override
+  String dnsResultPartly(int blocked, int total) {
+    return 'Only $blocked of $total tracker servers were refused: this DNS blocks a few, not most.';
+  }
+
+  @override
+  String get dnsResultNone =>
+      'Nothing is blocked: every tracker server was found.';
+
+  @override
+  String get dnsResultOffline =>
+      'The phone could not look up anything right now, so blocking cannot be told. Check the connection and try again.';
+
+  @override
+  String get dnsHostBlocked => 'Refused';
+
+  @override
+  String get dnsHostAnswered => 'Found';
+
+  @override
+  String get dnsHostTimeout => 'No answer in time';
+
+  @override
+  String get dnsTestCache =>
+      'Just changed the setting? The phone remembers answers for a short while: wait a minute and test again.';
+
+  @override
+  String get dnsTestPrivacy =>
+      'The test only looks up these names with the phone\'s own DNS. Nothing is fetched from them, and nothing else is sent.';
 }

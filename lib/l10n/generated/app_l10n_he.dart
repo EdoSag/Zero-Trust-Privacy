@@ -1730,4 +1730,397 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get dailyCheckAllowNotifications => 'הפעלת התראות';
+
+  @override
+  String get toolsTile => 'כלים';
+
+  @override
+  String get toolsTileSub => 'בדיקת תמונה, ניקוי קישורים, DNS שחוסם עוקבים';
+
+  @override
+  String get toolsTitle => 'כלים';
+
+  @override
+  String get toolsIntro =>
+      'כלים קטנים שפועלים בטלפון הזה בלבד. שום דבר שנבדק כאן לא נשלח לשום מקום.';
+
+  @override
+  String get photoTitle => 'בדיקת תמונה';
+
+  @override
+  String get photoToolSub =>
+      'איפה ובמה צולמה תמונה, ושיתוף שלה בלי הפרטים האלה';
+
+  @override
+  String get photoTooLarge => 'הקובץ גדול מדי בשביל תמונה.';
+
+  @override
+  String get photoUnreadable => 'לא ניתן לקרוא את הקובץ כתמונה.';
+
+  @override
+  String get photoReading => 'קורא את התמונה…';
+
+  @override
+  String get photoNothing => 'התמונה לא נושאת פרטים על איפה, מתי או במה צולמה.';
+
+  @override
+  String photoTellsPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'התמונה מגלה איפה צולמה, ובסך הכול $count פרטים',
+      one: 'התמונה מגלה איפה צולמה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoTells(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'התמונה נושאת $count פרטים',
+      one: 'התמונה נושאת פרט אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoClean => 'יצירת עותק בלי הפרטים האלה';
+
+  @override
+  String get photoCleanAnyway => 'יצירת עותק נקי בכל זאת';
+
+  @override
+  String get photoCleanFailed =>
+      'לא ניתן היה ליצור את העותק. התמונה נשארה כפי שהיא.';
+
+  @override
+  String photoCleanMade(String name) {
+    return 'נוצר $name.';
+  }
+
+  @override
+  String photoCleanVerified(String name) {
+    return '$name מוכן, ואף אחד מהפרטים האלה לא נמצא בו: העותק נקרא שוב כדי לוודא.';
+  }
+
+  @override
+  String photoCleanLeftover(String parts) {
+    return 'בעותק עדיין יש: $parts. כדאי לשתף בזהירות.';
+  }
+
+  @override
+  String get photoRedrawn =>
+      'סוג התמונה הזה לא ניתן לניקוי חלק אחר חלק, לכן העותק הוא התמונה שצוירה מחדש כקובץ JPEG.';
+
+  @override
+  String get photoShare => 'שיתוף העותק';
+
+  @override
+  String get photoSave => 'שמירת העותק';
+
+  @override
+  String get photoSaved => 'נשמר.';
+
+  @override
+  String get photoSaveFailed => 'לא ניתן היה לשמור את העותק שם.';
+
+  @override
+  String get photoShareFailed => 'לא ניתן היה לשתף את העותק.';
+
+  @override
+  String photoPhoneOnly(String size) {
+    return 'התמונה ($size) והעותק שלה נשארים בטלפון הזה ונמחקים ביציאה מהעמוד. התמונה המקורית לא משתנה.';
+  }
+
+  @override
+  String get photoKindLocation => 'איפה';
+
+  @override
+  String get photoKindTime => 'מתי';
+
+  @override
+  String get photoKindDevice => 'במה';
+
+  @override
+  String get photoKindIdentity => 'מי';
+
+  @override
+  String get photoKindText => 'מילים בתמונה';
+
+  @override
+  String get photoKindHidden => 'חלקים שיכולים להכיל עוד';
+
+  @override
+  String get photoFieldLocation => 'מקום (קו רוחב, קו אורך)';
+
+  @override
+  String get photoFieldAltitude => 'גובה מעל פני הים';
+
+  @override
+  String get photoFieldGpsDate => 'תאריך קביעת המיקום';
+
+  @override
+  String get photoFieldTaken => 'צולמה';
+
+  @override
+  String get photoFieldChanged => 'שונתה לאחרונה';
+
+  @override
+  String get photoFieldOffset => 'אזור זמן';
+
+  @override
+  String get photoFieldMake => 'יצרן';
+
+  @override
+  String get photoFieldModel => 'טלפון או מצלמה';
+
+  @override
+  String get photoFieldLensMake => 'יצרן העדשה';
+
+  @override
+  String get photoFieldLensModel => 'עדשה';
+
+  @override
+  String get photoFieldSoftware => 'אפליקציה או תוכנה';
+
+  @override
+  String get photoFieldOwner => 'בעל המצלמה';
+
+  @override
+  String get photoFieldArtist => 'צלם';
+
+  @override
+  String get photoFieldCopyright => 'זכויות יוצרים';
+
+  @override
+  String get photoFieldBodySerial => 'מספר סידורי של המצלמה';
+
+  @override
+  String get photoFieldLensSerial => 'מספר סידורי של העדשה';
+
+  @override
+  String get photoFieldUniqueId => 'מזהה התמונה';
+
+  @override
+  String get photoFieldDescription => 'כיתוב';
+
+  @override
+  String get photoFieldComment => 'הערה';
+
+  @override
+  String get photoFieldMakerNote => 'נתוני יצרן';
+
+  @override
+  String get photoFieldXmp => 'נתוני XMP';
+
+  @override
+  String get photoFieldFileComment => 'הערה בקובץ';
+
+  @override
+  String get photoFieldAppended => 'נתונים אחרי התמונה';
+
+  @override
+  String get photoFieldPngText => 'חלקי טקסט';
+
+  @override
+  String get photoExplainMakerNote =>
+      'נתונים בתבנית של היצרן. יכולים לכלול מספר סידורי, הגדרות ועוד.';
+
+  @override
+  String get photoExplainXmp =>
+      'פרטים נוספים שאפליקציות כותבות: עריכות, דירוגים, לפעמים שמות ומקומות.';
+
+  @override
+  String get photoExplainFileComment => 'הערה שנכתבה בתוך הקובץ.';
+
+  @override
+  String get photoExplainAppended =>
+      'עוד נתונים שנשמרו אחרי התמונה: הסרטון של תמונה בתנועה, או תמונה נוספת. יכולים לשאת פרטים משלהם.';
+
+  @override
+  String get photoExplainPngText =>
+      'טקסט שהאפליקציה ששמרה את הקובץ כתבה בתוכו.';
+
+  @override
+  String get linkTitle => 'ניקוי קישורים';
+
+  @override
+  String get linkToolSub => 'הוצאת החלקים שעוקבים מקישור לפני שמשתפים אותו';
+
+  @override
+  String get linkIntro =>
+      'אתרים ואפליקציות מוסיפים לקישור חלקים שמגלים מי שיתף אותו ואיפה לחצו עליו. אפשר להדביק כאן קישור, או לשתף אותו ל-ZT Privacy מכל אפליקציה.';
+
+  @override
+  String get linkInputLabel => 'קישור';
+
+  @override
+  String get linkPaste => 'הדבקה';
+
+  @override
+  String get linkNone => 'אין קישור לאתר בטקסט הזה.';
+
+  @override
+  String get linkCleaned => 'נוקה';
+
+  @override
+  String get linkAlreadyClean => 'אין חלקים עוקבים ש-ZT Privacy מכיר';
+
+  @override
+  String linkUnwrapped(String host) {
+    return 'הוצא מתוך קישור של $host, שסופר את הלחיצה לפני ההעברה לאתר.';
+  }
+
+  @override
+  String linkRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'הוצאו $count חלקים:',
+      one: 'הוצא חלק אחד:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkCopy => 'העתקה';
+
+  @override
+  String get linkShare => 'שיתוף';
+
+  @override
+  String get linkCopied => 'הועתק.';
+
+  @override
+  String get linkPhoneOnly =>
+      'הקישור מנוקה בטלפון הזה. הוא לא נפתח ולא נבדק ברשת, ורק חלקים שידוע שעוקבים מוצאים ממנו, כך שהוא עדיין פותח את אותו עמוד.';
+
+  @override
+  String get dnsTitle => 'חסימת עוקבים עם DNS פרטי';
+
+  @override
+  String get dnsToolSub => 'מדריך ובדיקה, בלי לתפוס את מקום ה-VPN';
+
+  @override
+  String dnsToolBlocking(String name) {
+    return 'בשימוש: $name';
+  }
+
+  @override
+  String dnsToolOwn(String host) {
+    return 'בשימוש: $host';
+  }
+
+  @override
+  String get dnsStateOff =>
+      'DNS פרטי כבוי: הרשת שהטלפון מחובר אליה יכולה לקרוא אילו אתרים ושירותים הוא מחפש.';
+
+  @override
+  String get dnsStateAutomatic =>
+      'DNS פרטי מוגדר \"אוטומטי\": החיפושים מוסתרים כשהרשת מאפשרת זאת, ושום דבר לא נחסם.';
+
+  @override
+  String dnsStateService(String name) {
+    return 'DNS פרטי משתמש ב-$name, שחוסם עוקבים.';
+  }
+
+  @override
+  String dnsStateHost(String host) {
+    return 'DNS פרטי משתמש ב-$host. הבדיקה למטה מראה אם הוא חוסם עוקבים.';
+  }
+
+  @override
+  String get dnsVpnNote =>
+      'VPN פועל. בזמן שהוא פועל הוא עשוי לענות על החיפושים בעצמו; הבדיקה מראה מה הטלפון מקבל עכשיו.';
+
+  @override
+  String get dnsWhyTitle => 'למה';
+
+  @override
+  String get dnsWhy =>
+      'לפני שאפליקציה שולחת משהו לחברת מעקב, הטלפון מחפש את השרת של החברה לפי שם. שירות DNS שחוסם עוקבים עונה \"אין שרת כזה\", כך שלנתונים אין לאן להגיע. ל-Android יש את זה כ-DNS פרטי: לא צריך אפליקציה, ומקום ה-VPN היחיד נשאר פנוי ל-VPN אמיתי. החסימה היא לפי שם בלבד, לכן לפעמים פרסומת או קישור שעובר דרך עוקב לא ייפתחו; החזרת ה-DNS הפרטי לקדמותו לוקחת רגע.';
+
+  @override
+  String get dnsServicesTitle => 'שירותים שחוסמים עוקבים';
+
+  @override
+  String get dnsCopy => 'העתקת השם';
+
+  @override
+  String dnsCopied(String host) {
+    return 'הועתק $host.';
+  }
+
+  @override
+  String get dnsAboutAdguard => 'חוסם פרסומות ועוקבים. חינם, בלי חשבון.';
+
+  @override
+  String get dnsAboutAdguardFamily => 'חוסם גם אתרי מבוגרים ומפעיל חיפוש בטוח.';
+
+  @override
+  String get dnsAboutDns4eu =>
+      'חוסם פרסומות ועוקבים. בתמיכת האיחוד האירופי, חינם, בלי חשבון.';
+
+  @override
+  String get dnsServicesNote =>
+      'השירות שנבחר רואה את השמות שהטלפון מחפש, כמו שספק האינטרנט רואה היום. ל-ZT Privacy אין קשר לשירותים האלה. נבדק ב-6 בדצמבר 2026.';
+
+  @override
+  String get dnsHowTitle => 'איך מגדירים';
+
+  @override
+  String get dnsHow =>
+      '1. מעתיקים שם מהרשימה למעלה.\n2. פותחים למטה את \"רשת ואינטרנט\", ואז \"DNS פרטי\".\n3. בוחרים \"שם מארח של ספק DNS פרטי\", מדביקים את השם ושומרים.\n4. חוזרים לכאן ומריצים את הבדיקה.';
+
+  @override
+  String get dnsOpenSettings => 'פתיחת רשת ואינטרנט';
+
+  @override
+  String get dnsTestTitle => 'בדיקה';
+
+  @override
+  String get dnsTestIntro =>
+      'שואל את ה-DNS של הטלפון על חמישה שרתי מעקב של חברות שונות, ועל zerotrust.bz כדי לוודא שהטלפון מחובר.';
+
+  @override
+  String get dnsTest => 'בדיקת חסימה';
+
+  @override
+  String get dnsTesting => 'בודק…';
+
+  @override
+  String dnsResultBlocks(int blocked, int total) {
+    return 'החסימה עובדת: $blocked מתוך $total שרתי מעקב נחסמו.';
+  }
+
+  @override
+  String dnsResultPartly(int blocked, int total) {
+    return 'רק $blocked מתוך $total שרתי מעקב נחסמו: ה-DNS הזה חוסם מעטים, לא את רובם.';
+  }
+
+  @override
+  String get dnsResultNone => 'שום דבר לא נחסם: כל שרתי המעקב נמצאו.';
+
+  @override
+  String get dnsResultOffline =>
+      'הטלפון לא הצליח לחפש שום דבר כרגע, לכן אי אפשר לדעת אם יש חסימה. כדאי לבדוק את החיבור ולנסות שוב.';
+
+  @override
+  String get dnsHostBlocked => 'נחסם';
+
+  @override
+  String get dnsHostAnswered => 'נמצא';
+
+  @override
+  String get dnsHostTimeout => 'אין תשובה בזמן';
+
+  @override
+  String get dnsTestCache =>
+      'ההגדרה שונתה הרגע? הטלפון זוכר תשובות לזמן קצר: כדאי לחכות דקה ולבדוק שוב.';
+
+  @override
+  String get dnsTestPrivacy =>
+      'הבדיקה רק מחפשת את השמות האלה דרך ה-DNS של הטלפון. שום דבר לא מורד מהם, ושום דבר אחר לא נשלח.';
 }

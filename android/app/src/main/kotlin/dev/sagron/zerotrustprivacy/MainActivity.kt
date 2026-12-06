@@ -3,6 +3,8 @@ package dev.sagron.zerotrustprivacy
 import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -11,6 +13,8 @@ import android.provider.Settings
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import androidx.core.content.FileProvider
+import java.io.File
 
 // FlutterFragmentActivity, not FlutterActivity: the fingerprint prompt that
 // unlocks the app needs a fragment activity.
@@ -21,6 +25,20 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
     // An APK shared to the app, until the app's screen asks for it (after
     // the app is unlocked).
     private var sharedApk: Uri? = null
+
+    // Photo check, link cleaner and the DNS test (lib/tools/tools_source.dart).
+    private lateinit var photos: PhotoTools
+    private var toolsChannel: MethodChannel? = null
+
+    // A photo or a text shared to the app, kept the same way as an APK.
+    private var sharedPhoto: Uri? = null
+    private var sharedText: String? = null
+
+    // The answers owed for the photo picker and the "save a copy" screen,
+    // and the clean copy that screen is saving.
+    private var photoPickResult: MethodChannel.Result? = null
+    private var saveResult: MethodChannel.Result? = null
+    private var saving: File? = null
 
     // The answer owed for the file picker that is open.
     private var pickResult: MethodChannel.Result? = null
@@ -34,7 +52,9 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
         // Copies left behind by a page that never closed (the app was
         // stopped while it showed).
         apk.clear()
-        noteSharedApk(intent)
+        photos = PhotoTools(applicationContext)
+        photos.clear()
+        noteShared(intent)
         // Read by lib/apk/apk_source.dart.
         apkChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/apk").apply {
             setMethodCallHandler { call, result ->
@@ -52,6 +72,51 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
                     "delete" -> {
                         val path = call.argument<String>("path") ?: ""
                         background(result) { apk.delete(path) }
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
+        // Read by lib/tools/tools_source.dart.
+        toolsChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/tools").apply {
+            setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "takeShared" -> {
+                        val photo = sharedPhoto
+                        val text = sharedText
+                        sharedPhoto = null
+                        sharedText = null
+                        when {
+                            photo != null -> background(result) {
+                                mapOf("kind" to "photo", "copy" to photos.copy(photo))
+                            }
+                            text != null -> result.success(mapOf("kind" to "text", "text" to text))
+                            else -> result.success(null)
+                        }
+                    }
+                    "pickPhoto" -> pickPhoto(result)
+                    "readPhoto" -> {
+                        val path = call.argument<String>("path") ?: ""
+                        background(result) { photos.read(path) }
+                    }
+                    "cleanPhoto" -> {
+                        val path = call.argument<String>("path") ?: ""
+                        val name = call.argument<String>("name")
+                        background(result) { photos.clean(path, name) }
+                    }
+                    "sharePhoto" -> result.success(
+                        sharePhoto(call.argument<String>("path") ?: "", call.argument<String>("mime")),
+                    )
+                    "savePhoto" -> savePhoto(
+                        call.argument<String>("path") ?: "",
+                        call.argument<String>("name") ?: "photo-clean.jpg",
+                        call.argument<String>("mime") ?: "image/jpeg",
+                        result,
+                    )
+                    "clearPhotos" -> background(result) { photos.clear() }
+                    "resolve" -> {
+                        val hosts = call.argument<List<String>>("hosts") ?: emptyList()
+                        background(result) { DnsTest.resolve(hosts) }
                     }
                     else -> result.notImplemented()
                 }
@@ -121,14 +186,27 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (noteSharedApk(intent)) apkChannel?.invokeMethod("shared", null)
+        when (noteShared(intent)) {
+            Shared.APK -> apkChannel?.invokeMethod("shared", null)
+            Shared.TOOL -> toolsChannel?.invokeMethod("shared", null)
+            Shared.NONE -> {}
+        }
     }
 
-    // An APK shared from a file manager or a browser's downloads. Opened
-    // again from the recent apps, the same share is not taken twice.
-    private fun noteSharedApk(intent: Intent?): Boolean {
-        if (intent?.action != Intent.ACTION_SEND) return false
-        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return false
+    private enum class Shared { NONE, APK, TOOL }
+
+    // Something shared to the app: an APK from a file manager or a
+    // browser's downloads, a photo, or a text with a link. Opened again from
+    // the recent apps, the same share is not taken twice.
+    private fun noteShared(intent: Intent?): Shared {
+        if (intent?.action != Intent.ACTION_SEND) return Shared.NONE
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return Shared.NONE
+        val type = intent.type ?: ""
+        if (type.startsWith("text/")) {
+            val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return Shared.NONE
+            sharedText = text
+            return Shared.TOOL
+        }
         val uri: Uri = (
             if (Build.VERSION.SDK_INT >= 33) {
                 intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
@@ -136,10 +214,87 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
                 @Suppress("DEPRECATION")
                 intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
             }
-        ) ?: return false
+        ) ?: return Shared.NONE
+        if (type.startsWith("image/")) {
+            sharedPhoto = uri
+            return Shared.TOOL
+        }
         sharedApk = uri
-        return true
+        return Shared.APK
     }
+
+    // Android's own photo picker, through the file picker: no permission is
+    // needed to read the one photo the user picks.
+    private fun pickPhoto(result: MethodChannel.Result) {
+        if (photoPickResult != null) {
+            result.error("photo", "a picker is already open", null)
+            return
+        }
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("image/*")
+        try {
+            photoPickResult = result
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, PICK_PHOTO)
+        } catch (e: ActivityNotFoundException) {
+            photoPickResult = null
+            result.success(mapOf("ok" to false, "error" to "noPicker"))
+        }
+    }
+
+    // Hands the clean copy to another app. Shared through this app's own
+    // file provider, which lends that one file and nothing else.
+    private fun sharePhoto(path: String, mime: String?): Map<String, Any?> {
+        val file = photos.own(path) ?: return mapOf("ok" to false, "error" to "no file")
+        return try {
+            val uri = FileProvider.getUriForFile(this, "$packageName.files", file)
+            val send = Intent(Intent.ACTION_SEND)
+                .setType(mime ?: "image/jpeg")
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            send.clipData = ClipData.newRawUri(null, uri)
+            startActivity(chooser(send, null))
+            mapOf("ok" to true)
+        } catch (e: RuntimeException) {
+            mapOf("ok" to false, "error" to "${e.javaClass.simpleName}: ${e.message}")
+        }
+    }
+
+    // Android's "save as" screen; the user picks the folder and the name.
+    private fun savePhoto(path: String, name: String, mime: String, result: MethodChannel.Result) {
+        val file = photos.own(path)
+        if (file == null) {
+            result.success(false)
+            return
+        }
+        if (saveResult != null) {
+            result.error("photo", "already saving", null)
+            return
+        }
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType(mime)
+            .putExtra(Intent.EXTRA_TITLE, name)
+        try {
+            saveResult = result
+            saving = file
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, SAVE_PHOTO)
+        } catch (e: ActivityNotFoundException) {
+            saveResult = null
+            saving = null
+            result.success(false)
+        }
+    }
+
+    // A share sheet without this app in it: sharing a cleaned link or photo
+    // back to ZT Privacy itself would only go round in a circle.
+    private fun chooser(send: Intent, title: String?): Intent =
+        Intent.createChooser(send, title).putExtra(
+            Intent.EXTRA_EXCLUDE_COMPONENTS,
+            arrayOf(ComponentName(this, MainActivity::class.java)),
+        )
 
     // Android's own file picker: no permission is needed to read the one
     // file the user picks there.
@@ -166,6 +321,35 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
     @Deprecated("Android's newer way needs registering before the screen starts")
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == PICK_PHOTO) {
+            val result = photoPickResult ?: return
+            photoPickResult = null
+            val uri = data?.data
+            if (resultCode != Activity.RESULT_OK || uri == null) {
+                result.success(null)
+            } else {
+                background(result) { photos.copy(uri) }
+            }
+            return
+        }
+        if (requestCode == SAVE_PHOTO) {
+            val result = saveResult ?: return
+            val file = saving
+            saveResult = null
+            saving = null
+            val uri = data?.data
+            if (resultCode != Activity.RESULT_OK || uri == null || file == null) {
+                result.success(null)
+            } else {
+                background(result) {
+                    contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                        file.inputStream().use { it.copyTo(out) }
+                        true
+                    } ?: false
+                }
+            }
+            return
+        }
         if (requestCode != PICK_APK) {
             super.onActivityResult(requestCode, resultCode, data)
             return
@@ -229,7 +413,7 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
             .putExtra(Intent.EXTRA_SUBJECT, subject)
             .putExtra(Intent.EXTRA_TEXT, text)
         return try {
-            startActivity(Intent.createChooser(send, subject))
+            startActivity(chooser(send, subject))
             mapOf("ok" to true)
         } catch (e: RuntimeException) {
             // Also covers a text too large to hand to another app.
@@ -240,6 +424,8 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
     companion object {
         private const val PICK_APK = 4201
         private const val ASK_NOTIFICATIONS = 4202
+        private const val PICK_PHOTO = 4203
+        private const val SAVE_PHOTO = 4204
         private const val APK_TYPE = "application/vnd.android.package-archive"
     }
 }

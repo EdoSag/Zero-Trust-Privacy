@@ -87,4 +87,7 @@ dependencies {
     // The daily check of What changed (DailyCheck.kt): Android's own way to
     // run something once a day, also after a restart of the phone.
     implementation("androidx.work:work-runtime-ktx:2.10.1")
+    // FileProvider, which lends the photo check's clean copy to the app
+    // it is shared to (PhotoTools.kt).
+    implementation("androidx.core:core:1.13.1")
 }

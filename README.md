@@ -95,9 +95,30 @@ The first part of the dashboard is here:
   and which permissions are new. The file is copied into the app's own
   folder to be read and deleted when the page closes; nothing is sent.
 
-Still to come: a daily re-scan in the background with a notification, a
-check of an email address against breaches, and the state of the Zero-Trust
-account.
+- **Tools** (a door on the dashboard):
+  - *Photo check*: share a photo to ZT Privacy, or pick one. It shows what
+    the photo carries (where it was taken, when, the phone and lens, names
+    and serial numbers, and parts that can hold more, such as the video of
+    a motion photo) and makes a copy without any of it, to share or save.
+    JPEG, PNG and WebP are cleaned part by part without touching the
+    picture (only which way is up is kept); HEIC and AVIF are drawn again as
+    a JPEG. The copy is read again to make sure nothing is left. The photo
+    and the copy are kept in the app's own folder and deleted when the page
+    closes; the original is not changed.
+  - *Link cleaner*: share a link (or paste one) and the tracking parts come
+    out: `utm_` parts, click ids such as `fbclid` and `gclid`, share ids on
+    YouTube, Spotify, Instagram and others, Amazon's `ref=` path, and
+    Google, Facebook and other redirect wrappers. Only parts known to track
+    are taken out, so the link still opens the same page. The link is never
+    opened or looked up.
+  - *Block trackers with Private DNS*: how Android's Private DNS can block
+    tracker servers without taking the VPN slot, three free services
+    (AdGuard DNS, AdGuard DNS Family, DNS4EU), and a test that looks up five
+    tracker servers and `zerotrust.bz` with the phone's own DNS to show
+    whether blocking works.
+
+Still to come: a check of an email address against breaches, and the state
+of the Zero-Trust account.
 
 ### What leaves the phone
 
@@ -114,6 +135,10 @@ read is a random id; the service's name is inside the sealed part.
 What the app reads about the phone (the list of apps, their permissions, the
 settings, when apps were used) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
+
+The DNS test of the Tools page, only when you press "Test blocking", looks
+up five tracker server names and `zerotrust.bz` with the phone's own DNS
+(the Private DNS service, when one is set). Nothing is fetched from them.
 
 What the tracker scan found is kept between two openings of the app, so that
 hundreds of apps are not read again each time. With it are kept the list of
@@ -197,6 +222,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/app/` | Sign-in, lock and links, on the shared Zero-Trust core. |
 | `lib/scan/` | Reading an app's code for tracker names: the zip and DEX readers, the tracker list, the background reader. |
 | `lib/breaches/` | Breach watch: the list of breaches and how it is kept up to date, the questions to Have I Been Pwned, the watched services (encrypted in the account), the password check. |
+| `lib/tools/` | Photo check, link cleaner and the DNS test (`PhotoTools.kt` and `DnsTest.kt` on the Android side). |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |
 | `lib/report/` | The phone test's reports. |
 | `assets/trackers/`, `tool/` | The tracker list, its licence notice, and the tool that makes it. |

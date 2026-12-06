@@ -11,6 +11,7 @@ import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
 import '../rules/checklist.dart';
 import '../rules/score.dart';
+import '../tools/tools_source.dart';
 import '../trackers/tracker_providers.dart';
 import 'apk_check_page.dart';
 import 'apps_page.dart';
@@ -19,6 +20,7 @@ import 'changes_page.dart';
 import 'checklist_page.dart';
 import 'score_page.dart';
 import 'settings_page.dart';
+import 'tools_page.dart';
 import 'trackers_page.dart';
 import 'widgets.dart';
 
@@ -34,6 +36,7 @@ class PrivacyHome extends ConsumerStatefulWidget {
 class _PrivacyHomeState extends ConsumerState<PrivacyHome>
     with WidgetsBindingObserver {
   StreamSubscription<void>? _shares;
+  StreamSubscription<void>? _toolShares;
 
   @override
   void initState() {
@@ -46,11 +49,19 @@ class _PrivacyHomeState extends ConsumerState<PrivacyHome>
     final apks = ref.read(apkSourceProvider);
     _shares = apks.shared.listen((_) => _openSharedApk());
     Future.microtask(_openSharedApk);
+    // The same for a photo (photo check) or a text with a link (link
+    // cleaner).
+    _toolShares = ref
+        .read(toolsSourceProvider)
+        .shared
+        .listen((_) => _openSharedTool());
+    Future.microtask(_openSharedTool);
   }
 
   @override
   void dispose() {
     unawaited(_shares?.cancel());
+    unawaited(_toolShares?.cancel());
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -70,6 +81,10 @@ class _PrivacyHomeState extends ConsumerState<PrivacyHome>
       return;
     }
     showApkCopy(context, copy);
+  }
+
+  Future<void> _openSharedTool() async {
+    if (mounted) await openSharedTool(context, ref);
   }
 
   /// Back from Settings: what was just changed there shows right away.
@@ -306,6 +321,13 @@ class _Dashboard extends ConsumerWidget {
           title: l.apkTile,
           subtitle: l.apkTileSub,
           onTap: () => pickAndCheckApk(context, ref),
+        ),
+        _Door(
+          key: const Key('home-tools'),
+          icon: Icons.handyman_outlined,
+          title: l.toolsTile,
+          subtitle: l.toolsTileSub,
+          onTap: () => push(const ToolsPage()),
         ),
         _Door(
           key: const Key('home-checklist'),
