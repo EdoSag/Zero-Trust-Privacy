@@ -3966,6 +3966,162 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Works without internet'**
   String get altOffline;
+
+  /// No description provided for @deepTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera, mic and location'**
+  String get deepTile;
+
+  /// No description provided for @deepTileSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Which app used them and when: a one-time step on a computer'**
+  String get deepTileSetup;
+
+  /// No description provided for @deepTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No app used them in the last 7 days} =1{1 app used them in the last 7 days} other{{count} apps used them in the last 7 days}}'**
+  String deepTileSub(int count);
+
+  /// No description provided for @deepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera, microphone and location'**
+  String get deepTitle;
+
+  /// No description provided for @deepIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s own record of the last time each app used these, on screen or in the background. Read on this phone and never sent.'**
+  String get deepIntro;
+
+  /// No description provided for @deepCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get deepCamera;
+
+  /// No description provided for @deepMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get deepMicrophone;
+
+  /// No description provided for @deepLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get deepLocation;
+
+  /// No description provided for @deepContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get deepContacts;
+
+  /// No description provided for @deepNoneOfKind.
+  ///
+  /// In en, this message translates to:
+  /// **'No app used this.'**
+  String get deepNoneOfKind;
+
+  /// No description provided for @deepNow.
+  ///
+  /// In en, this message translates to:
+  /// **'In use now'**
+  String get deepNow;
+
+  /// No description provided for @deepLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {time}'**
+  String deepLast(String time);
+
+  /// No description provided for @deepRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Android refused it {time}'**
+  String deepRefused(String time);
+
+  /// No description provided for @deepWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Android keeps a record of which app last used the camera, microphone, location or contacts, and when. It lets an app read that record only after a one-time step on a computer.'**
+  String get deepWhy;
+
+  /// No description provided for @deepStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The step on a computer'**
+  String get deepStepsTitle;
+
+  /// No description provided for @deepStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Android\'s platform tools (adb) on the computer.'**
+  String get deepStep1;
+
+  /// No description provided for @deepStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'On the phone, switch on USB debugging under Developer options, and connect it to the computer with a cable.'**
+  String get deepStep2;
+
+  /// No description provided for @deepStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'On the computer, run this once:'**
+  String get deepStep3;
+
+  /// No description provided for @deepStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch USB debugging off again. The step stays until the app is removed.'**
+  String get deepStep4;
+
+  /// No description provided for @deepCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get deepCopy;
+
+  /// No description provided for @deepCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get deepCopied;
+
+  /// No description provided for @deepCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get deepCheck;
+
+  /// No description provided for @deepGrantedNoRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'The step was done, but Android gave no record on this phone.'**
+  String get deepGrantedNoRecord;
+
+  /// No description provided for @deepNoComputerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a computer'**
+  String get deepNoComputerTitle;
+
+  /// No description provided for @deepNoComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s own Privacy dashboard, under Privacy in Settings, shows the last 24 hours.'**
+  String get deepNoComputer;
+
+  /// No description provided for @deepOpenPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Open privacy settings'**
+  String get deepOpenPrivacy;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

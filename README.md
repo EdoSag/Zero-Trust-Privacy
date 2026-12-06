@@ -123,6 +123,16 @@ The first part of the dashboard is here:
     encrypted, works without internet). Also on each app's page. Matched on
     the phone; a tap opens the alternative's website.
 
+- **Camera, mic and location** (deep mode, a door on the dashboard): from
+  Android's own record, the last time each app used the camera,
+  microphone, location or contacts, whether it is using one now, and when
+  Android refused one. Android lets an app read that record only after a
+  one-time step on a computer (`adb shell pm grant
+  dev.sagron.zerotrustprivacy android.permission.GET_APP_OPS_STATS`); the
+  page walks through it and, without a computer, opens Android's privacy
+  settings, whose Privacy dashboard shows the last 24 hours. Each app's
+  page shows its own lines.
+
 - **ZT account** (a door on the dashboard): where the account is signed in
   (each ZT app signs in on its own; an app that says what it is shows by
   name, "This app on this phone" is marked), with ending one sign-in,
@@ -162,11 +172,12 @@ follow the account to its other phones. The part of an item the server can
 read is a random id; the service's name is inside the sealed part.
 
 What the app reads about the phone (the list of apps, their permissions, the
-settings, when apps were used) is read fresh each time the app opens, kept in
+settings, when apps were used, and in deep mode when they used the camera,
+microphone, location or contacts) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
 
 When it signs in, the app tells the account server its name, version and
-system (`ZT Privacy/0.14.0 (android)`, nothing about the phone itself), so
+system (`ZT Privacy/0.15.0 (android)`, nothing about the phone itself), so
 the ZT account page can name it in the list of sign-ins. That page asks the
 server only for the account's own records, as counts, sizes and dates.
 
@@ -270,6 +281,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/account/` | The ZT account page's records: sign-ins, what the server keeps and shares, and the findings. |
 | `lib/tools/` | Photo check, link cleaner and the DNS test (`PhotoTools.kt` and `DnsTest.kt` on the Android side). |
 | `lib/alternatives/` | The list of friendlier apps and what each is known for. |
+| `lib/deep/` | Deep mode: Android's record of camera, microphone, location and contacts use. |
 | `lib/history/` | The score line and the monthly report. |
 | `lib/widget/` | What the home screen widget shows (`ScoreWidget.kt` on the Android side). |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |
