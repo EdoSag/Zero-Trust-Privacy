@@ -1815,6 +1815,10 @@ class AppL10nHe extends AppL10n {
       'סוג התמונה הזה לא ניתן לניקוי חלק אחר חלק, לכן העותק הוא התמונה שצוירה מחדש כקובץ JPEG.';
 
   @override
+  String get photoTurned =>
+      'התמונה הזאת נשמרה מסובבת, לכן העותק הוא התמונה שצוירה מחדש בכיוון הנכון כקובץ PNG.';
+
+  @override
   String get photoShare => 'שיתוף העותק';
 
   @override

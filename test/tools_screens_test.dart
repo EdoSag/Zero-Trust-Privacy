@@ -142,6 +142,27 @@ void main() {
       expect(byKey('photo-redrawn'), findsOneWidget);
     });
 
+    testWidgets('says when a turned photo was drawn the right way up', (
+      tester,
+    ) async {
+      world.tools.clean = const CleanPhoto(
+        path: '/cache/photo-check/4.png',
+        name: 'scan-clean.png',
+        mime: 'image/png',
+        turned: true,
+      );
+      await show(tester, const PhotoCheckPage(copy: photoCopy), world);
+      await tester.tap(byKey('photo-clean'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'This photo was stored turned on its side, so the copy is the '
+          'picture drawn again the right way up as a PNG.',
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('a photo with nothing in it says so', (tester) async {
       world.tools.readings[photoCopy.path!] = PhotoReading.fromMap(const {
         'ok': true,
@@ -173,6 +194,42 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(world.tools.clears, 1);
+      expect(world.tools.clearedPaths, [photoCopy.path]);
+    });
+
+    testWidgets('closing one photo check keeps the other one\'s files', (
+      tester,
+    ) async {
+      const second = PhotoCopy.made(
+        path: '/cache/photo-check/9',
+        name: 'second.jpg',
+        size: 1000,
+      );
+      world.tools.readings[second.path!] = pixelPhoto();
+      await show(tester, const PrivacyHome(), world);
+      world.tools.share(const SharedPhoto(photoCopy));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('photo-clean'));
+      await tester.pumpAndSettle();
+      world.tools.share(const SharedPhoto(second));
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(PhotoCheckPage, skipOffstage: false),
+        findsNWidgets(2),
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      // Only the second page's own copy went; the first page's photo and
+      // its clean copy are still there to share.
+      expect(world.tools.clearedPaths, [second.path]);
+      expect(byKey('photo-share'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(world.tools.clearedPaths, [
+        second.path,
+        photoCopy.path,
+        '/cache/photo-check/2.jpg',
+      ]);
     });
 
     testWidgets('fits a small phone in Hebrew', (tester) async {

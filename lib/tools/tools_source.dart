@@ -47,8 +47,10 @@ abstract class ToolsSource {
   /// Android's "save as" screen. True saved, false failed, null closed.
   Future<bool?> savePhoto(CleanPhoto photo);
 
-  /// Deletes every copy the photo check made.
-  Future<void> clearPhotos();
+  /// Deletes the photo check's copies at [paths], or every copy when
+  /// [paths] is null. Two photo checks can be open at once, so a page
+  /// deletes only its own.
+  Future<void> clearPhotos([List<String>? paths]);
 
   /// Looks up [hosts] with the phone's own DNS.
   Future<List<DnsAnswer>> resolve(List<String> hosts);
@@ -120,7 +122,8 @@ class ChannelToolsSource implements ToolsSource {
   );
 
   @override
-  Future<void> clearPhotos() => _channel.invokeMethod<void>('clearPhotos');
+  Future<void> clearPhotos([List<String>? paths]) =>
+      _channel.invokeMethod<void>('clearPhotos', {'paths': paths});
 
   @override
   Future<List<DnsAnswer>> resolve(List<String> hosts) async {

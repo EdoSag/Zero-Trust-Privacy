@@ -212,6 +212,7 @@ class CleanPhoto {
     required this.mime,
     this.size = 0,
     this.redrawn = false,
+    this.turned = false,
   });
 
   /// Null when the copy could not be made.
@@ -224,6 +225,7 @@ class CleanPhoto {
       mime: map['mime'] as String? ?? 'image/jpeg',
       size: (map['size'] as num?)?.toInt() ?? 0,
       redrawn: map['redrawn'] == true,
+      turned: map['turned'] == true,
     );
   }
 
@@ -238,4 +240,8 @@ class CleanPhoto {
   /// True when the picture was drawn again as a JPEG (HEIC and other kinds
   /// that cannot be cleaned part by part).
   final bool redrawn;
+
+  /// True when a PNG or WebP was stored turned, so its picture was drawn
+  /// again the right way up as a PNG: the turn was one of the details.
+  final bool turned;
 }

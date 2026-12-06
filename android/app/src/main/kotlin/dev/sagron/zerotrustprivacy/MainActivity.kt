@@ -113,7 +113,10 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
                         call.argument<String>("mime") ?: "image/jpeg",
                         result,
                     )
-                    "clearPhotos" -> background(result) { photos.clear() }
+                    "clearPhotos" -> {
+                        val paths = call.argument<List<String>>("paths")
+                        background(result) { photos.clear(paths) }
+                    }
                     "resolve" -> {
                         val hosts = call.argument<List<String>>("hosts") ?: emptyList()
                         background(result) { DnsTest.resolve(hosts) }

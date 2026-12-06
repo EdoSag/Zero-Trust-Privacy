@@ -1827,6 +1827,10 @@ class AppL10nEn extends AppL10n {
       'This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.';
 
   @override
+  String get photoTurned =>
+      'This photo was stored turned on its side, so the copy is the picture drawn again the right way up as a PNG.';
+
+  @override
   String get photoShare => 'Share the copy';
 
   @override

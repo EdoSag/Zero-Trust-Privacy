@@ -1268,6 +1268,7 @@
     }
   },
   "photoRedrawn": "This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.",
+  "photoTurned": "This photo was stored turned on its side, so the copy is the picture drawn again the right way up as a PNG.",
   "photoShare": "Share the copy",
   "photoSave": "Save the copy",
   "photoSaved": "Saved.",

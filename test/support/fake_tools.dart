@@ -51,6 +51,7 @@ class FakeToolsSource implements ToolsSource {
   bool? saveAnswer = true;
   final saved = <String>[];
   int clears = 0;
+  final clearedPaths = <String>[];
 
   /// How the phone's DNS answers, by name; a name not here is answered
   /// with an ordinary address.
@@ -107,7 +108,10 @@ class FakeToolsSource implements ToolsSource {
   }
 
   @override
-  Future<void> clearPhotos() async => clears++;
+  Future<void> clearPhotos([List<String>? paths]) async {
+    clears++;
+    if (paths != null) clearedPaths.addAll(paths);
+  }
 
   @override
   Future<List<DnsAnswer>> resolve(List<String> hosts) async {

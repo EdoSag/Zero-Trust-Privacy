@@ -109,7 +109,7 @@ Future<void> openSharedTool(BuildContext context, WidgetRef ref) async {
   }
   if (item == null) return;
   if (!context.mounted) {
-    if (item is SharedPhoto) await source.clearPhotos();
+    if (item is SharedPhoto) await source.clearPhotos([?item.copy.path]);
     return;
   }
   switch (item) {

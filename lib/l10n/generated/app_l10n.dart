@@ -2881,6 +2881,12 @@ abstract class AppL10n {
   /// **'This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.'**
   String get photoRedrawn;
 
+  /// No description provided for @photoTurned.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo was stored turned on its side, so the copy is the picture drawn again the right way up as a PNG.'**
+  String get photoTurned;
+
   /// No description provided for @photoShare.
   ///
   /// In en, this message translates to:

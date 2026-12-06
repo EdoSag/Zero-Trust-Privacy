@@ -317,11 +317,21 @@ bool _tracksFragment(String fragment) =>
     fragment.startsWith('utm_') || fragment.contains('utm_source=');
 
 /// Whether [host] belongs to the site called [site]: `amazon` matches
-/// `www.amazon.co.uk`, `youtu.be` matches only itself.
+/// `www.amazon.co.uk`, `youtu.be` matches only itself and its subdomains.
+/// A name only counts as the site's own domain when what follows it is a
+/// country or common ending (`com`, `co.uk`, `com.au`), so
+/// `google.example.org` is not Google.
 bool _isSite(String host, String site) {
   if (site.contains('.')) return host == site || host.endsWith('.$site');
   final labels = host.split('.');
-  return labels.contains(site);
+  for (var i = 0; i < labels.length - 1; i++) {
+    if (labels[i] != site) continue;
+    final ending = labels.sublist(i + 1);
+    if (ending.length <= 2 && ending.every((label) => label.length <= 3)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /// Sites that wrap a link to count the click, and which parameter holds the

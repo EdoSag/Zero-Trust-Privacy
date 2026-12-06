@@ -67,6 +67,20 @@ void main() {
     expect(facebook.unwrappedFrom, 'l.facebook.com');
   });
 
+  test('another site with a known name in it is not that site', () {
+    const notGoogle = 'https://google.example.org/search?source=manual&ved=1';
+    expect(cleanLink(notGoogle).cleaned, notGoogle);
+    const notAmazon = 'https://amazon.example.org/dp/1/ref=x?qid=1';
+    expect(cleanLink(notAmazon).cleaned, notAmazon);
+    const notWrapper = 'https://google.example.org/url?q=https://a.b';
+    expect(cleanLink(notWrapper).unwrappedFrom, isNull);
+    // Country endings still count.
+    expect(
+      cleanLink('https://www.google.com.au/search?q=x&ved=1').cleaned,
+      'https://www.google.com.au/search?q=x',
+    );
+  });
+
   test('an ordinary Google search page is not taken for a wrapper', () {
     final link = cleanLink('https://www.google.com/search?q=https://a.b&ved=1');
     expect(link.cleaned, 'https://www.google.com/search?q=https://a.b');

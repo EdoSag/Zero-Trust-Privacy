@@ -26,7 +26,7 @@ Future<void> pickAndCheckPhoto(BuildContext context, WidgetRef ref) async {
   }
   if (copy == null) return;
   if (!context.mounted) {
-    unawaited(source.clearPhotos());
+    unawaited(source.clearPhotos([?copy.path]));
     return;
   }
   showPhotoCopy(context, copy);
@@ -79,7 +79,12 @@ class _PhotoCheckPageState extends ConsumerState<PhotoCheckPage> {
 
   @override
   void dispose() {
-    unawaited(_source.clearPhotos().catchError((_) {}));
+    // Only this page's own files: another photo check may still be open.
+    unawaited(
+      _source
+          .clearPhotos([widget.copy.path!, ?_clean?.path])
+          .catchError((_) {}),
+    );
     super.dispose();
   }
 
@@ -278,10 +283,10 @@ class _PhotoCheckPageState extends ConsumerState<PhotoCheckPage> {
                             ),
                       key: const Key('photo-clean-text'),
                     ),
-                    if (clean.redrawn) ...[
+                    if (clean.redrawn || clean.turned) ...[
                       const SizedBox(height: ZtSpacing.sm),
                       Text(
-                        l.photoRedrawn,
+                        clean.turned ? l.photoTurned : l.photoRedrawn,
                         key: const Key('photo-redrawn'),
                         style: theme.textTheme.bodySmall,
                       ),

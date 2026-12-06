@@ -2,7 +2,9 @@ package dev.sagron.zerotrustprivacy
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
+import android.graphics.Matrix
 import android.media.ExifInterface
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -59,9 +61,16 @@ class PhotoTools(private val context: Context) {
         return mapOf("ok" to true, "path" to target.path, "name" to name, "size" to size)
     }
 
-    /** Deletes every copy, and the folder's own files only. */
-    fun clear(): Boolean {
-        folder.listFiles()?.forEach { it.delete() }
+    /**
+     * Deletes the copies at [paths], or every copy when [paths] is null.
+     * Only files inside the folder are ever deleted.
+     */
+    fun clear(paths: List<String>? = null): Boolean {
+        if (paths == null) {
+            folder.listFiles()?.forEach { it.delete() }
+        } else {
+            paths.forEach { own(it)?.delete() }
+        }
         return true
     }
 
@@ -161,11 +170,17 @@ class PhotoTools(private val context: Context) {
         } catch (e: Exception) {
             ExifInterface.ORIENTATION_NORMAL
         }
+        // A PNG or WebP keeps its turn only in the details that are taken
+        // out, so a turned one is drawn again the right way up.
+        val turned = (kind == "png" || kind == "webp") &&
+            orientation != ExifInterface.ORIENTATION_NORMAL &&
+            orientation != ExifInterface.ORIENTATION_UNDEFINED
         val bytes = file.readBytes()
-        val (clean, cleanKind, redrawn) = when (kind) {
-            "jpeg" -> Triple(stripJpeg(bytes), "jpeg", false)
-            "png" -> Triple(stripPng(bytes), "png", false)
-            "webp" -> Triple(stripWebp(bytes), "webp", false)
+        val (clean, cleanKind, redrawn) = when {
+            turned -> Triple(redrawTurned(file, orientation), "png", false)
+            kind == "jpeg" -> Triple(stripJpeg(bytes), "jpeg", false)
+            kind == "png" -> Triple(stripPng(bytes), "png", false)
+            kind == "webp" -> Triple(stripWebp(bytes), "webp", false)
             else -> Triple(redraw(file), "jpeg", true)
         }
         if (clean == null) return mapOf("ok" to false, "error" to "unreadable")
@@ -193,6 +208,7 @@ class PhotoTools(private val context: Context) {
             "kind" to cleanKind,
             "mime" to MIME[cleanKind],
             "redrawn" to redrawn,
+            "turned" to turned,
         )
     }
 
@@ -382,6 +398,48 @@ class PhotoTools(private val context: Context) {
         val out = ByteArrayOutputStream()
         bitmap.compress(Bitmap.CompressFormat.JPEG, 95, out)
         bitmap.recycle()
+        out.toByteArray()
+    } catch (e: Exception) {
+        null
+    }
+
+    /**
+     * Draws a PNG or WebP again as a PNG with its stored turn applied to the
+     * picture itself. PNG keeps every pixel and any see-through parts.
+     */
+    private fun redrawTurned(file: File, orientation: Int): ByteArray? = try {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.path, bounds)
+        val pixels = bounds.outWidth.toLong() * bounds.outHeight
+        var sample = 1
+        while (pixels / (sample.toLong() * sample) > LARGEST_PIXELS) sample *= 2
+        val picture = BitmapFactory.decodeFile(
+            file.path,
+            BitmapFactory.Options().apply { inSampleSize = sample },
+        ) ?: throw IllegalStateException("unreadable")
+        val matrix = Matrix()
+        when (orientation) {
+            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.setScale(-1f, 1f)
+            ExifInterface.ORIENTATION_ROTATE_180 -> matrix.setRotate(180f)
+            ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.setScale(1f, -1f)
+            ExifInterface.ORIENTATION_TRANSPOSE -> {
+                matrix.setRotate(90f)
+                matrix.postScale(-1f, 1f)
+            }
+            ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f)
+            ExifInterface.ORIENTATION_TRANSVERSE -> {
+                matrix.setRotate(-90f)
+                matrix.postScale(-1f, 1f)
+            }
+            ExifInterface.ORIENTATION_ROTATE_270 -> matrix.setRotate(-90f)
+        }
+        val upright = Bitmap.createBitmap(
+            picture, 0, 0, picture.width, picture.height, matrix, true,
+        )
+        val out = ByteArrayOutputStream()
+        upright.compress(Bitmap.CompressFormat.PNG, 100, out)
+        if (upright !== picture) upright.recycle()
+        picture.recycle()
         out.toByteArray()
     } catch (e: Exception) {
         null
