@@ -2560,4 +2560,102 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get altOffline => 'עובד בלי אינטרנט';
+
+  @override
+  String get deepTile => 'מצלמה, מיקרופון ומיקום';
+
+  @override
+  String get deepTileSetup =>
+      'איזו אפליקציה השתמשה בהם ומתי: צעד חד-פעמי במחשב';
+
+  @override
+  String deepTileSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count אפליקציות השתמשו בהם ב-7 הימים האחרונים',
+      one: 'אפליקציה אחת השתמשה בהם ב-7 הימים האחרונים',
+      zero: 'אף אפליקציה לא השתמשה בהם ב-7 הימים האחרונים',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deepTitle => 'מצלמה, מיקרופון ומיקום';
+
+  @override
+  String get deepIntro =>
+      'הרישום של אנדרואיד עצמו: מתי כל אפליקציה השתמשה בהם בפעם האחרונה, על המסך או ברקע. נקרא בטלפון הזה ולא נשלח לשום מקום.';
+
+  @override
+  String get deepCamera => 'מצלמה';
+
+  @override
+  String get deepMicrophone => 'מיקרופון';
+
+  @override
+  String get deepLocation => 'מיקום';
+
+  @override
+  String get deepContacts => 'אנשי קשר';
+
+  @override
+  String get deepNoneOfKind => 'אף אפליקציה לא השתמשה בזה.';
+
+  @override
+  String get deepNow => 'בשימוש עכשיו';
+
+  @override
+  String deepLast(String time) {
+    return 'שימוש אחרון: $time';
+  }
+
+  @override
+  String deepRefused(String time) {
+    return 'אנדרואיד סירב: $time';
+  }
+
+  @override
+  String get deepWhy =>
+      'אנדרואיד שומר רישום של איזו אפליקציה השתמשה לאחרונה במצלמה, במיקרופון, במיקום או באנשי הקשר, ומתי. הוא מאפשר לאפליקציה לקרוא את הרישום הזה רק אחרי צעד חד-פעמי במחשב.';
+
+  @override
+  String get deepStepsTitle => 'הצעד במחשב';
+
+  @override
+  String get deepStep1 => 'להתקין במחשב את כלי הפלטפורמה של אנדרואיד (adb).';
+
+  @override
+  String get deepStep2 =>
+      'בטלפון, להפעיל ניפוי באגים ב-USB באפשרויות למפתחים, ולחבר אותו למחשב בכבל.';
+
+  @override
+  String get deepStep3 => 'במחשב, להריץ פעם אחת:';
+
+  @override
+  String get deepStep4 =>
+      'לכבות שוב את ניפוי הבאגים ב-USB. הצעד נשמר עד שהאפליקציה מוסרת.';
+
+  @override
+  String get deepCopy => 'העתקה';
+
+  @override
+  String get deepCopied => 'הועתק.';
+
+  @override
+  String get deepCheck => 'לבדוק שוב';
+
+  @override
+  String get deepGrantedNoRecord =>
+      'הצעד בוצע, אבל אנדרואיד לא נתן רישום בטלפון הזה.';
+
+  @override
+  String get deepNoComputerTitle => 'בלי מחשב';
+
+  @override
+  String get deepNoComputer =>
+      'לוח הבקרה של הפרטיות של אנדרואיד, תחת פרטיות בהגדרות, מציג את 24 השעות האחרונות.';
+
+  @override
+  String get deepOpenPrivacy => 'פתיחת הגדרות הפרטיות';
 }

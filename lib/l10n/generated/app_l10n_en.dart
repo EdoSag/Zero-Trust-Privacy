@@ -2580,4 +2580,103 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get altOffline => 'Works without internet';
+
+  @override
+  String get deepTile => 'Camera, mic and location';
+
+  @override
+  String get deepTileSetup =>
+      'Which app used them and when: a one-time step on a computer';
+
+  @override
+  String deepTileSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count apps used them in the last 7 days',
+      one: '1 app used them in the last 7 days',
+      zero: 'No app used them in the last 7 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deepTitle => 'Camera, microphone and location';
+
+  @override
+  String get deepIntro =>
+      'Android\'s own record of the last time each app used these, on screen or in the background. Read on this phone and never sent.';
+
+  @override
+  String get deepCamera => 'Camera';
+
+  @override
+  String get deepMicrophone => 'Microphone';
+
+  @override
+  String get deepLocation => 'Location';
+
+  @override
+  String get deepContacts => 'Contacts';
+
+  @override
+  String get deepNoneOfKind => 'No app used this.';
+
+  @override
+  String get deepNow => 'In use now';
+
+  @override
+  String deepLast(String time) {
+    return 'Last used $time';
+  }
+
+  @override
+  String deepRefused(String time) {
+    return 'Android refused it $time';
+  }
+
+  @override
+  String get deepWhy =>
+      'Android keeps a record of which app last used the camera, microphone, location or contacts, and when. It lets an app read that record only after a one-time step on a computer.';
+
+  @override
+  String get deepStepsTitle => 'The step on a computer';
+
+  @override
+  String get deepStep1 =>
+      'Install Android\'s platform tools (adb) on the computer.';
+
+  @override
+  String get deepStep2 =>
+      'On the phone, switch on USB debugging under Developer options, and connect it to the computer with a cable.';
+
+  @override
+  String get deepStep3 => 'On the computer, run this once:';
+
+  @override
+  String get deepStep4 =>
+      'Switch USB debugging off again. The step stays until the app is removed.';
+
+  @override
+  String get deepCopy => 'Copy';
+
+  @override
+  String get deepCopied => 'Copied.';
+
+  @override
+  String get deepCheck => 'Check again';
+
+  @override
+  String get deepGrantedNoRecord =>
+      'The step was done, but Android gave no record on this phone.';
+
+  @override
+  String get deepNoComputerTitle => 'Without a computer';
+
+  @override
+  String get deepNoComputer =>
+      'Android\'s own Privacy dashboard, under Privacy in Settings, shows the last 24 hours.';
+
+  @override
+  String get deepOpenPrivacy => 'Open privacy settings';
 }

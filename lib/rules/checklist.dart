@@ -92,6 +92,7 @@ abstract final class Screens {
 
   /// All of Settings: the fallback for a phone screen that will not open.
   static const settings = 'android.settings.SETTINGS';
+  static const privacy = 'privacy';
 }
 
 /// One line of the checklist as it stands on this phone.

@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import '../alternatives/alternatives.dart';
+import '../deep/deep_use.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
 import '../rules/checklist.dart';
 import '../rules/rules.dart';
 import 'alternatives_page.dart';
 import 'apps_page.dart';
+import 'deep_mode_page.dart';
 import 'texts.dart';
 import 'trackers_page.dart';
 import 'widgets.dart';
@@ -175,6 +177,17 @@ class AppPage extends ConsumerWidget {
             SectionTitle(l.appAltTitle, key: const Key('app-alternatives')),
             for (final alternative in alternatives)
               AlternativeTile(alternative),
+          ],
+          if (ref.watch(deepUseProvider).value case final deep?
+              when deep.works && deep.forApp(package).isNotEmpty) ...[
+            SectionTitle(l.deepTitle, key: const Key('app-deep')),
+            for (final use in deep.forApp(package))
+              ListTile(
+                key: Key('app-deep-${use.kind.name}'),
+                dense: true,
+                title: Text(useKindTitle(l, use.kind)),
+                subtitle: Text(useText(l, use)),
+              ),
           ],
           SectionTitle(l.appHoldsTitle),
           if (holds.isEmpty) Paragraph(l.appHoldsNothing),

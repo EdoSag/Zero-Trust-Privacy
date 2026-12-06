@@ -1769,5 +1769,52 @@
   "altNoAccount": "No account needed",
   "altNoAds": "No ads",
   "altEndToEnd": "End-to-end encrypted",
-  "altOffline": "Works without internet"
+  "altOffline": "Works without internet",
+  "deepTile": "Camera, mic and location",
+  "deepTileSetup": "Which app used them and when: a one-time step on a computer",
+  "deepTileSub": "{count, plural, =0{No app used them in the last 7 days} =1{1 app used them in the last 7 days} other{{count} apps used them in the last 7 days}}",
+  "@deepTileSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deepTitle": "Camera, microphone and location",
+  "deepIntro": "Android's own record of the last time each app used these, on screen or in the background. Read on this phone and never sent.",
+  "deepCamera": "Camera",
+  "deepMicrophone": "Microphone",
+  "deepLocation": "Location",
+  "deepContacts": "Contacts",
+  "deepNoneOfKind": "No app used this.",
+  "deepNow": "In use now",
+  "deepLast": "Last used {time}",
+  "@deepLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deepRefused": "Android refused it {time}",
+  "@deepRefused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deepWhy": "Android keeps a record of which app last used the camera, microphone, location or contacts, and when. It lets an app read that record only after a one-time step on a computer.",
+  "deepStepsTitle": "The step on a computer",
+  "deepStep1": "Install Android's platform tools (adb) on the computer.",
+  "deepStep2": "On the phone, switch on USB debugging under Developer options, and connect it to the computer with a cable.",
+  "deepStep3": "On the computer, run this once:",
+  "deepStep4": "Switch USB debugging off again. The step stays until the app is removed.",
+  "deepCopy": "Copy",
+  "deepCopied": "Copied.",
+  "deepCheck": "Check again",
+  "deepGrantedNoRecord": "The step was done, but Android gave no record on this phone.",
+  "deepNoComputerTitle": "Without a computer",
+  "deepNoComputer": "Android's own Privacy dashboard, under Privacy in Settings, shows the last 24 hours.",
+  "deepOpenPrivacy": "Open privacy settings"
 }

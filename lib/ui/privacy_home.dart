@@ -7,6 +7,7 @@ import 'package:zero_trust_core/zero_trust_core.dart';
 import '../apk/apk_source.dart';
 import '../breaches/breach_providers.dart';
 import '../choices/choices.dart';
+import '../deep/deep_use.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
 import '../rules/checklist.dart';
@@ -19,6 +20,7 @@ import 'apps_page.dart';
 import 'breach_watch_page.dart';
 import 'changes_page.dart';
 import 'checklist_page.dart';
+import 'deep_mode_page.dart';
 import 'score_page.dart';
 import 'settings_page.dart';
 import 'tools_page.dart';
@@ -291,6 +293,18 @@ class _Dashboard extends ConsumerWidget {
               ? scan.done / scan.total
               : null,
           onTap: () => push(const TrackersPage()),
+        ),
+        _Door(
+          key: const Key('home-deep'),
+          icon: Icons.videocam_outlined,
+          title: l.deepTile,
+          subtitle: switch (ref.watch(deepUseProvider).value) {
+            final deep? when deep.works => l.deepTileSub(
+              deep.appsSince(DateTime.now().subtract(const Duration(days: 7))),
+            ),
+            _ => l.deepTileSetup,
+          },
+          onTap: () => push(const DeepModePage()),
         ),
         _Door(
           key: const Key('home-changes'),
