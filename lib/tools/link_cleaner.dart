@@ -298,7 +298,8 @@ const _bySite = <String, Set<String>>{
   },
   'medium': {'source'},
   'substack': {'r', 'triedredirect'},
-  'nytimes': {'smid', 'smtyp', 'unlocked_article_code'},
+  // `unlocked_article_code` is a gift link's access, so it stays.
+  'nytimes': {'smid', 'smtyp'},
 };
 
 bool _tracks(String name, String host) {
@@ -319,20 +320,35 @@ bool _tracksFragment(String fragment) =>
 /// Whether [host] belongs to the site called [site]: `amazon` matches
 /// `www.amazon.co.uk`, `youtu.be` matches only itself and its subdomains.
 /// A name only counts as the site's own domain when what follows it is a
-/// country or common ending (`com`, `co.uk`, `com.au`), so
-/// `google.example.org` is not Google.
+/// known ending: `com`, `net` or `org`, a country (`de`), or a country's
+/// second level (`co.uk`, `com.au`), so `google.example.org` and
+/// `google.foo.com` are not Google.
 bool _isSite(String host, String site) {
   if (site.contains('.')) return host == site || host.endsWith('.$site');
   final labels = host.split('.');
-  for (var i = 0; i < labels.length - 1; i++) {
-    if (labels[i] != site) continue;
-    final ending = labels.sublist(i + 1);
-    if (ending.length <= 2 && ending.every((label) => label.length <= 3)) {
-      return true;
-    }
-  }
-  return false;
+  final at = labels.lastIndexOf(site);
+  if (at < 0 || at == labels.length - 1) return false;
+  final ending = labels.sublist(at + 1);
+  bool country(String label) => RegExp(r'^[a-z]{2}$').hasMatch(label);
+  return switch (ending) {
+    [final only] => _endings.contains(only) || country(only),
+    [final second, final top] => _secondLevels.contains(second) && country(top),
+    _ => false,
+  };
 }
+
+const _endings = {'com', 'net', 'org'};
+const _secondLevels = {
+  'co',
+  'com',
+  'net',
+  'org',
+  'ne',
+  'or',
+  'ac',
+  'gov',
+  'edu',
+};
 
 /// Sites that wrap a link to count the click, and which parameter holds the
 /// real link.
