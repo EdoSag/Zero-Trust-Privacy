@@ -117,8 +117,20 @@ The first part of the dashboard is here:
     tracker servers and `zerotrust.bz` with the phone's own DNS to show
     whether blocking works.
 
-Still to come: a check of an email address against breaches, and the state
-of the Zero-Trust account.
+- **ZT account** (a door on the dashboard): where the account is signed in
+  (each ZT app signs in on its own; an app that says what it is shows by
+  name, "This app on this phone" is marked), with ending one sign-in,
+  ending the ones not used for 90 days, or signing out everywhere else;
+  how much each app keeps on the server (sealed, so only sizes and dates);
+  the shared spaces the account is in and how many people are in each, its
+  open invite links, Family circles holding its place, and the links
+  anyone can open (Family trip links, Calendar booking pages and polls).
+  Findings on top: a pending deletion, old sign-ins, answered invites
+  waiting to be let in, the recovery key not yet marked as kept, and open
+  invite links. Needs the Core migration `20261206090000_account_overview`.
+
+Still to come: a check of an email address against breaches, and each ZT
+app's own lock and status on this phone.
 
 ### What leaves the phone
 
@@ -135,6 +147,11 @@ read is a random id; the service's name is inside the sealed part.
 What the app reads about the phone (the list of apps, their permissions, the
 settings, when apps were used) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
+
+When it signs in, the app tells the account server its name, version and
+system (`ZT Privacy/0.11.0 (android)`, nothing about the phone itself), so
+the ZT account page can name it in the list of sign-ins. That page asks the
+server only for the account's own records, as counts, sizes and dates.
 
 The DNS test of the Tools page, only when you press "Test blocking", looks
 up five tracker server names and `zerotrust.bz` with the phone's own DNS
@@ -222,6 +239,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/app/` | Sign-in, lock and links, on the shared Zero-Trust core. |
 | `lib/scan/` | Reading an app's code for tracker names: the zip and DEX readers, the tracker list, the background reader. |
 | `lib/breaches/` | Breach watch: the list of breaches and how it is kept up to date, the questions to Have I Been Pwned, the watched services (encrypted in the account), the password check. |
+| `lib/account/` | The ZT account page's records: sign-ins, what the server keeps and shares, and the findings. |
 | `lib/tools/` | Photo check, link cleaner and the DNS test (`PhotoTools.kt` and `DnsTest.kt` on the Android side). |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |
 | `lib/report/` | The phone test's reports. |

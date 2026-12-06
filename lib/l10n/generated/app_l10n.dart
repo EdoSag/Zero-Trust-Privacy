@@ -3420,6 +3420,354 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The test only looks up these names with the phone\'s own DNS. Nothing is fetched from them, and nothing else is sent.'**
   String get dnsTestPrivacy;
+
+  /// No description provided for @accountTile.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT account'**
+  String get accountTile;
+
+  /// No description provided for @accountTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it\'s signed in, what the server keeps, what is shared'**
+  String get accountTileSub;
+
+  /// No description provided for @accountLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The account server could not be reached: {error}'**
+  String accountLoadFailed(String error);
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {email}'**
+  String accountEmail(String email);
+
+  /// No description provided for @accountDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is set to be deleted on {date}. It can still be kept, in Settings.'**
+  String accountDeletion(String date);
+
+  /// No description provided for @accountAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the account needs a look.'**
+  String get accountAllGood;
+
+  /// No description provided for @accountOldSignIns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One sign-in hasn\'t been used for 90 days} other{{count} sign-ins haven\'t been used for 90 days}}'**
+  String accountOldSignIns(int count);
+
+  /// No description provided for @accountOldSignInsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Most likely an old phone or an app that was removed. Ending them does no harm: an app still in use asks to sign in again.'**
+  String get accountOldSignInsText;
+
+  /// No description provided for @accountEndOld.
+  ///
+  /// In en, this message translates to:
+  /// **'End them'**
+  String get accountEndOld;
+
+  /// No description provided for @accountAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Someone answered an invite and waits to be let in} other{{count} people answered invites and wait to be let in}}'**
+  String accountAnswered(int count);
+
+  /// No description provided for @accountAnsweredText.
+  ///
+  /// In en, this message translates to:
+  /// **'Let them in, or cancel the invite, in the app it came from. Only someone expected should be let in.'**
+  String get accountAnsweredText;
+
+  /// No description provided for @accountRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the recovery key kept somewhere safe?'**
+  String get accountRecovery;
+
+  /// No description provided for @accountRecoveryText.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s the only way back into the account if the password is forgotten. Nobody, not even Zero Trust, can reset the password and keep the data readable.'**
+  String get accountRecoveryText;
+
+  /// No description provided for @accountRecoveryKept.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s kept somewhere safe'**
+  String get accountRecoveryKept;
+
+  /// No description provided for @accountRecoveryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new one in Settings'**
+  String get accountRecoveryNew;
+
+  /// No description provided for @accountOpenInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One invite link still works} other{{count} invite links still work}}'**
+  String accountOpenInvites(int count);
+
+  /// No description provided for @accountOpenInvitesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who has the link can ask to join until it ends. One that is no longer needed can be cancelled in its app.'**
+  String get accountOpenInvitesText;
+
+  /// No description provided for @accountSignInsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in ({count})'**
+  String accountSignInsTitle(int count);
+
+  /// No description provided for @accountSignInsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each ZT app signs in on its own, so a phone shows once for every ZT app on it.'**
+  String get accountSignInsIntro;
+
+  /// No description provided for @accountSignInUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'A ZT app (an older version)'**
+  String get accountSignInUnknown;
+
+  /// No description provided for @accountSignInThis.
+  ///
+  /// In en, this message translates to:
+  /// **'This app on this phone'**
+  String get accountSignInThis;
+
+  /// No description provided for @accountSignInDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {since}, last used {used}'**
+  String accountSignInDates(String since, String used);
+
+  /// No description provided for @accountSignInAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'From {address}'**
+  String accountSignInAddress(String address);
+
+  /// No description provided for @accountEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End this sign-in'**
+  String get accountEnd;
+
+  /// No description provided for @accountEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End this sign-in?'**
+  String get accountEndTitle;
+
+  /// No description provided for @accountEndText.
+  ///
+  /// In en, this message translates to:
+  /// **'That app is signed out within the hour and asks for the password next time. Nothing is deleted.'**
+  String get accountEndText;
+
+  /// No description provided for @accountEndOldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End the sign-ins not used for 90 days?'**
+  String get accountEndOldTitle;
+
+  /// No description provided for @accountEndOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere else'**
+  String get accountEndOthers;
+
+  /// No description provided for @accountEndOthersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere else?'**
+  String get accountEndOthersTitle;
+
+  /// No description provided for @accountEndOthersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other ZT app, on this phone and on others, is signed out within the hour and asks for the password next time. Nothing is deleted.'**
+  String get accountEndOthersText;
+
+  /// No description provided for @accountEndConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get accountEndConfirm;
+
+  /// No description provided for @accountEndOthersConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountEndOthersConfirm;
+
+  /// No description provided for @accountCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get accountCancel;
+
+  /// No description provided for @accountEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One sign-in ended.} other{{count} sign-ins ended.}}'**
+  String accountEnded(int count);
+
+  /// No description provided for @accountEndedOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out everywhere else.'**
+  String get accountEndedOthers;
+
+  /// No description provided for @accountEndFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work: {error}'**
+  String accountEndFailed(String error);
+
+  /// No description provided for @accountDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On the server'**
+  String get accountDataTitle;
+
+  /// No description provided for @accountDataIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed with the account\'s key on the phone before it leaves: the server keeps it but can\'t read it. In all, {size}.'**
+  String accountDataIntro(String size);
+
+  /// No description provided for @accountDataNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is kept on the server yet.'**
+  String get accountDataNone;
+
+  /// No description provided for @accountItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One item} other{{count} items}}'**
+  String accountItems(int count);
+
+  /// No description provided for @accountFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{one file} other{{count} files}}'**
+  String accountFiles(int count);
+
+  /// No description provided for @accountLastChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Last change {date}'**
+  String accountLastChange(String date);
+
+  /// No description provided for @accountSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the data, or delete the account, in Settings'**
+  String get accountSettings;
+
+  /// No description provided for @accountShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get accountShareTitle;
+
+  /// No description provided for @accountShareNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is shared.'**
+  String get accountShareNone;
+
+  /// No description provided for @accountSpaceAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Run by this account, nobody else in it yet} other{Run by this account, {count} people in it}}'**
+  String accountSpaceAdmin(int count);
+
+  /// No description provided for @accountSpaceMember.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Only this account in it} other{{count} people in it}}'**
+  String accountSpaceMember(int count);
+
+  /// No description provided for @accountInviteOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link, works until {date}'**
+  String accountInviteOpen(String date);
+
+  /// No description provided for @accountInviteAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite answered, waiting to be let in'**
+  String get accountInviteAnswered;
+
+  /// No description provided for @accountLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The last place is shared with one Family circle} other{The last place is shared with {count} Family circles}}'**
+  String accountLocation(int count);
+
+  /// No description provided for @accountLocationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sent {date}'**
+  String accountLocationSent(String date);
+
+  /// No description provided for @accountPublicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Links anyone can open'**
+  String get accountPublicTitle;
+
+  /// No description provided for @accountPublicText.
+  ///
+  /// In en, this message translates to:
+  /// **'They need no ZT account. They end by themselves, or can be stopped in their app.'**
+  String get accountPublicText;
+
+  /// No description provided for @accountTripLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One Family trip link, live until {date}} other{{count} Family trip links, the last live until {date}}}'**
+  String accountTripLinks(int count, String date);
+
+  /// No description provided for @accountBookingPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One Calendar booking page} other{{count} Calendar booking pages}}'**
+  String accountBookingPages(int count);
+
+  /// No description provided for @accountPolls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One open meeting poll, until {date}} other{{count} open meeting polls, the last until {date}}}'**
+  String accountPolls(int count, String date);
+
+  /// No description provided for @accountPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get accountPasswordTitle;
+
+  /// No description provided for @accountPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'This page asks the account server only for the account\'s own records, as counts, sizes and dates. Nothing about the phone or its apps is sent.'**
+  String get accountPrivacy;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

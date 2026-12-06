@@ -2142,4 +2142,307 @@ class AppL10nEn extends AppL10n {
   @override
   String get dnsTestPrivacy =>
       'The test only looks up these names with the phone\'s own DNS. Nothing is fetched from them, and nothing else is sent.';
+
+  @override
+  String get accountTile => 'ZT account';
+
+  @override
+  String get accountTileSub =>
+      'Where it\'s signed in, what the server keeps, what is shared';
+
+  @override
+  String accountLoadFailed(String error) {
+    return 'The account server could not be reached: $error';
+  }
+
+  @override
+  String accountEmail(String email) {
+    return 'Account: $email';
+  }
+
+  @override
+  String accountDeletion(String date) {
+    return 'This account is set to be deleted on $date. It can still be kept, in Settings.';
+  }
+
+  @override
+  String get accountAllGood => 'Nothing in the account needs a look.';
+
+  @override
+  String accountOldSignIns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sign-ins haven\'t been used for 90 days',
+      one: 'One sign-in hasn\'t been used for 90 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountOldSignInsText =>
+      'Most likely an old phone or an app that was removed. Ending them does no harm: an app still in use asks to sign in again.';
+
+  @override
+  String get accountEndOld => 'End them';
+
+  @override
+  String accountAnswered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people answered invites and wait to be let in',
+      one: 'Someone answered an invite and waits to be let in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountAnsweredText =>
+      'Let them in, or cancel the invite, in the app it came from. Only someone expected should be let in.';
+
+  @override
+  String get accountRecovery => 'Is the recovery key kept somewhere safe?';
+
+  @override
+  String get accountRecoveryText =>
+      'It\'s the only way back into the account if the password is forgotten. Nobody, not even Zero Trust, can reset the password and keep the data readable.';
+
+  @override
+  String get accountRecoveryKept => 'It\'s kept somewhere safe';
+
+  @override
+  String get accountRecoveryNew => 'Make a new one in Settings';
+
+  @override
+  String accountOpenInvites(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invite links still work',
+      one: 'One invite link still works',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountOpenInvitesText =>
+      'Anyone who has the link can ask to join until it ends. One that is no longer needed can be cancelled in its app.';
+
+  @override
+  String accountSignInsTitle(int count) {
+    return 'Signed in ($count)';
+  }
+
+  @override
+  String get accountSignInsIntro =>
+      'Each ZT app signs in on its own, so a phone shows once for every ZT app on it.';
+
+  @override
+  String get accountSignInUnknown => 'A ZT app (an older version)';
+
+  @override
+  String get accountSignInThis => 'This app on this phone';
+
+  @override
+  String accountSignInDates(String since, String used) {
+    return 'Since $since, last used $used';
+  }
+
+  @override
+  String accountSignInAddress(String address) {
+    return 'From $address';
+  }
+
+  @override
+  String get accountEnd => 'End this sign-in';
+
+  @override
+  String get accountEndTitle => 'End this sign-in?';
+
+  @override
+  String get accountEndText =>
+      'That app is signed out within the hour and asks for the password next time. Nothing is deleted.';
+
+  @override
+  String get accountEndOldTitle => 'End the sign-ins not used for 90 days?';
+
+  @override
+  String get accountEndOthers => 'Sign out everywhere else';
+
+  @override
+  String get accountEndOthersTitle => 'Sign out everywhere else?';
+
+  @override
+  String get accountEndOthersText =>
+      'Every other ZT app, on this phone and on others, is signed out within the hour and asks for the password next time. Nothing is deleted.';
+
+  @override
+  String get accountEndConfirm => 'End';
+
+  @override
+  String get accountEndOthersConfirm => 'Sign out';
+
+  @override
+  String get accountCancel => 'Cancel';
+
+  @override
+  String accountEnded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sign-ins ended.',
+      one: 'One sign-in ended.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountEndedOthers => 'Signed out everywhere else.';
+
+  @override
+  String accountEndFailed(String error) {
+    return 'That didn\'t work: $error';
+  }
+
+  @override
+  String get accountDataTitle => 'On the server';
+
+  @override
+  String accountDataIntro(String size) {
+    return 'Sealed with the account\'s key on the phone before it leaves: the server keeps it but can\'t read it. In all, $size.';
+  }
+
+  @override
+  String get accountDataNone => 'Nothing is kept on the server yet.';
+
+  @override
+  String accountItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: 'One item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: 'one file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountLastChange(String date) {
+    return 'Last change $date';
+  }
+
+  @override
+  String get accountSettings =>
+      'Download the data, or delete the account, in Settings';
+
+  @override
+  String get accountShareTitle => 'Shared';
+
+  @override
+  String get accountShareNone => 'Nothing is shared.';
+
+  @override
+  String accountSpaceAdmin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Run by this account, $count people in it',
+      one: 'Run by this account, nobody else in it yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountSpaceMember(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people in it',
+      one: 'Only this account in it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountInviteOpen(String date) {
+    return 'Invite link, works until $date';
+  }
+
+  @override
+  String get accountInviteAnswered => 'Invite answered, waiting to be let in';
+
+  @override
+  String accountLocation(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The last place is shared with $count Family circles',
+      one: 'The last place is shared with one Family circle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountLocationSent(String date) {
+    return 'Last sent $date';
+  }
+
+  @override
+  String get accountPublicTitle => 'Links anyone can open';
+
+  @override
+  String get accountPublicText =>
+      'They need no ZT account. They end by themselves, or can be stopped in their app.';
+
+  @override
+  String accountTripLinks(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Family trip links, the last live until $date',
+      one: 'One Family trip link, live until $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountBookingPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Calendar booking pages',
+      one: 'One Calendar booking page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountPolls(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open meeting polls, the last until $date',
+      one: 'One open meeting poll, until $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountPasswordTitle => 'Password';
+
+  @override
+  String get accountPrivacy =>
+      'This page asks the account server only for the account\'s own records, as counts, sizes and dates. Nothing about the phone or its apps is sent.';
 }

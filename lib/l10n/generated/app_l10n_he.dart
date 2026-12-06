@@ -2127,4 +2127,305 @@ class AppL10nHe extends AppL10n {
   @override
   String get dnsTestPrivacy =>
       'הבדיקה רק מחפשת את השמות האלה דרך ה-DNS של הטלפון. שום דבר לא מורד מהם, ושום דבר אחר לא נשלח.';
+
+  @override
+  String get accountTile => 'חשבון ZT';
+
+  @override
+  String get accountTileSub => 'איפה הוא מחובר, מה נשמר בשרת ומה משותף';
+
+  @override
+  String accountLoadFailed(String error) {
+    return 'לא ניתן היה להגיע לשרת החשבון: $error';
+  }
+
+  @override
+  String accountEmail(String email) {
+    return 'החשבון: $email';
+  }
+
+  @override
+  String accountDeletion(String date) {
+    return 'החשבון הזה מתוכנן להימחק ב-$date. עדיין אפשר לשמור אותו, בהגדרות.';
+  }
+
+  @override
+  String get accountAllGood => 'אין בחשבון שום דבר שדורש תשומת לב.';
+
+  @override
+  String accountOldSignIns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count כניסות לא שימשו 90 יום',
+      one: 'כניסה אחת לא שימשה 90 יום',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountOldSignInsText =>
+      'כנראה טלפון ישן או אפליקציה שהוסרה. אין נזק בסיום שלהן: אפליקציה שעדיין בשימוש תבקש להתחבר מחדש.';
+
+  @override
+  String get accountEndOld => 'לסיים אותן';
+
+  @override
+  String accountAnswered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count אנשים ענו להזמנות ומחכים לאישור',
+      one: 'מישהו ענה להזמנה ומחכה לאישור',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountAnsweredText =>
+      'האישור או ביטול ההזמנה נעשים באפליקציה שממנה היא נשלחה. כדאי לאשר רק מי שמצפים לו.';
+
+  @override
+  String get accountRecovery => 'האם מפתח השחזור שמור במקום בטוח?';
+
+  @override
+  String get accountRecoveryText =>
+      'זו הדרך היחידה לחזור לחשבון אם הסיסמה נשכחת. אף אחד, גם לא Zero Trust, לא יכול לאפס את הסיסמה ולהשאיר את הנתונים קריאים.';
+
+  @override
+  String get accountRecoveryKept => 'הוא שמור במקום בטוח';
+
+  @override
+  String get accountRecoveryNew => 'יצירת מפתח חדש בהגדרות';
+
+  @override
+  String accountOpenInvites(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count קישורי הזמנה עדיין פעילים',
+      one: 'קישור הזמנה אחד עדיין פעיל',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountOpenInvitesText =>
+      'כל מי שיש לו את הקישור יכול לבקש להצטרף עד שהוא פג. קישור שכבר לא צריך אפשר לבטל באפליקציה שלו.';
+
+  @override
+  String accountSignInsTitle(int count) {
+    return 'כניסות פעילות ($count)';
+  }
+
+  @override
+  String get accountSignInsIntro =>
+      'כל אפליקציית ZT מתחברת בנפרד, לכן טלפון מופיע פעם אחת לכל אפליקציית ZT שמותקנת בו.';
+
+  @override
+  String get accountSignInUnknown => 'אפליקציית ZT (גרסה ישנה)';
+
+  @override
+  String get accountSignInThis => 'האפליקציה הזאת בטלפון הזה';
+
+  @override
+  String accountSignInDates(String since, String used) {
+    return 'מאז $since, שימוש אחרון $used';
+  }
+
+  @override
+  String accountSignInAddress(String address) {
+    return 'מהכתובת $address';
+  }
+
+  @override
+  String get accountEnd => 'סיום הכניסה הזאת';
+
+  @override
+  String get accountEndTitle => 'לסיים את הכניסה הזאת?';
+
+  @override
+  String get accountEndText =>
+      'האפליקציה ההיא תתנתק תוך שעה ותבקש את הסיסמה בפעם הבאה. שום דבר לא נמחק.';
+
+  @override
+  String get accountEndOldTitle => 'לסיים את הכניסות שלא שימשו 90 יום?';
+
+  @override
+  String get accountEndOthers => 'התנתקות מכל המקומות האחרים';
+
+  @override
+  String get accountEndOthersTitle => 'להתנתק מכל המקומות האחרים?';
+
+  @override
+  String get accountEndOthersText =>
+      'כל שאר אפליקציות ZT, בטלפון הזה ובאחרים, יתנתקו תוך שעה ויבקשו את הסיסמה בפעם הבאה. שום דבר לא נמחק.';
+
+  @override
+  String get accountEndConfirm => 'סיום';
+
+  @override
+  String get accountEndOthersConfirm => 'התנתקות';
+
+  @override
+  String get accountCancel => 'ביטול';
+
+  @override
+  String accountEnded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count כניסות הסתיימו.',
+      one: 'כניסה אחת הסתיימה.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountEndedOthers => 'בוצעה התנתקות מכל המקומות האחרים.';
+
+  @override
+  String accountEndFailed(String error) {
+    return 'זה לא הצליח: $error';
+  }
+
+  @override
+  String get accountDataTitle => 'בשרת';
+
+  @override
+  String accountDataIntro(String size) {
+    return 'נחתם במפתח של החשבון בטלפון לפני שהוא יוצא: השרת שומר אותו אבל לא יכול לקרוא אותו. בסך הכול $size.';
+  }
+
+  @override
+  String get accountDataNone => 'עדיין לא נשמר כלום בשרת.';
+
+  @override
+  String accountItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count פריטים',
+      one: 'פריט אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count קבצים',
+      one: 'קובץ אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountLastChange(String date) {
+    return 'שינוי אחרון $date';
+  }
+
+  @override
+  String get accountSettings => 'הורדת הנתונים או מחיקת החשבון, בהגדרות';
+
+  @override
+  String get accountShareTitle => 'שיתוף';
+
+  @override
+  String get accountShareNone => 'שום דבר לא משותף.';
+
+  @override
+  String accountSpaceAdmin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'בניהול החשבון הזה, $count אנשים בו',
+      one: 'בניהול החשבון הזה, עוד אין בו אף אחד אחר',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountSpaceMember(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count אנשים בו',
+      one: 'רק החשבון הזה בו',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountInviteOpen(String date) {
+    return 'קישור הזמנה, פעיל עד $date';
+  }
+
+  @override
+  String get accountInviteAnswered => 'הזמנה שנענתה, מחכה לאישור';
+
+  @override
+  String accountLocation(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'המיקום האחרון משותף עם $count מעגלי משפחה',
+      one: 'המיקום האחרון משותף עם מעגל משפחה אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountLocationSent(String date) {
+    return 'נשלח לאחרונה $date';
+  }
+
+  @override
+  String get accountPublicTitle => 'קישורים שכל אחד יכול לפתוח';
+
+  @override
+  String get accountPublicText =>
+      'לא צריך חשבון ZT כדי לפתוח אותם. הם פגים מעצמם, או שאפשר לעצור אותם באפליקציה שלהם.';
+
+  @override
+  String accountTripLinks(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count קישורי טיול של Family, האחרון פעיל עד $date',
+      one: 'קישור טיול אחד של Family, פעיל עד $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountBookingPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count דפי הזמנת פגישות ב-Calendar',
+      one: 'דף הזמנת פגישות אחד ב-Calendar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountPolls(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count סקרי פגישה פתוחים, האחרון עד $date',
+      one: 'סקר פגישה פתוח אחד, עד $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountPasswordTitle => 'סיסמה';
+
+  @override
+  String get accountPrivacy =>
+      'הדף הזה מבקש משרת החשבון רק את הרשומות של החשבון עצמו, כמספרים, גדלים ותאריכים. שום דבר על הטלפון או על האפליקציות שבו לא נשלח.';
 }

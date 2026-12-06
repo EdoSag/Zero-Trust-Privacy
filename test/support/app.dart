@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
+import 'package:zerotrust_privacy/account/account_source.dart';
 import 'package:zerotrust_privacy/apk/apk_source.dart';
 import 'package:zerotrust_privacy/app/privacy_config.dart';
 import 'package:zerotrust_privacy/breaches/breach.dart';
@@ -23,6 +24,7 @@ import 'package:zerotrust_privacy/tools/tools_source.dart';
 import 'package:zerotrust_privacy/trackers/tracker_providers.dart';
 import 'package:zerotrust_privacy/ui/widgets.dart';
 
+import 'fake_account.dart';
 import 'fake_apk.dart';
 import 'fake_breaches.dart';
 import 'fake_phone.dart';
@@ -206,6 +208,9 @@ class World {
   /// Photo check, link cleaner and DNS test on the Android side.
   final tools = FakeToolsSource();
 
+  /// The account server's answers for the ZT account page.
+  final account = FakeAccountSource();
+
   /// The daily check's Android side, and the keystore it keeps its choice
   /// and the phone's key in.
   final daily = FakeDailyHost();
@@ -250,6 +255,7 @@ class World {
     watchRepositoryProvider.overrideWithValue(watch),
     apkSourceProvider.overrideWithValue(apks),
     toolsSourceProvider.overrideWithValue(tools),
+    accountSourceProvider.overrideWithValue(account),
     dailyHostProvider.overrideWithValue(daily),
     privacyPreferencesProvider.overrideWithValue(preferences),
     currentUserIdProvider.overrideWithValue(userId),

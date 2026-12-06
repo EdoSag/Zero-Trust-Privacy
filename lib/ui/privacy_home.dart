@@ -13,6 +13,7 @@ import '../rules/checklist.dart';
 import '../rules/score.dart';
 import '../tools/tools_source.dart';
 import '../trackers/tracker_providers.dart';
+import 'account_page.dart';
 import 'apk_check_page.dart';
 import 'apps_page.dart';
 import 'breach_watch_page.dart';
@@ -314,6 +315,13 @@ class _Dashboard extends ConsumerWidget {
               : l.breachTileOpen(breaches.open.length),
           badge: breaches.open.length,
           onTap: () => push(const BreachWatchPage()),
+        ),
+        _Door(
+          key: const Key('home-account'),
+          icon: Icons.manage_accounts_outlined,
+          title: l.accountTile,
+          subtitle: l.accountTileSub,
+          onTap: () => push(const AccountPage()),
         ),
         _Door(
           key: const Key('home-apk'),
