@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../alternatives/alternatives.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
 import '../rules/checklist.dart';
 import '../rules/rules.dart';
+import 'alternatives_page.dart';
 import 'apps_page.dart';
 import 'texts.dart';
 import 'trackers_page.dart';
@@ -165,6 +167,14 @@ class AppPage extends ConsumerWidget {
                 key: const Key('app-trackers-incomplete'),
               ),
             Paragraph(l.trackersCaveat, small: true),
+          ],
+          if (alternativesFor(package, {
+                for (final other in phone.apps) other.package,
+              })
+              case final alternatives when alternatives.isNotEmpty) ...[
+            SectionTitle(l.appAltTitle, key: const Key('app-alternatives')),
+            for (final alternative in alternatives)
+              AlternativeTile(alternative),
           ],
           SectionTitle(l.appHoldsTitle),
           if (holds.isEmpty) Paragraph(l.appHoldsNothing),

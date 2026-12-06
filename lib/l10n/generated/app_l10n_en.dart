@@ -2539,4 +2539,45 @@ class AppL10nEn extends AppL10n {
   @override
   String get widgetHint =>
       'A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen\'s widget list.';
+
+  @override
+  String get altTitle => 'Friendlier apps';
+
+  @override
+  String get altToolSub =>
+      'Other apps for the same jobs that send less about you';
+
+  @override
+  String get altIntro =>
+      'Apps that do the same job as ones on this phone and send less about you. The list is inside the app and is matched on the phone: nothing is looked up or sent. Tapping one opens its website.';
+
+  @override
+  String get altNone =>
+      'None of the apps this list knows are on this phone, or their alternatives are already here.';
+
+  @override
+  String altFor(String app) {
+    return 'Instead of $app';
+  }
+
+  @override
+  String get appAltTitle => 'Friendlier alternatives';
+
+  @override
+  String get altZt => 'Sealed on the phone before it syncs';
+
+  @override
+  String get altOpenSource => 'Open source';
+
+  @override
+  String get altNoAccount => 'No account needed';
+
+  @override
+  String get altNoAds => 'No ads';
+
+  @override
+  String get altEndToEnd => 'End-to-end encrypted';
+
+  @override
+  String get altOffline => 'Works without internet';
 }

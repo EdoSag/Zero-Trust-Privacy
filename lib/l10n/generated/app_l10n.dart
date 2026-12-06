@@ -3894,6 +3894,78 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen\'s widget list.'**
   String get widgetHint;
+
+  /// No description provided for @altTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendlier apps'**
+  String get altTitle;
+
+  /// No description provided for @altToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps for the same jobs that send less about you'**
+  String get altToolSub;
+
+  /// No description provided for @altIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps that do the same job as ones on this phone and send less about you. The list is inside the app and is matched on the phone: nothing is looked up or sent. Tapping one opens its website.'**
+  String get altIntro;
+
+  /// No description provided for @altNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the apps this list knows are on this phone, or their alternatives are already here.'**
+  String get altNone;
+
+  /// No description provided for @altFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of {app}'**
+  String altFor(String app);
+
+  /// No description provided for @appAltTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendlier alternatives'**
+  String get appAltTitle;
+
+  /// No description provided for @altZt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed on the phone before it syncs'**
+  String get altZt;
+
+  /// No description provided for @altOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source'**
+  String get altOpenSource;
+
+  /// No description provided for @altNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account needed'**
+  String get altNoAccount;
+
+  /// No description provided for @altNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads'**
+  String get altNoAds;
+
+  /// No description provided for @altEndToEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end encrypted'**
+  String get altEndToEnd;
+
+  /// No description provided for @altOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Works without internet'**
+  String get altOffline;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
