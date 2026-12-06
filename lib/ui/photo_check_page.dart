@@ -105,13 +105,22 @@ class _PhotoCheckPageState extends ConsumerState<PhotoCheckPage> {
     });
     CleanPhoto? clean;
     PhotoReading? check;
+    String? made;
     try {
       clean = await _source.cleanPhoto(widget.copy.path!, widget.copy.name);
+      made = clean?.path;
       if (clean != null) check = await _source.readPhoto(clean.path);
     } on Object {
       clean = null;
     }
-    if (!mounted) return;
+    if (!mounted || clean == null) {
+      // Closed meanwhile (its own files are already gone), or the copy
+      // could not be read back: the copy made is deleted too.
+      if (made != null) {
+        unawaited(_source.clearPhotos([made]).catchError((_) {}));
+      }
+      if (!mounted) return;
+    }
     setState(() {
       _cleaning = false;
       _clean = clean;
@@ -126,7 +135,9 @@ class _PhotoCheckPageState extends ConsumerState<PhotoCheckPage> {
     final screens = ref.read(systemScreensProvider);
     var ok = false;
     try {
-      ok = await screens.whileAway(() => _source.sharePhoto(clean));
+      // Kept unlocked until the app is back in front: closing this page
+      // would delete the copy while the other app is still reading it.
+      ok = await screens.handOff(() => _source.sharePhoto(clean));
     } on Object {
       ok = false;
     }
