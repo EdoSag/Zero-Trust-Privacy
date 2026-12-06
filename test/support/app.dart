@@ -407,8 +407,14 @@ class FakeScoreWidgetHost implements ScoreWidgetHost {
   final shown = <ScoreWidgetView>[];
   int cleared = 0;
 
+  /// Whether a widget is placed on the home screen.
+  bool placed = true;
+
   @override
-  Future<void> show(ScoreWidgetView view) async => shown.add(view);
+  Future<bool> show(ScoreWidgetView view) async {
+    shown.add(view);
+    return placed;
+  }
 
   @override
   Future<void> clear() async => cleared++;
