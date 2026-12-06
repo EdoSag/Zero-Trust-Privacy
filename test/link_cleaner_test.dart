@@ -74,11 +74,27 @@ void main() {
     expect(cleanLink(notAmazon).cleaned, notAmazon);
     const notWrapper = 'https://google.example.org/url?q=https://a.b';
     expect(cleanLink(notWrapper).unwrappedFrom, isNull);
+    // Short labels after the name are not enough either.
+    const shortLabels = 'https://google.foo.com/search?source=manual';
+    expect(cleanLink(shortLabels).cleaned, shortLabels);
+    const shortWrapper = 'https://google.foo.com/url?q=https%3A%2F%2Fa.b';
+    expect(cleanLink(shortWrapper).unwrappedFrom, isNull);
     // Country endings still count.
     expect(
       cleanLink('https://www.google.com.au/search?q=x&ved=1').cleaned,
       'https://www.google.com.au/search?q=x',
     );
+  });
+
+  test('a gift link keeps its access, only the share tracking goes', () {
+    final link = cleanLink(
+      'https://www.nytimes.com/2026/12/01/a.html?unlocked_article_code=1.x&smid=url-share',
+    );
+    expect(
+      link.cleaned,
+      'https://www.nytimes.com/2026/12/01/a.html?unlocked_article_code=1.x',
+    );
+    expect(link.removed, ['smid=url-share']);
   });
 
   test('an ordinary Google search page is not taken for a wrapper', () {
