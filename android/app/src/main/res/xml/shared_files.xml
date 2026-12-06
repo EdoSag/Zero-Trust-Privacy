@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The only folder ZT Privacy lends files from: the clean copies made by
+     the photo check (PhotoTools.kt). -->
+<paths>
+    <cache-path name="photo-check" path="photo-check/"/>
+</paths>

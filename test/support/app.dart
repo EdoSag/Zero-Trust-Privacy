@@ -19,12 +19,14 @@ import 'package:zerotrust_privacy/phone/phone_providers.dart';
 import 'package:zerotrust_privacy/phone/system_screens.dart';
 import 'package:zerotrust_privacy/probe/device_probe.dart';
 import 'package:zerotrust_privacy/scan/tracker_scan.dart';
+import 'package:zerotrust_privacy/tools/tools_source.dart';
 import 'package:zerotrust_privacy/trackers/tracker_providers.dart';
 import 'package:zerotrust_privacy/ui/widgets.dart';
 
 import 'fake_apk.dart';
 import 'fake_breaches.dart';
 import 'fake_phone.dart';
+import 'fake_tools.dart';
 
 /// Logical sizes: a Pixel 10 Pro, and the smallest phone still in use.
 const pixel = Size(412, 915);
@@ -201,6 +203,9 @@ class World {
   /// APK files picked or shared, and what Android says about them.
   final apks = FakeApkSource();
 
+  /// Photo check, link cleaner and DNS test on the Android side.
+  final tools = FakeToolsSource();
+
   /// The daily check's Android side, and the keystore it keeps its choice
   /// and the phone's key in.
   final daily = FakeDailyHost();
@@ -244,6 +249,7 @@ class World {
     breachClockProvider.overrideWithValue(() => now),
     watchRepositoryProvider.overrideWithValue(watch),
     apkSourceProvider.overrideWithValue(apks),
+    toolsSourceProvider.overrideWithValue(tools),
     dailyHostProvider.overrideWithValue(daily),
     privacyPreferencesProvider.overrideWithValue(preferences),
     currentUserIdProvider.overrideWithValue(userId),

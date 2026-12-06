@@ -2766,6 +2766,660 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Allow notifications'**
   String get dailyCheckAllowNotifications;
+
+  /// No description provided for @toolsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsTile;
+
+  /// No description provided for @toolsTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo check, link cleaner, tracker-blocking DNS'**
+  String get toolsTileSub;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsTitle;
+
+  /// No description provided for @toolsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Small tools that work on this phone only. Nothing you check here is sent anywhere.'**
+  String get toolsIntro;
+
+  /// No description provided for @photoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo check'**
+  String get photoTitle;
+
+  /// No description provided for @photoToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'See where and with what a photo was taken, and share it without that'**
+  String get photoToolSub;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large to be a photo.'**
+  String get photoTooLarge;
+
+  /// No description provided for @photoUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be read as a photo.'**
+  String get photoUnreadable;
+
+  /// No description provided for @photoReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the photo…'**
+  String get photoReading;
+
+  /// No description provided for @photoNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo carries no details about where, when or with what it was taken.'**
+  String get photoNothing;
+
+  /// No description provided for @photoTellsPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This photo tells where it was taken} other{This photo tells where it was taken, and {count} details in all}}'**
+  String photoTellsPlace(int count);
+
+  /// No description provided for @photoTells.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This photo carries 1 detail} other{This photo carries {count} details}}'**
+  String photoTells(int count);
+
+  /// No description provided for @photoClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a copy without these details'**
+  String get photoClean;
+
+  /// No description provided for @photoCleanAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a clean copy anyway'**
+  String get photoCleanAnyway;
+
+  /// No description provided for @photoCleanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy could not be made. The photo was left as it is.'**
+  String get photoCleanFailed;
+
+  /// No description provided for @photoCleanMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Made {name}.'**
+  String photoCleanMade(String name);
+
+  /// No description provided for @photoCleanVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is ready, and none of these details are in it: the copy was read again to make sure.'**
+  String photoCleanVerified(String name);
+
+  /// No description provided for @photoCleanLeftover.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy still has: {parts}. Share it with care.'**
+  String photoCleanLeftover(String parts);
+
+  /// No description provided for @photoRedrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.'**
+  String get photoRedrawn;
+
+  /// No description provided for @photoTurned.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo was stored turned on its side, so the copy is the picture drawn again the right way up as a PNG.'**
+  String get photoTurned;
+
+  /// No description provided for @photoShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the copy'**
+  String get photoShare;
+
+  /// No description provided for @photoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the copy'**
+  String get photoSave;
+
+  /// No description provided for @photoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get photoSaved;
+
+  /// No description provided for @photoSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy could not be saved there.'**
+  String get photoSaveFailed;
+
+  /// No description provided for @photoShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy could not be shared.'**
+  String get photoShareFailed;
+
+  /// No description provided for @photoPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo ({size}) and its copy stay on this phone and are deleted when you leave this page. The original photo is not changed.'**
+  String photoPhoneOnly(String size);
+
+  /// No description provided for @photoKindLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get photoKindLocation;
+
+  /// No description provided for @photoKindTime.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get photoKindTime;
+
+  /// No description provided for @photoKindDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'With what'**
+  String get photoKindDevice;
+
+  /// No description provided for @photoKindIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get photoKindIdentity;
+
+  /// No description provided for @photoKindText.
+  ///
+  /// In en, this message translates to:
+  /// **'Words in the photo'**
+  String get photoKindText;
+
+  /// No description provided for @photoKindHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts that can hold more'**
+  String get photoKindHidden;
+
+  /// No description provided for @photoFieldLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (latitude, longitude)'**
+  String get photoFieldLocation;
+
+  /// No description provided for @photoFieldAltitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Height above the sea'**
+  String get photoFieldAltitude;
+
+  /// No description provided for @photoFieldGpsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of the location fix'**
+  String get photoFieldGpsDate;
+
+  /// No description provided for @photoFieldTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get photoFieldTaken;
+
+  /// No description provided for @photoFieldChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Last changed'**
+  String get photoFieldChanged;
+
+  /// No description provided for @photoFieldOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get photoFieldOffset;
+
+  /// No description provided for @photoFieldMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by'**
+  String get photoFieldMake;
+
+  /// No description provided for @photoFieldModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone or camera'**
+  String get photoFieldModel;
+
+  /// No description provided for @photoFieldLensMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Lens made by'**
+  String get photoFieldLensMake;
+
+  /// No description provided for @photoFieldLensModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lens'**
+  String get photoFieldLensModel;
+
+  /// No description provided for @photoFieldSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'App or software'**
+  String get photoFieldSoftware;
+
+  /// No description provided for @photoFieldOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera owner'**
+  String get photoFieldOwner;
+
+  /// No description provided for @photoFieldArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Photographer'**
+  String get photoFieldArtist;
+
+  /// No description provided for @photoFieldCopyright.
+  ///
+  /// In en, this message translates to:
+  /// **'Copyright'**
+  String get photoFieldCopyright;
+
+  /// No description provided for @photoFieldBodySerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera serial number'**
+  String get photoFieldBodySerial;
+
+  /// No description provided for @photoFieldLensSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Lens serial number'**
+  String get photoFieldLensSerial;
+
+  /// No description provided for @photoFieldUniqueId.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo id'**
+  String get photoFieldUniqueId;
+
+  /// No description provided for @photoFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Caption'**
+  String get photoFieldDescription;
+
+  /// No description provided for @photoFieldComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get photoFieldComment;
+
+  /// No description provided for @photoFieldMakerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Maker data'**
+  String get photoFieldMakerNote;
+
+  /// No description provided for @photoFieldXmp.
+  ///
+  /// In en, this message translates to:
+  /// **'XMP data'**
+  String get photoFieldXmp;
+
+  /// No description provided for @photoFieldFileComment.
+  ///
+  /// In en, this message translates to:
+  /// **'File comment'**
+  String get photoFieldFileComment;
+
+  /// No description provided for @photoFieldAppended.
+  ///
+  /// In en, this message translates to:
+  /// **'Data after the picture'**
+  String get photoFieldAppended;
+
+  /// No description provided for @photoFieldPngText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text parts'**
+  String get photoFieldPngText;
+
+  /// No description provided for @photoExplainMakerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Data in the maker\'s own form. It can hold the serial number, settings and more.'**
+  String get photoExplainMakerNote;
+
+  /// No description provided for @photoExplainXmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra details written by apps: edits, ratings, sometimes names and places.'**
+  String get photoExplainXmp;
+
+  /// No description provided for @photoExplainFileComment.
+  ///
+  /// In en, this message translates to:
+  /// **'A note written into the file.'**
+  String get photoExplainFileComment;
+
+  /// No description provided for @photoExplainAppended.
+  ///
+  /// In en, this message translates to:
+  /// **'More stored after the picture: the video of a motion photo, or a second picture. It can carry its own details.'**
+  String get photoExplainAppended;
+
+  /// No description provided for @photoExplainPngText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text written into the file by the app that saved it.'**
+  String get photoExplainPngText;
+
+  /// No description provided for @linkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link cleaner'**
+  String get linkTitle;
+
+  /// No description provided for @linkToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tracking parts out of a link before you share it'**
+  String get linkToolSub;
+
+  /// No description provided for @linkIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites and apps add parts to a link that tell who shared it and where it was clicked. Paste a link here, or share it to ZT Privacy from any app.'**
+  String get linkIntro;
+
+  /// No description provided for @linkInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get linkInputLabel;
+
+  /// No description provided for @linkPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get linkPaste;
+
+  /// No description provided for @linkNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No web link in this text.'**
+  String get linkNone;
+
+  /// No description provided for @linkCleaned.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaned'**
+  String get linkCleaned;
+
+  /// No description provided for @linkAlreadyClean.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracking parts known to ZT Privacy'**
+  String get linkAlreadyClean;
+
+  /// No description provided for @linkUnwrapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out of a {host} link, which counts the click before sending you on.'**
+  String linkUnwrapped(String host);
+
+  /// No description provided for @linkRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 part taken out:} other{{count} parts taken out:}}'**
+  String linkRemoved(int count);
+
+  /// No description provided for @linkCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get linkCopy;
+
+  /// No description provided for @linkShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get linkShare;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get linkCopied;
+
+  /// No description provided for @linkPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is cleaned on this phone. It is not opened or looked up, and only parts known to track are taken out, so it still opens the same page.'**
+  String get linkPhoneOnly;
+
+  /// No description provided for @dnsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block trackers with Private DNS'**
+  String get dnsTitle;
+
+  /// No description provided for @dnsToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A guide and a test, without using the VPN slot'**
+  String get dnsToolSub;
+
+  /// No description provided for @dnsToolBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: {name}'**
+  String dnsToolBlocking(String name);
+
+  /// No description provided for @dnsToolOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: {host}'**
+  String dnsToolOwn(String host);
+
+  /// No description provided for @dnsStateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS is off: the network you are on can read which sites and services the phone looks up.'**
+  String get dnsStateOff;
+
+  /// No description provided for @dnsStateAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS is on \"Automatic\": lookups are hidden when the network allows it, and nothing is blocked.'**
+  String get dnsStateAutomatic;
+
+  /// No description provided for @dnsStateService.
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS uses {name}, which blocks trackers.'**
+  String dnsStateService(String name);
+
+  /// No description provided for @dnsStateHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS uses {host}. Use the test below to see whether it blocks trackers.'**
+  String dnsStateHost(String host);
+
+  /// No description provided for @dnsVpnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A VPN is on. While it runs it may answer lookups itself; the test shows what the phone gets now.'**
+  String get dnsVpnNote;
+
+  /// No description provided for @dnsWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why'**
+  String get dnsWhyTitle;
+
+  /// No description provided for @dnsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Before an app sends anything to a tracker company, the phone looks up the company\'s server by name. A DNS service that blocks trackers answers \"no such server\", so the data has nowhere to go. Android has this built in as Private DNS: no app is needed, and the one VPN slot stays free for a real VPN. It blocks by name only, so a site may now and then miss an ad or a link that goes through a tracker; switching Private DNS back takes a moment.'**
+  String get dnsWhy;
+
+  /// No description provided for @dnsServicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services that block trackers'**
+  String get dnsServicesTitle;
+
+  /// No description provided for @dnsCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the name'**
+  String get dnsCopy;
+
+  /// No description provided for @dnsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {host}.'**
+  String dnsCopied(String host);
+
+  /// No description provided for @dnsAboutAdguard.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks ads and trackers. Free, no account.'**
+  String get dnsAboutAdguard;
+
+  /// No description provided for @dnsAboutAdguardFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Also blocks adult sites and turns on safe search.'**
+  String get dnsAboutAdguardFamily;
+
+  /// No description provided for @dnsAboutDns4eu.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks ads and trackers. Backed by the European Union, free, no account.'**
+  String get dnsAboutDns4eu;
+
+  /// No description provided for @dnsServicesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The service you pick sees the names the phone looks up, as your internet provider does now. ZT Privacy has no tie to these services. Checked 6 December 2026.'**
+  String get dnsServicesNote;
+
+  /// No description provided for @dnsHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to set it'**
+  String get dnsHowTitle;
+
+  /// No description provided for @dnsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Copy a name above.\n2. Open Network & internet below, then Private DNS.\n3. Pick \"Private DNS provider hostname\", paste the name and save.\n4. Come back here and run the test.'**
+  String get dnsHow;
+
+  /// No description provided for @dnsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Network & internet'**
+  String get dnsOpenSettings;
+
+  /// No description provided for @dnsTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get dnsTestTitle;
+
+  /// No description provided for @dnsTestIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks the phone\'s DNS for five tracker servers of different companies, and for zerotrust.bz to make sure the phone is online.'**
+  String get dnsTestIntro;
+
+  /// No description provided for @dnsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test blocking'**
+  String get dnsTest;
+
+  /// No description provided for @dnsTesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get dnsTesting;
+
+  /// No description provided for @dnsResultBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking works: {blocked} of {total} tracker servers were refused.'**
+  String dnsResultBlocks(int blocked, int total);
+
+  /// No description provided for @dnsResultPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {blocked} of {total} tracker servers were refused: this DNS blocks a few, not most.'**
+  String dnsResultPartly(int blocked, int total);
+
+  /// No description provided for @dnsResultNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is blocked: every tracker server was found.'**
+  String get dnsResultNone;
+
+  /// No description provided for @dnsResultOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone could not look up anything right now, so blocking cannot be told. Check the connection and try again.'**
+  String get dnsResultOffline;
+
+  /// No description provided for @dnsHostBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get dnsHostBlocked;
+
+  /// No description provided for @dnsHostAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Found'**
+  String get dnsHostAnswered;
+
+  /// No description provided for @dnsHostTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer in time'**
+  String get dnsHostTimeout;
+
+  /// No description provided for @dnsTestCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Just changed the setting? The phone remembers answers for a short while: wait a minute and test again.'**
+  String get dnsTestCache;
+
+  /// No description provided for @dnsTestPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The test only looks up these names with the phone\'s own DNS. Nothing is fetched from them, and nothing else is sent.'**
+  String get dnsTestPrivacy;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -1213,5 +1213,225 @@
   "dailyCheckTitle": "Check every day",
   "dailyCheckBody": "Once a day, also while ZT Privacy is locked, your apps are compared with the last time, and a notification says how many changes there are, never which apps. For this, the list is sealed with a key kept on this phone instead of your account's key. It stays on this phone either way.",
   "dailyCheckNoNotifications": "Notifications are off for ZT Privacy, so the daily check fills in this list without telling.",
-  "dailyCheckAllowNotifications": "Allow notifications"
+  "dailyCheckAllowNotifications": "Allow notifications",
+  "toolsTile": "Tools",
+  "toolsTileSub": "Photo check, link cleaner, tracker-blocking DNS",
+  "toolsTitle": "Tools",
+  "toolsIntro": "Small tools that work on this phone only. Nothing you check here is sent anywhere.",
+  "photoTitle": "Photo check",
+  "photoToolSub": "See where and with what a photo was taken, and share it without that",
+  "photoTooLarge": "This file is too large to be a photo.",
+  "photoUnreadable": "This file could not be read as a photo.",
+  "photoReading": "Reading the photo…",
+  "photoNothing": "This photo carries no details about where, when or with what it was taken.",
+  "photoTellsPlace": "{count, plural, =1{This photo tells where it was taken} other{This photo tells where it was taken, and {count} details in all}}",
+  "@photoTellsPlace": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoTells": "{count, plural, =1{This photo carries 1 detail} other{This photo carries {count} details}}",
+  "@photoTells": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoClean": "Make a copy without these details",
+  "photoCleanAnyway": "Make a clean copy anyway",
+  "photoCleanFailed": "The copy could not be made. The photo was left as it is.",
+  "photoCleanMade": "Made {name}.",
+  "@photoCleanMade": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCleanVerified": "{name} is ready, and none of these details are in it: the copy was read again to make sure.",
+  "@photoCleanVerified": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCleanLeftover": "The copy still has: {parts}. Share it with care.",
+  "@photoCleanLeftover": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "photoRedrawn": "This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.",
+  "photoTurned": "This photo was stored turned on its side, so the copy is the picture drawn again the right way up as a PNG.",
+  "photoShare": "Share the copy",
+  "photoSave": "Save the copy",
+  "photoSaved": "Saved.",
+  "photoSaveFailed": "The copy could not be saved there.",
+  "photoShareFailed": "The copy could not be shared.",
+  "photoPhoneOnly": "The photo ({size}) and its copy stay on this phone and are deleted when you leave this page. The original photo is not changed.",
+  "@photoPhoneOnly": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "photoKindLocation": "Where",
+  "photoKindTime": "When",
+  "photoKindDevice": "With what",
+  "photoKindIdentity": "Who",
+  "photoKindText": "Words in the photo",
+  "photoKindHidden": "Parts that can hold more",
+  "photoFieldLocation": "Place (latitude, longitude)",
+  "photoFieldAltitude": "Height above the sea",
+  "photoFieldGpsDate": "Date of the location fix",
+  "photoFieldTaken": "Taken",
+  "photoFieldChanged": "Last changed",
+  "photoFieldOffset": "Time zone",
+  "photoFieldMake": "Made by",
+  "photoFieldModel": "Phone or camera",
+  "photoFieldLensMake": "Lens made by",
+  "photoFieldLensModel": "Lens",
+  "photoFieldSoftware": "App or software",
+  "photoFieldOwner": "Camera owner",
+  "photoFieldArtist": "Photographer",
+  "photoFieldCopyright": "Copyright",
+  "photoFieldBodySerial": "Camera serial number",
+  "photoFieldLensSerial": "Lens serial number",
+  "photoFieldUniqueId": "Photo id",
+  "photoFieldDescription": "Caption",
+  "photoFieldComment": "Comment",
+  "photoFieldMakerNote": "Maker data",
+  "photoFieldXmp": "XMP data",
+  "photoFieldFileComment": "File comment",
+  "photoFieldAppended": "Data after the picture",
+  "photoFieldPngText": "Text parts",
+  "photoExplainMakerNote": "Data in the maker's own form. It can hold the serial number, settings and more.",
+  "photoExplainXmp": "Extra details written by apps: edits, ratings, sometimes names and places.",
+  "photoExplainFileComment": "A note written into the file.",
+  "photoExplainAppended": "More stored after the picture: the video of a motion photo, or a second picture. It can carry its own details.",
+  "photoExplainPngText": "Text written into the file by the app that saved it.",
+  "linkTitle": "Link cleaner",
+  "linkToolSub": "Take the tracking parts out of a link before you share it",
+  "linkIntro": "Sites and apps add parts to a link that tell who shared it and where it was clicked. Paste a link here, or share it to ZT Privacy from any app.",
+  "linkInputLabel": "Link",
+  "linkPaste": "Paste",
+  "linkNone": "No web link in this text.",
+  "linkCleaned": "Cleaned",
+  "linkAlreadyClean": "No tracking parts known to ZT Privacy",
+  "linkUnwrapped": "Taken out of a {host} link, which counts the click before sending you on.",
+  "@linkUnwrapped": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "linkRemoved": "{count, plural, =1{1 part taken out:} other{{count} parts taken out:}}",
+  "@linkRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "linkCopy": "Copy",
+  "linkShare": "Share",
+  "linkCopied": "Copied.",
+  "linkPhoneOnly": "The link is cleaned on this phone. It is not opened or looked up, and only parts known to track are taken out, so it still opens the same page.",
+  "dnsTitle": "Block trackers with Private DNS",
+  "dnsToolSub": "A guide and a test, without using the VPN slot",
+  "dnsToolBlocking": "In use: {name}",
+  "@dnsToolBlocking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsToolOwn": "In use: {host}",
+  "@dnsToolOwn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsStateOff": "Private DNS is off: the network you are on can read which sites and services the phone looks up.",
+  "dnsStateAutomatic": "Private DNS is on \"Automatic\": lookups are hidden when the network allows it, and nothing is blocked.",
+  "dnsStateService": "Private DNS uses {name}, which blocks trackers.",
+  "@dnsStateService": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsStateHost": "Private DNS uses {host}. Use the test below to see whether it blocks trackers.",
+  "@dnsStateHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsVpnNote": "A VPN is on. While it runs it may answer lookups itself; the test shows what the phone gets now.",
+  "dnsWhyTitle": "Why",
+  "dnsWhy": "Before an app sends anything to a tracker company, the phone looks up the company's server by name. A DNS service that blocks trackers answers \"no such server\", so the data has nowhere to go. Android has this built in as Private DNS: no app is needed, and the one VPN slot stays free for a real VPN. It blocks by name only, so a site may now and then miss an ad or a link that goes through a tracker; switching Private DNS back takes a moment.",
+  "dnsServicesTitle": "Services that block trackers",
+  "dnsCopy": "Copy the name",
+  "dnsCopied": "Copied {host}.",
+  "@dnsCopied": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsAboutAdguard": "Blocks ads and trackers. Free, no account.",
+  "dnsAboutAdguardFamily": "Also blocks adult sites and turns on safe search.",
+  "dnsAboutDns4eu": "Blocks ads and trackers. Backed by the European Union, free, no account.",
+  "dnsServicesNote": "The service you pick sees the names the phone looks up, as your internet provider does now. ZT Privacy has no tie to these services. Checked 6 December 2026.",
+  "dnsHowTitle": "How to set it",
+  "dnsHow": "1. Copy a name above.\n2. Open Network & internet below, then Private DNS.\n3. Pick \"Private DNS provider hostname\", paste the name and save.\n4. Come back here and run the test.",
+  "dnsOpenSettings": "Open Network & internet",
+  "dnsTestTitle": "Test",
+  "dnsTestIntro": "Asks the phone's DNS for five tracker servers of different companies, and for zerotrust.bz to make sure the phone is online.",
+  "dnsTest": "Test blocking",
+  "dnsTesting": "Testing…",
+  "dnsResultBlocks": "Blocking works: {blocked} of {total} tracker servers were refused.",
+  "@dnsResultBlocks": {
+    "placeholders": {
+      "blocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dnsResultPartly": "Only {blocked} of {total} tracker servers were refused: this DNS blocks a few, not most.",
+  "@dnsResultPartly": {
+    "placeholders": {
+      "blocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dnsResultNone": "Nothing is blocked: every tracker server was found.",
+  "dnsResultOffline": "The phone could not look up anything right now, so blocking cannot be told. Check the connection and try again.",
+  "dnsHostBlocked": "Refused",
+  "dnsHostAnswered": "Found",
+  "dnsHostTimeout": "No answer in time",
+  "dnsTestCache": "Just changed the setting? The phone remembers answers for a short while: wait a minute and test again.",
+  "dnsTestPrivacy": "The test only looks up these names with the phone's own DNS. Nothing is fetched from them, and nothing else is sent."
 }
