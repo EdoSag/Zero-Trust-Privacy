@@ -44,6 +44,9 @@ class FakeToolsSource implements ToolsSource {
     mime: 'image/jpeg',
   );
   final cleaned = <String>[];
+
+  /// While set and not completed, cleaning is still at work.
+  Completer<void>? cleanGate;
   final sharedOut = <String>[];
   bool shareWorks = true;
 
@@ -92,6 +95,7 @@ class FakeToolsSource implements ToolsSource {
   @override
   Future<CleanPhoto?> cleanPhoto(String path, String? name) async {
     cleaned.add(path);
+    await cleanGate?.future;
     return clean;
   }
 

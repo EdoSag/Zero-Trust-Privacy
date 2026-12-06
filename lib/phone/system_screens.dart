@@ -78,6 +78,20 @@ class SystemScreens {
     return result;
   }
 
+  /// Runs [action], which hands something to another app (a photo to the
+  /// share sheet). Android answers as soon as the other app opens, so the
+  /// app is kept unlocked until it is back in front, as for [share].
+  Future<bool> handOff(Future<bool> Function() action) async {
+    _expectToLeave();
+    var ok = false;
+    try {
+      ok = await action();
+    } finally {
+      if (!ok) _returned();
+    }
+    return ok;
+  }
+
   Future<ActionResult> _try(String screen, String? package) async {
     try {
       return await probe.openSettings(screen, package: package);
