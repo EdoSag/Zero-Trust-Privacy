@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import '../ui/privacy_home.dart';
+import '../widget/score_widget.dart';
 import 'auth_providers.dart';
 import 'incoming_links.dart';
 
@@ -73,6 +74,12 @@ class _AppGateState extends ConsumerState<AppGate> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    // Signed out: the home screen widget no longer shows the score.
+    ref.listen(currentUserProvider, (previous, next) {
+      if (previous != null && next == null) {
+        ref.read(scoreWidgetProvider).clear();
+      }
+    });
     ref.listen(vaultControllerProvider, (_, VaultState next) {
       // Don't leave a page open over a locked vault.
       if (next is VaultLocked) {

@@ -102,6 +102,19 @@
                 <data android:scheme="https" android:host="zerotrust.bz" android:pathPrefix="/auth/privacy/"/>
             </intent-filter>
         </activity>
+        <!-- The home screen widget: the score and how many things there are
+             to look at, never which ones. -->
+        <receiver
+            android:name=".ScoreWidget"
+            android:exported="false"
+            android:label="@string/widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/score_widget_info"/>
+        </receiver>
         <!-- Lends the clean copy of a photo to the app it is shared to,
              and only the photo check's own folder. -->
         <provider

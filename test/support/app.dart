@@ -23,6 +23,7 @@ import 'package:zerotrust_privacy/scan/tracker_scan.dart';
 import 'package:zerotrust_privacy/tools/tools_source.dart';
 import 'package:zerotrust_privacy/trackers/tracker_providers.dart';
 import 'package:zerotrust_privacy/ui/widgets.dart';
+import 'package:zerotrust_privacy/widget/score_widget.dart';
 
 import 'fake_account.dart';
 import 'fake_apk.dart';
@@ -216,6 +217,9 @@ class World {
   final daily = FakeDailyHost();
   final preferences = InMemoryPreferencesStore();
 
+  /// The home screen widget.
+  final widget = FakeScoreWidgetHost();
+
   /// The account signed in.
   String? userId = 'user-1';
 
@@ -257,6 +261,7 @@ class World {
     toolsSourceProvider.overrideWithValue(tools),
     accountSourceProvider.overrideWithValue(account),
     dailyHostProvider.overrideWithValue(daily),
+    scoreWidgetHostProvider.overrideWithValue(widget),
     privacyPreferencesProvider.overrideWithValue(preferences),
     currentUserIdProvider.overrideWithValue(userId),
     linkOpenerProvider.overrideWithValue((url) async {
@@ -393,4 +398,22 @@ class FakeDailyHost implements DailyHost {
 
   @override
   Future<void> finish() async => finished = true;
+}
+
+/// The home screen widget: what it was last told to show.
+class FakeScoreWidgetHost implements ScoreWidgetHost {
+  final shown = <ScoreWidgetView>[];
+  int cleared = 0;
+
+  /// Whether a widget is placed on the home screen.
+  bool placed = true;
+
+  @override
+  Future<bool> show(ScoreWidgetView view) async {
+    shown.add(view);
+    return placed;
+  }
+
+  @override
+  Future<void> clear() async => cleared++;
 }

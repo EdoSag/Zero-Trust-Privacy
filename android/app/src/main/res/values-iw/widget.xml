@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">ציון פרטיות</string>
+    <string name="widget_empty">הציון יופיע אחרי פתיחת ZT Privacy</string>
+    <string name="widget_description">ציון הפרטיות ומספר הדברים לבדיקה, אף פעם לא אילו.</string>
+</resources>
