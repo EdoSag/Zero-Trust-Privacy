@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -195,6 +197,47 @@ void main() {
       await tester.pumpAndSettle();
       expect(world.tools.clears, 1);
       expect(world.tools.clearedPaths, [photoCopy.path]);
+    });
+
+    testWidgets('a copy finished after the page closed is deleted too', (
+      tester,
+    ) async {
+      world.tools.cleanGate = Completer<void>();
+      await show(tester, const PrivacyHome(), world);
+      world.tools.share(const SharedPhoto(photoCopy));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('photo-clean'));
+      await tester.pump();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(world.tools.clearedPaths, [photoCopy.path]);
+      world.tools.cleanGate!.complete();
+      await tester.pumpAndSettle();
+      expect(world.tools.clearedPaths, [
+        photoCopy.path,
+        '/cache/photo-check/2.jpg',
+      ]);
+    });
+
+    testWidgets('sharing the copy keeps the app unlocked until it is back', (
+      tester,
+    ) async {
+      var holding = 0;
+      world.hold = (wait) async {
+        holding++;
+        await wait();
+        holding--;
+      };
+      await show(tester, const PhotoCheckPage(copy: photoCopy), world);
+      await tester.tap(byKey('photo-clean'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('photo-share'));
+      await tester.pump();
+      // Android answered as the share sheet opened; still held.
+      expect(world.tools.sharedOut, ['/cache/photo-check/2.jpg']);
+      expect(holding, 1);
+      await tester.pump(const Duration(seconds: 6));
+      expect(holding, 0);
     });
 
     testWidgets('closing one photo check keeps the other one\'s files', (

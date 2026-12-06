@@ -88,9 +88,9 @@ CleanedLink cleanLink(String link) {
   if (query.isNotEmpty) {
     for (final part in query.split('&')) {
       if (part.isEmpty) continue;
-      final name = Uri.decodeQueryComponent(part.split('=').first);
+      final name = _decode(part.split('=').first, query: true);
       if (_tracks(name.toLowerCase(), host)) {
-        removed.add(Uri.decodeQueryComponent(part));
+        removed.add(_decode(part, query: true));
       } else {
         kept.add(part);
       }
@@ -354,6 +354,18 @@ const _wrappers = <String, List<String>>{
   'linkedin.com': ['url'],
 };
 
+/// [text] with its %-escapes decoded, or as written when they are not
+/// UTF-8 (`%FF`).
+String _decode(String text, {bool query = false}) {
+  try {
+    return query ? Uri.decodeQueryComponent(text) : Uri.decodeComponent(text);
+  } on FormatException {
+    return text;
+  } on ArgumentError {
+    return text;
+  }
+}
+
 /// The real link inside a wrapping one, or null.
 Uri? _unwrap(Uri uri) {
   final host = uri.host.toLowerCase();
@@ -372,12 +384,19 @@ Uri? _unwrap(Uri uri) {
     if (!redirect) continue;
     if (entry.key == 'href.li') {
       // https://href.li/?https://example.com: the whole query is the link.
-      final inner = Uri.tryParse(Uri.decodeComponent(uri.query));
+      final inner = Uri.tryParse(_decode(uri.query));
       if (inner != null && _isWeb(inner)) return inner;
       continue;
     }
+    final Map<String, String> parameters;
+    try {
+      parameters = uri.queryParameters;
+    } on FormatException {
+      // Escapes that are not UTF-8: not a link this page can read.
+      continue;
+    }
     for (final name in entry.value) {
-      final value = uri.queryParameters[name];
+      final value = parameters[name];
       if (value == null) continue;
       final inner = Uri.tryParse(value);
       if (inner != null && _isWeb(inner)) return inner;

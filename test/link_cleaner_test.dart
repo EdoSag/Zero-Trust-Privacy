@@ -112,4 +112,13 @@ void main() {
         'https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA';
     expect(cleanLink('$hebrew?utm_source=x').cleaned, hebrew);
   });
+
+  test('escapes that are not UTF-8 do not break it', () {
+    final result = cleanLink('https://example.com/a?id=%FF&utm_source=%FF');
+    expect(result.cleaned, 'https://example.com/a?id=%FF');
+    expect(result.removed, ['utm_source=%FF']);
+    final wrapped = cleanLink('https://www.google.com/url?q=%FF&sa=D');
+    expect(wrapped.unwrappedFrom, isNull);
+    expect(cleanLink('https://href.li/?%FF').cleaned, 'https://href.li/?%FF');
+  });
 }
