@@ -2679,4 +2679,129 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get deepOpenPrivacy => 'Open privacy settings';
+
+  @override
+  String get closeTitle => 'Old accounts';
+
+  @override
+  String get closeToolSub =>
+      'Close an account, or ask a service for a copy of your data or to delete it';
+
+  @override
+  String get closeIntro =>
+      'Where and how to close an account, from JustDeleteMe\'s list inside the app, and letters that ask a service for your data or to delete it. Searched on the phone; nothing is looked up.';
+
+  @override
+  String get closeSearch => 'Search for a service';
+
+  @override
+  String get closeWatched => 'From Breach watch';
+
+  @override
+  String get closeWatchedNone => 'Services added in Breach watch show here.';
+
+  @override
+  String get closeNotListed => 'Not in the list';
+
+  @override
+  String get closeNoResults => 'No service by that name in the list.';
+
+  @override
+  String closeWriteTo(String service) {
+    return 'Write a letter to $service';
+  }
+
+  @override
+  String get closeCredit => 'Account list: JustDeleteMe, MIT licence.';
+
+  @override
+  String get closeEasy => 'Easy: a simple way to close it';
+
+  @override
+  String get closeMedium => 'Medium: some extra steps';
+
+  @override
+  String get closeHard => 'Hard: has to be asked for, often by email or phone';
+
+  @override
+  String get closeLimited => 'Limited: only some of it can be deleted';
+
+  @override
+  String get closeImpossible => 'Cannot be closed, says the list';
+
+  @override
+  String get closeUnknown => 'Not known how hard';
+
+  @override
+  String get closeNotes => 'How, from the list';
+
+  @override
+  String get closeNotesEnglish => 'The list\'s notes are in English.';
+
+  @override
+  String get closeOpenPage => 'Open the page for closing it';
+
+  @override
+  String get closeLetter => 'Write a letter';
+
+  @override
+  String letterTitle(String service) {
+    return 'Letter to $service';
+  }
+
+  @override
+  String get letterKindCopy => 'A copy of my data';
+
+  @override
+  String get letterKindDelete => 'Delete my account and data';
+
+  @override
+  String get letterLawGdpr => 'GDPR (Europe)';
+
+  @override
+  String get letterLawIsrael => 'Israeli law';
+
+  @override
+  String get letterLawNone => 'No law';
+
+  @override
+  String get letterLanguage => 'Letter in';
+
+  @override
+  String get letterEnglish => 'English';
+
+  @override
+  String get letterHebrew => 'Hebrew';
+
+  @override
+  String get letterName => 'Full name';
+
+  @override
+  String get letterAccount => 'Email or user name of that account';
+
+  @override
+  String get letterGdprNote =>
+      'The GDPR covers services in Europe and any service that offers itself to people there. It gives one month to answer, which a service may stretch by two more months for a hard request.';
+
+  @override
+  String get letterIsraelNote =>
+      'Israel\'s Protection of Privacy Law gives a right to inspect the information a database holds about you, and to have it taken out of direct mailing databases. Keep the date the letter was sent.';
+
+  @override
+  String get letterNotAdvice =>
+      'A starting point, not legal advice. The letter is written on the phone; nothing is sent until you send it.';
+
+  @override
+  String get letterCopy => 'Copy';
+
+  @override
+  String get letterCopied => 'Letter copied.';
+
+  @override
+  String get letterShare => 'Share';
+
+  @override
+  String letterEmail(String address) {
+    return 'Email $address';
+  }
 }

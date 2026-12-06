@@ -122,6 +122,14 @@ The first part of the dashboard is here:
     what each is known for (open source, no account, no ads, end-to-end
     encrypted, works without internet). Also on each app's page. Matched on
     the phone; a tap opens the alternative's website.
+  - *Old accounts*: where and how to close an account, from the
+    [JustDeleteMe](https://github.com/jdm-contrib/jdm) list (MIT licence,
+    about 2,700 sites, inside the app, so a search never leaves the phone).
+    Services in Breach watch come first. Each site shows how hard closing
+    is, its notes and a link to its page. For any service, the app writes a
+    request letter: a copy of my data or deletion, under the GDPR or the
+    Israeli Privacy Protection Law, in English or Hebrew. The letter is
+    made on the phone and sent only by the person, by email, share or copy.
 
 - **Camera, mic and location** (deep mode, a door on the dashboard): from
   Android's own record, the last time each app used the camera,
@@ -177,7 +185,7 @@ microphone, location or contacts) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
 
 When it signs in, the app tells the account server its name, version and
-system (`ZT Privacy/0.15.0 (android)`, nothing about the phone itself), so
+system (`ZT Privacy/0.16.0 (android)`, nothing about the phone itself), so
 the ZT account page can name it in the list of sign-ins. That page asks the
 server only for the account's own records, as counts, sizes and dates.
 
@@ -281,12 +289,14 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/account/` | The ZT account page's records: sign-ins, what the server keeps and shares, and the findings. |
 | `lib/tools/` | Photo check, link cleaner and the DNS test (`PhotoTools.kt` and `DnsTest.kt` on the Android side). |
 | `lib/alternatives/` | The list of friendlier apps and what each is known for. |
+| `lib/accounts/` | Old accounts: the list of where to close them, and the data request letters. |
 | `lib/deep/` | Deep mode: Android's record of camera, microphone, location and contacts use. |
 | `lib/history/` | The score line and the monthly report. |
 | `lib/widget/` | What the home screen widget shows (`ScoreWidget.kt` on the Android side). |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |
 | `lib/report/` | The phone test's reports. |
 | `assets/trackers/`, `tool/` | The tracker list, its licence notice, and the tool that makes it. |
+| `assets/accounts/` | The JustDeleteMe list of where to close accounts and its licence notice (made by `tool/build_account_list.dart`). |
 | `lib/l10n/` | English and Hebrew. |
 
 ## Building

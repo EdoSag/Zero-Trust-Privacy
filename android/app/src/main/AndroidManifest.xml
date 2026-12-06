@@ -142,6 +142,11 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- A data request letter, written to a service's address. -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
         <!-- Opening the privacy policy, terms and support pages. -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>

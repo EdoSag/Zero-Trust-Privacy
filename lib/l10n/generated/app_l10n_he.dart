@@ -2658,4 +2658,129 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get deepOpenPrivacy => 'פתיחת הגדרות הפרטיות';
+
+  @override
+  String get closeTitle => 'חשבונות ישנים';
+
+  @override
+  String get closeToolSub =>
+      'סגירת חשבון, או בקשה משירות לקבל עותק של המידע או למחוק אותו';
+
+  @override
+  String get closeIntro =>
+      'איפה ואיך סוגרים חשבון, מתוך הרשימה של JustDeleteMe שנמצאת בתוך האפליקציה, ומכתבים שמבקשים משירות את המידע או את מחיקתו. החיפוש נעשה בטלפון; שום דבר לא נבדק ברשת.';
+
+  @override
+  String get closeSearch => 'חיפוש שירות';
+
+  @override
+  String get closeWatched => 'מתוך מעקב הדליפות';
+
+  @override
+  String get closeWatchedNone => 'שירותים שנוספו במעקב הדליפות יופיעו כאן.';
+
+  @override
+  String get closeNotListed => 'לא ברשימה';
+
+  @override
+  String get closeNoResults => 'אין ברשימה שירות בשם הזה.';
+
+  @override
+  String closeWriteTo(String service) {
+    return 'מכתב אל $service';
+  }
+
+  @override
+  String get closeCredit => 'רשימת החשבונות: JustDeleteMe, ברישיון MIT.';
+
+  @override
+  String get closeEasy => 'קל: יש דרך פשוטה לסגור אותו';
+
+  @override
+  String get closeMedium => 'בינוני: כמה צעדים נוספים';
+
+  @override
+  String get closeHard => 'קשה: צריך לבקש, לרוב בדוא\"ל או בטלפון';
+
+  @override
+  String get closeLimited => 'חלקי: רק חלק מהמידע אפשר למחוק';
+
+  @override
+  String get closeImpossible => 'אי אפשר לסגור, לפי הרשימה';
+
+  @override
+  String get closeUnknown => 'לא ידוע כמה קשה';
+
+  @override
+  String get closeNotes => 'איך, לפי הרשימה';
+
+  @override
+  String get closeNotesEnglish => 'ההערות ברשימה הן באנגלית.';
+
+  @override
+  String get closeOpenPage => 'פתיחת הדף לסגירת החשבון';
+
+  @override
+  String get closeLetter => 'כתיבת מכתב';
+
+  @override
+  String letterTitle(String service) {
+    return 'מכתב אל $service';
+  }
+
+  @override
+  String get letterKindCopy => 'עותק של המידע שלי';
+
+  @override
+  String get letterKindDelete => 'מחיקת החשבון והמידע';
+
+  @override
+  String get letterLawGdpr => 'GDPR (אירופה)';
+
+  @override
+  String get letterLawIsrael => 'החוק הישראלי';
+
+  @override
+  String get letterLawNone => 'בלי חוק';
+
+  @override
+  String get letterLanguage => 'שפת המכתב';
+
+  @override
+  String get letterEnglish => 'אנגלית';
+
+  @override
+  String get letterHebrew => 'עברית';
+
+  @override
+  String get letterName => 'שם מלא';
+
+  @override
+  String get letterAccount => 'דוא\"ל או שם משתמש של החשבון שם';
+
+  @override
+  String get letterGdprNote =>
+      'ה-GDPR חל על שירותים באירופה ועל כל שירות שמציע את עצמו לאנשים שם. הוא נותן חודש להשיב, ושירות רשאי להאריך בעוד חודשיים לבקשה מורכבת.';
+
+  @override
+  String get letterIsraelNote =>
+      'חוק הגנת הפרטיות נותן זכות לעיין במידע האישי שמאגר מחזיק, ולהוציא אותו ממאגרי דיוור ישיר. כדאי לשמור את תאריך שליחת המכתב.';
+
+  @override
+  String get letterNotAdvice =>
+      'נקודת התחלה, לא ייעוץ משפטי. המכתב נכתב בטלפון, ונשלח רק בשליחה מכאן.';
+
+  @override
+  String get letterCopy => 'העתקה';
+
+  @override
+  String get letterCopied => 'המכתב הועתק.';
+
+  @override
+  String get letterShare => 'שיתוף';
+
+  @override
+  String letterEmail(String address) {
+    return 'דוא\"ל אל $address';
+  }
 }
