@@ -1816,5 +1816,64 @@
   "deepGrantedNoRecord": "The step was done, but Android gave no record on this phone.",
   "deepNoComputerTitle": "Without a computer",
   "deepNoComputer": "Android's own Privacy dashboard, under Privacy in Settings, shows the last 24 hours.",
-  "deepOpenPrivacy": "Open privacy settings"
+  "deepOpenPrivacy": "Open privacy settings",
+  "closeTitle": "Old accounts",
+  "closeToolSub": "Close an account, or ask a service for a copy of your data or to delete it",
+  "closeIntro": "Where and how to close an account, from JustDeleteMe's list inside the app, and letters that ask a service for your data or to delete it. Searched on the phone; nothing is looked up.",
+  "closeSearch": "Search for a service",
+  "closeWatched": "From Breach watch",
+  "closeWatchedNone": "Services added in Breach watch show here.",
+  "closeNotListed": "Not in the list",
+  "closeNoResults": "No service by that name in the list.",
+  "closeWriteTo": "Write a letter to {service}",
+  "@closeWriteTo": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "closeCredit": "Account list: JustDeleteMe, MIT licence.",
+  "closeEasy": "Easy: a simple way to close it",
+  "closeMedium": "Medium: some extra steps",
+  "closeHard": "Hard: has to be asked for, often by email or phone",
+  "closeLimited": "Limited: only some of it can be deleted",
+  "closeImpossible": "Cannot be closed, says the list",
+  "closeUnknown": "Not known how hard",
+  "closeNotes": "How, from the list",
+  "closeNotesEnglish": "The list's notes are in English.",
+  "closeOpenPage": "Open the page for closing it",
+  "closeLetter": "Write a letter",
+  "letterTitle": "Letter to {service}",
+  "@letterTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "letterKindCopy": "A copy of my data",
+  "letterKindDelete": "Delete my account and data",
+  "letterLawGdpr": "GDPR (Europe)",
+  "letterLawIsrael": "Israeli law",
+  "letterLawNone": "No law",
+  "letterLanguage": "Letter in",
+  "letterEnglish": "English",
+  "letterHebrew": "Hebrew",
+  "letterName": "Full name",
+  "letterAccount": "Email or user name of that account",
+  "letterGdprNote": "The GDPR covers services in Europe and any service that offers itself to people there. It gives one month to answer, which a service may stretch by two more months for a hard request.",
+  "letterIsraelNote": "Israel's Protection of Privacy Law gives a right to inspect the information a database holds about you, and to have it taken out of direct mailing databases. Keep the date the letter was sent.",
+  "letterNotAdvice": "A starting point, not legal advice. The letter is written on the phone; nothing is sent until you send it.",
+  "letterCopy": "Copy",
+  "letterCopied": "Letter copied.",
+  "letterShare": "Share",
+  "letterEmail": "Email {address}",
+  "@letterEmail": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  }
 }

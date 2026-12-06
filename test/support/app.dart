@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
+import 'package:zerotrust_privacy/accounts/account_list.dart';
 import 'package:zerotrust_privacy/account/account_source.dart';
 import 'package:zerotrust_privacy/apk/apk_source.dart';
 import 'package:zerotrust_privacy/app/privacy_config.dart';
@@ -262,6 +263,7 @@ class World {
     accountSourceProvider.overrideWithValue(account),
     dailyHostProvider.overrideWithValue(daily),
     scoreWidgetHostProvider.overrideWithValue(widget),
+    accountListProvider.overrideWith((ref) async => someAccounts),
     privacyPreferencesProvider.overrideWithValue(preferences),
     currentUserIdProvider.overrideWithValue(userId),
     linkOpenerProvider.overrideWithValue((url) async {
@@ -417,3 +419,21 @@ class FakeScoreWidgetHost implements ScoreWidgetHost {
   @override
   Future<void> clear() async => cleared++;
 }
+
+/// A few services from the account list.
+const someAccounts = AccountList([
+  AccountSite(
+    name: 'Example Shop',
+    page: null,
+    difficulty: CloseDifficulty.hard,
+    notes: 'Write to their support team.',
+    email: 'privacy@shop.example',
+    domains: ['shop.example'],
+  ),
+  AccountSite(
+    name: 'Examplebook',
+    difficulty: CloseDifficulty.easy,
+    notes: 'Settings, then Delete account.',
+    domains: ['examplebook.example'],
+  ),
+]);

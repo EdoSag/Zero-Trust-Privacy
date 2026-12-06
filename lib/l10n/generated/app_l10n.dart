@@ -4122,6 +4122,234 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Open privacy settings'**
   String get deepOpenPrivacy;
+
+  /// No description provided for @closeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Old accounts'**
+  String get closeTitle;
+
+  /// No description provided for @closeToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Close an account, or ask a service for a copy of your data or to delete it'**
+  String get closeToolSub;
+
+  /// No description provided for @closeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Where and how to close an account, from JustDeleteMe\'s list inside the app, and letters that ask a service for your data or to delete it. Searched on the phone; nothing is looked up.'**
+  String get closeIntro;
+
+  /// No description provided for @closeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a service'**
+  String get closeSearch;
+
+  /// No description provided for @closeWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'From Breach watch'**
+  String get closeWatched;
+
+  /// No description provided for @closeWatchedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Services added in Breach watch show here.'**
+  String get closeWatchedNone;
+
+  /// No description provided for @closeNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list'**
+  String get closeNotListed;
+
+  /// No description provided for @closeNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No service by that name in the list.'**
+  String get closeNoResults;
+
+  /// No description provided for @closeWriteTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a letter to {service}'**
+  String closeWriteTo(String service);
+
+  /// No description provided for @closeCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Account list: JustDeleteMe, MIT licence.'**
+  String get closeCredit;
+
+  /// No description provided for @closeEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy: a simple way to close it'**
+  String get closeEasy;
+
+  /// No description provided for @closeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium: some extra steps'**
+  String get closeMedium;
+
+  /// No description provided for @closeHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard: has to be asked for, often by email or phone'**
+  String get closeHard;
+
+  /// No description provided for @closeLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited: only some of it can be deleted'**
+  String get closeLimited;
+
+  /// No description provided for @closeImpossible.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be closed, says the list'**
+  String get closeImpossible;
+
+  /// No description provided for @closeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known how hard'**
+  String get closeUnknown;
+
+  /// No description provided for @closeNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'How, from the list'**
+  String get closeNotes;
+
+  /// No description provided for @closeNotesEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'The list\'s notes are in English.'**
+  String get closeNotesEnglish;
+
+  /// No description provided for @closeOpenPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the page for closing it'**
+  String get closeOpenPage;
+
+  /// No description provided for @closeLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a letter'**
+  String get closeLetter;
+
+  /// No description provided for @letterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter to {service}'**
+  String letterTitle(String service);
+
+  /// No description provided for @letterKindCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of my data'**
+  String get letterKindCopy;
+
+  /// No description provided for @letterKindDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account and data'**
+  String get letterKindDelete;
+
+  /// No description provided for @letterLawGdpr.
+  ///
+  /// In en, this message translates to:
+  /// **'GDPR (Europe)'**
+  String get letterLawGdpr;
+
+  /// No description provided for @letterLawIsrael.
+  ///
+  /// In en, this message translates to:
+  /// **'Israeli law'**
+  String get letterLawIsrael;
+
+  /// No description provided for @letterLawNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No law'**
+  String get letterLawNone;
+
+  /// No description provided for @letterLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter in'**
+  String get letterLanguage;
+
+  /// No description provided for @letterEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get letterEnglish;
+
+  /// No description provided for @letterHebrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Hebrew'**
+  String get letterHebrew;
+
+  /// No description provided for @letterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get letterName;
+
+  /// No description provided for @letterAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or user name of that account'**
+  String get letterAccount;
+
+  /// No description provided for @letterGdprNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The GDPR covers services in Europe and any service that offers itself to people there. It gives one month to answer, which a service may stretch by two more months for a hard request.'**
+  String get letterGdprNote;
+
+  /// No description provided for @letterIsraelNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Israel\'s Protection of Privacy Law gives a right to inspect the information a database holds about you, and to have it taken out of direct mailing databases. Keep the date the letter was sent.'**
+  String get letterIsraelNote;
+
+  /// No description provided for @letterNotAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'A starting point, not legal advice. The letter is written on the phone; nothing is sent until you send it.'**
+  String get letterNotAdvice;
+
+  /// No description provided for @letterCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get letterCopy;
+
+  /// No description provided for @letterCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter copied.'**
+  String get letterCopied;
+
+  /// No description provided for @letterShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get letterShare;
+
+  /// No description provided for @letterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email {address}'**
+  String letterEmail(String address);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
