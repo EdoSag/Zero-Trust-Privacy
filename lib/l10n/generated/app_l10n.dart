@@ -3768,6 +3768,120 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'This page asks the account server only for the account\'s own records, as counts, sizes and dates. Nothing about the phone or its apps is sent.'**
   String get accountPrivacy;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Over time'**
+  String get historyTitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The score is noted each day the app is opened, on this phone only. The line starts from the second day.'**
+  String get historyEmpty;
+
+  /// No description provided for @historyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}: lowest {low}, highest {high}'**
+  String historyRange(String from, String to, int low, int high);
+
+  /// No description provided for @monthTile.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get monthTile;
+
+  /// No description provided for @monthTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What was fixed and what is new'**
+  String get monthTileSub;
+
+  /// No description provided for @monthNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no earlier day to compare with yet. It shows from the second day the app is opened.'**
+  String get monthNone;
+
+  /// No description provided for @monthScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date} the score went from {then} to {now}.'**
+  String monthScore(String date, int then, int now);
+
+  /// No description provided for @monthScoreSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date} the score stayed at {now}.'**
+  String monthScoreSame(String date, int now);
+
+  /// No description provided for @monthFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed or gone ({count})'**
+  String monthFixed(int count);
+
+  /// No description provided for @monthFixedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This includes findings marked as fine and apps that were removed.'**
+  String get monthFixedNote;
+
+  /// No description provided for @monthAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'New ({count})'**
+  String monthAdded(int count);
+
+  /// No description provided for @monthNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'No finding came or went.'**
+  String get monthNothingChanged;
+
+  /// No description provided for @monthChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No changes noticed in the apps} =1{One change noticed in the apps} other{{count} changes noticed in the apps}}'**
+  String monthChanges(int count);
+
+  /// No description provided for @monthPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this phone only, in the tracker scan\'s file. It is never put in the account.'**
+  String get monthPhoneOnly;
+
+  /// No description provided for @checkupSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly check-up reminder'**
+  String get checkupSetting;
+
+  /// No description provided for @checkupSettingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification once a month, from the daily check. It says only that it\'s time.'**
+  String get checkupSettingSub;
+
+  /// No description provided for @checkupNeedsDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the daily check, under What changed.'**
+  String get checkupNeedsDaily;
+
+  /// No description provided for @checkupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly privacy check-up'**
+  String get checkupTitle;
+
+  /// No description provided for @checkupText.
+  ///
+  /// In en, this message translates to:
+  /// **'A few minutes: what changed this month, and what to fix next.'**
+  String get checkupText;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -6,6 +6,9 @@ import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
 import '../rules/finding.dart';
 import '../rules/score.dart';
+import '../trackers/tracker_providers.dart';
+import 'history_widgets.dart';
+import 'month_page.dart';
 import 'texts.dart';
 import 'widgets.dart';
 
@@ -28,6 +31,9 @@ class ScorePage extends ConsumerWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final report = ref.watch(reportProvider).value;
+    final history = ref.watch(
+      trackerScansProvider.select((scan) => scan.history),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(l.scoreTitle)),
       body: report == null
@@ -49,6 +55,36 @@ class ScorePage extends ConsumerWidget {
                 Paragraph(l.scoreIntro),
                 if (report.lines.isEmpty) Paragraph(l.scoreNoLines),
                 for (final line in report.lines) _Line(line),
+                SectionTitle(l.historyTitle),
+                if (history.length < 2)
+                  Paragraph(
+                    l.historyEmpty,
+                    key: const Key('score-history-empty'),
+                  )
+                else
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: ZtSpacing.md,
+                    ),
+                    child: ScoreLineChart(
+                      key: const Key('score-history'),
+                      // The last three months: enough to see a trend on a
+                      // phone's width.
+                      points: history.length > 90
+                          ? history.sublist(history.length - 90)
+                          : history,
+                    ),
+                  ),
+                ListTile(
+                  key: const Key('score-month'),
+                  leading: const Icon(Icons.calendar_month_outlined),
+                  title: Text(l.monthTile),
+                  subtitle: Text(l.monthTileSub),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const MonthPage()),
+                  ),
+                ),
                 const SizedBox(height: ZtSpacing.lg),
               ],
             ),

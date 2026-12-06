@@ -7,10 +7,12 @@ import 'package:path_provider/path_provider.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import '../daily/daily_check.dart';
+import '../history/score_history.dart';
 import '../phone/phone_providers.dart';
 import '../phone/phone_snapshot.dart';
 import '../probe/device_probe.dart';
 import '../rules/rules.dart';
+import '../rules/score.dart';
 import '../scan/tracker_list.dart';
 import '../scan/tracker_scan.dart';
 import 'changes.dart';
@@ -130,6 +132,7 @@ class TrackerScanState {
     this.starting = false,
     this.changes = const [],
     this.seenAt = 0,
+    this.history = const [],
   });
 
   /// What is known so far. Null until the list and the kept results are
@@ -155,6 +158,9 @@ class TrackerScanState {
 
   /// Changes noticed since the user last opened the list.
   int get unseenChanges => changes.where((c) => c.at > seenAt).length;
+
+  /// The score on each day the app was opened, oldest first.
+  final List<ScorePoint> history;
 }
 
 /// Reads the apps that were not read yet, one at a time in the background,
@@ -210,6 +216,9 @@ class TrackerScans extends Notifier<TrackerScanState> {
 
   /// The user has the list of changes in front of them: none is new now.
   void markChangesSeen() => _run?.markSeen();
+
+  /// Notes today's score in the history kept on the phone.
+  void recordScore(PrivacyReport report) => _run?.recordScore(report);
 
   /// Done when everything noticed so far is written to the phone.
   Future<void> saved() async {
@@ -300,8 +309,27 @@ class _ScanRun {
         scanning: _scan != null,
         changes: List.unmodifiable(memory.changes.reversed),
         seenAt: memory.seenAt,
+        history: List.unmodifiable(memory.history),
       ),
     );
+  }
+
+  void recordScore(PrivacyReport report) {
+    final memory = _memory;
+    if (memory == null || _stopped) return;
+    final next = ScoreHistory.record(memory.history, report, clock());
+    final before = memory.history.isEmpty ? null : memory.history.last;
+    final after = next.last;
+    memory.history = next;
+    // The same score and findings as earlier today: nothing to write.
+    if (before != null &&
+        before.day == after.day &&
+        before.score == after.score &&
+        before.findings?.join(',') == after.findings?.join(',')) {
+      return;
+    }
+    _save();
+    _publish();
   }
 
   void markSeen() {

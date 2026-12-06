@@ -229,3 +229,53 @@ class DailyCheck extends AsyncNotifier<DailyCheckState> {
 final dailyCheckProvider = AsyncNotifierProvider<DailyCheck, DailyCheckState>(
   DailyCheck.new,
 );
+
+/// The monthly check-up reminder: a notification once every
+/// [CheckupReminder.every], posted by the daily check. Kept in the phone's
+/// key store, for this install only, like the daily check itself.
+abstract final class CheckupReminder {
+  static const _on = 'privacy_checkup_reminder';
+  static const _lastAt = 'privacy_checkup_reminded_at';
+
+  static const every = Duration(days: 30);
+
+  static Future<bool> isOn(PreferencesStore store) async =>
+      await store.read(_on) == '1';
+
+  /// Switching it on counts as a reminder now: the first one comes a month
+  /// later, not on the next night.
+  static Future<void> set(PreferencesStore store, bool on, DateTime now) async {
+    await store.write(_on, on ? '1' : '');
+    if (on) await store.write(_lastAt, '${now.millisecondsSinceEpoch}');
+  }
+
+  /// True when a reminder is due at [now]; notes it as given.
+  static Future<bool> due(PreferencesStore store, DateTime now) async {
+    if (!await isOn(store)) return false;
+    final last = int.tryParse(await store.read(_lastAt) ?? '') ?? 0;
+    if (now.millisecondsSinceEpoch - last < every.inMilliseconds) return false;
+    await store.write(_lastAt, '${now.millisecondsSinceEpoch}');
+    return true;
+  }
+}
+
+/// Whether the monthly check-up reminder is on, on this phone.
+class CheckupReminderSetting extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() =>
+      CheckupReminder.isOn(ref.watch(privacyPreferencesProvider));
+
+  Future<void> set(bool on) async {
+    await CheckupReminder.set(
+      ref.read(privacyPreferencesProvider),
+      on,
+      DateTime.now(),
+    );
+    state = AsyncData(on);
+  }
+}
+
+final checkupReminderProvider =
+    AsyncNotifierProvider<CheckupReminderSetting, bool>(
+      CheckupReminderSetting.new,
+    );

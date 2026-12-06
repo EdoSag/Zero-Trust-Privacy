@@ -60,3 +60,22 @@ final reportProvider = Provider<AsyncValue<PrivacyReport>>((ref) {
             PrivacyReport(phone: phone, accepted: accepted, trackers: trackers),
       );
 });
+
+/// Notes the score in the history on the phone whenever it settles: once
+/// the tracker scan is not running, so a half-done scan is never kept.
+final scoreRecorderProvider = Provider<void>((ref) {
+  void record(AsyncValue<PrivacyReport>? _, AsyncValue<PrivacyReport> next) {
+    final report = next.value;
+    if (report == null) return;
+    final scan = ref.read(trackerScansProvider);
+    if (scan.scanning || scan.starting || scan.results == null) return;
+    // After this build: writing the history changes the scan's state.
+    Future.microtask(() {
+      if (ref.mounted) {
+        ref.read(trackerScansProvider.notifier).recordScore(report);
+      }
+    });
+  }
+
+  ref.listen(reportProvider, record, fireImmediately: true);
+});

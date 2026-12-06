@@ -129,6 +129,12 @@ The first part of the dashboard is here:
   waiting to be let in, the recovery key not yet marked as kept, and open
   invite links. Needs the Core migration `20261206090000_account_overview`.
 
+- **Score over time** (on the score page): a line of the score, one point a
+  day the app was opened, and a monthly report: the score now and about a
+  month ago, what was fixed and what came up since. A check-up reminder
+  (needs the daily check) sends one notification a month that only says
+  it's time for a look.
+
 Still to come: a check of an email address against breaches, and each ZT
 app's own lock and status on this phone.
 
@@ -149,7 +155,7 @@ settings, when apps were used) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
 
 When it signs in, the app tells the account server its name, version and
-system (`ZT Privacy/0.11.0 (android)`, nothing about the phone itself), so
+system (`ZT Privacy/0.12.0 (android)`, nothing about the phone itself), so
 the ZT account page can name it in the list of sign-ins. That page asks the
 server only for the account's own records, as counts, sizes and dates.
 
@@ -165,6 +171,12 @@ is in one file in the app's own folder on the phone, sealed with a key made
 from the account's key, and it is not part of the account: it is never
 synced, not even encrypted. Another account on the same phone starts with an
 empty file.
+
+The score line is kept in the same file: one point a day (the date, the
+score and how many things are open) for up to 400 days, and, for the
+monthly report, which findings were open on the recent days and on the
+first day of each older month. Like the rest of the file it stays on the
+phone.
 
 ### Breach watch and Have I Been Pwned
 
@@ -241,6 +253,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/breaches/` | Breach watch: the list of breaches and how it is kept up to date, the questions to Have I Been Pwned, the watched services (encrypted in the account), the password check. |
 | `lib/account/` | The ZT account page's records: sign-ins, what the server keeps and shares, and the findings. |
 | `lib/tools/` | Photo check, link cleaner and the DNS test (`PhotoTools.kt` and `DnsTest.kt` on the Android side). |
+| `lib/history/` | The score line and the monthly report. |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |
 | `lib/report/` | The phone test's reports. |
 | `assets/trackers/`, `tool/` | The tracker list, its licence notice, and the tool that makes it. |

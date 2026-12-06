@@ -2445,4 +2445,86 @@ class AppL10nEn extends AppL10n {
   @override
   String get accountPrivacy =>
       'This page asks the account server only for the account\'s own records, as counts, sizes and dates. Nothing about the phone or its apps is sent.';
+
+  @override
+  String get historyTitle => 'Over time';
+
+  @override
+  String get historyEmpty =>
+      'The score is noted each day the app is opened, on this phone only. The line starts from the second day.';
+
+  @override
+  String historyRange(String from, String to, int low, int high) {
+    return '$from to $to: lowest $low, highest $high';
+  }
+
+  @override
+  String get monthTile => 'This month';
+
+  @override
+  String get monthTileSub => 'What was fixed and what is new';
+
+  @override
+  String get monthNone =>
+      'There\'s no earlier day to compare with yet. It shows from the second day the app is opened.';
+
+  @override
+  String monthScore(String date, int then, int now) {
+    return 'Since $date the score went from $then to $now.';
+  }
+
+  @override
+  String monthScoreSame(String date, int now) {
+    return 'Since $date the score stayed at $now.';
+  }
+
+  @override
+  String monthFixed(int count) {
+    return 'Fixed or gone ($count)';
+  }
+
+  @override
+  String get monthFixedNote =>
+      'This includes findings marked as fine and apps that were removed.';
+
+  @override
+  String monthAdded(int count) {
+    return 'New ($count)';
+  }
+
+  @override
+  String get monthNothingChanged => 'No finding came or went.';
+
+  @override
+  String monthChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes noticed in the apps',
+      one: 'One change noticed in the apps',
+      zero: 'No changes noticed in the apps',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthPhoneOnly =>
+      'Kept on this phone only, in the tracker scan\'s file. It is never put in the account.';
+
+  @override
+  String get checkupSetting => 'Monthly check-up reminder';
+
+  @override
+  String get checkupSettingSub =>
+      'A notification once a month, from the daily check. It says only that it\'s time.';
+
+  @override
+  String get checkupNeedsDaily => 'Needs the daily check, under What changed.';
+
+  @override
+  String get checkupTitle => 'Monthly privacy check-up';
+
+  @override
+  String get checkupText =>
+      'A few minutes: what changed this month, and what to fix next.';
 }
