@@ -20,6 +20,7 @@ import 'package:zerotrust_privacy/daily/daily_check.dart';
 import 'package:zerotrust_privacy/l10n/l10n.dart';
 import 'package:zerotrust_privacy/phone/phone_providers.dart';
 import 'package:zerotrust_privacy/phone/system_screens.dart';
+import 'package:zerotrust_privacy/tasks/tasks_handoff.dart';
 import 'package:zerotrust_privacy/probe/device_probe.dart';
 import 'package:zerotrust_privacy/scan/tracker_scan.dart';
 import 'package:zerotrust_privacy/tools/tools_source.dart';
@@ -223,6 +224,9 @@ class World {
   final widget = FakeScoreWidgetHost();
   final suite = FakeSuiteStatus();
 
+  /// Tasks handed to ZT Tasks.
+  final tasks = FakeTasksHandoff();
+
   /// The account signed in.
   String? userId = 'user-1';
 
@@ -266,6 +270,8 @@ class World {
     dailyHostProvider.overrideWithValue(daily),
     scoreWidgetHostProvider.overrideWithValue(widget),
     suiteStatusSourceProvider.overrideWithValue(suite),
+    tasksHandoffProvider.overrideWithValue(tasks),
+    tasksClockProvider.overrideWithValue(() => now),
     accountListProvider.overrideWith((ref) async => someAccounts),
     privacyPreferencesProvider.overrideWithValue(preferences),
     currentUserIdProvider.overrideWithValue(userId),
@@ -450,3 +456,19 @@ class FakeSuiteStatus implements SuiteStatusSource {
   Future<AppProtection> read(String package) async =>
       answers[package] ?? const AppProtection(ProtectionState.noHook);
 }
+
+/// ZT Tasks as the app sees it: what it was handed, and whether it opened.
+class FakeTasksHandoff implements TasksHandoff {
+  final added = <TaskDraft>[];
+  bool opens = true;
+
+  @override
+  Future<bool> add(TaskDraft draft) async {
+    added.add(draft);
+    return opens;
+  }
+}
+
+/// ZT Tasks, installed on the phone.
+InstalledApp ztTasks() =>
+    userApp('dev.sagron.zerotrusttasks', 'ZT Tasks', uid: 10120);

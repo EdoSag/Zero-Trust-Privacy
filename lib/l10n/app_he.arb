@@ -723,5 +723,15 @@
   "protectUpdate": "יש לעדכן אותה כדי לראות איך היא ננעלת",
   "protectOtherKey": "גרסת בדיקה שחתומה במפתח אחר, ולכן היא לא מוסרת",
   "protectNoAnswer": "היא לא ענתה",
-  "protectWeakHint": "כדי שתינעל מהר יותר או תוסתר מצילומי מסך: לפתוח אותה, ואז הגדרות."
+  "protectWeakHint": "כדי שתינעל מהר יותר או תוסתר מצילומי מסך: לפתוח אותה, ואז הגדרות.",
+  "fixLaterButton": "לתקן אחר כך ב-ZT Tasks",
+  "fixLaterHint": "ZT Tasks תיפתח עם זה ממולא, ליום בעוד שבוע. שום דבר לא נשמר לפני שמירה שם.",
+  "fixLaterNotes": "מ-ZT Privacy: פתיחת הממצא שם מובילה ישר להגדרה.",
+  "tasksNotOpened": "ZT Tasks לא נפתחה.",
+  "letterRemindButton": "תזכורת ב-ZT Tasks",
+  "letterRemindHintGdpr": "לאחר השליחה: משימה לבדוק אם הגיעה תשובה, ליום בעוד חודש.",
+  "letterRemindHintOther": "לאחר השליחה: משימה לבדוק אם הגיעה תשובה, ליום בעוד 30 יום.",
+  "letterReminderTitle": "לבדוק את התשובה של {service}",
+  "letterReminderNotesCopy": "נשלחה בקשה ל-{service} לקבל עותק של המידע שלי. אם לא הגיעה תשובה, לכתוב שוב.",
+  "letterReminderNotesDelete": "נשלחה בקשה ל-{service} למחוק את המידע שלי. אם זה לא נעשה, לכתוב שוב."
 }

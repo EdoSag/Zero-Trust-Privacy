@@ -1897,5 +1897,36 @@
   "protectUpdate": "Update it to see how it locks",
   "protectOtherKey": "A test build signed with another key, so it does not tell",
   "protectNoAnswer": "It did not answer",
-  "protectWeakHint": "To lock it sooner or hide it from screenshots: open it, then Settings."
+  "protectWeakHint": "To lock it sooner or hide it from screenshots: open it, then Settings.",
+  "fixLaterButton": "Fix later in ZT Tasks",
+  "fixLaterHint": "ZT Tasks opens with this filled in, due in a week. Nothing is saved until Save there.",
+  "fixLaterNotes": "From ZT Privacy: open this finding there to go straight to the setting.",
+  "tasksNotOpened": "ZT Tasks didn't open.",
+  "letterRemindButton": "Remind me in ZT Tasks",
+  "letterRemindHintGdpr": "For after sending: a task to check for the answer, due one month from today.",
+  "letterRemindHintOther": "For after sending: a task to check for the answer, due in 30 days.",
+  "letterReminderTitle": "Check {service}'s answer",
+  "@letterReminderTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "letterReminderNotesCopy": "A request for a copy of my data was sent to {service}. If no answer has come, write again.",
+  "@letterReminderNotesCopy": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "letterReminderNotesDelete": "A request to delete my data was sent to {service}. If it hasn't been done, write again.",
+  "@letterReminderNotesDelete": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -4440,6 +4440,66 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'To lock it sooner or hide it from screenshots: open it, then Settings.'**
   String get protectWeakHint;
+
+  /// No description provided for @fixLaterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix later in ZT Tasks'**
+  String get fixLaterButton;
+
+  /// No description provided for @fixLaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT Tasks opens with this filled in, due in a week. Nothing is saved until Save there.'**
+  String get fixLaterHint;
+
+  /// No description provided for @fixLaterNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'From ZT Privacy: open this finding there to go straight to the setting.'**
+  String get fixLaterNotes;
+
+  /// No description provided for @tasksNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT Tasks didn\'t open.'**
+  String get tasksNotOpened;
+
+  /// No description provided for @letterRemindButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in ZT Tasks'**
+  String get letterRemindButton;
+
+  /// No description provided for @letterRemindHintGdpr.
+  ///
+  /// In en, this message translates to:
+  /// **'For after sending: a task to check for the answer, due one month from today.'**
+  String get letterRemindHintGdpr;
+
+  /// No description provided for @letterRemindHintOther.
+  ///
+  /// In en, this message translates to:
+  /// **'For after sending: a task to check for the answer, due in 30 days.'**
+  String get letterRemindHintOther;
+
+  /// No description provided for @letterReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check {service}\'s answer'**
+  String letterReminderTitle(String service);
+
+  /// No description provided for @letterReminderNotesCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'A request for a copy of my data was sent to {service}. If no answer has come, write again.'**
+  String letterReminderNotesCopy(String service);
+
+  /// No description provided for @letterReminderNotesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'A request to delete my data was sent to {service}. If it hasn\'t been done, write again.'**
+  String letterReminderNotesDelete(String service);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
