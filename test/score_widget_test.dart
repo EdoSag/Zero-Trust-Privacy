@@ -6,6 +6,7 @@ import 'package:zerotrust_privacy/phone/phone_snapshot.dart';
 import 'package:zerotrust_privacy/rules/score.dart';
 import 'package:zerotrust_privacy/ui/privacy_home.dart';
 import 'package:zerotrust_privacy/ui/score_page.dart';
+import 'package:zerotrust_privacy/widget/privacy_summary.dart';
 import 'package:zerotrust_privacy/widget/score_widget.dart';
 
 import 'support/app.dart';
@@ -75,6 +76,18 @@ void main() {
       expect(world.widget.shown, hasLength(1));
     });
 
+    testWidgets('other ZT apps get the score and how many are open, once', (
+      tester,
+    ) async {
+      await show(tester, const PrivacyHome(), world);
+      await tester.pumpAndSettle();
+      final told = world.summary.published.single;
+      expect(told.score, world.widget.shown.single.score);
+      expect(told.open, 6);
+      await tester.pumpAndSettle();
+      expect(world.summary.published, hasLength(1));
+    });
+
     test(
       'a view no widget took, or sent before signing out, is sent again',
       () async {
@@ -97,6 +110,29 @@ void main() {
         await sender.show(view);
         expect(host.cleared, 1);
         expect(host.shown, hasLength(3));
+      },
+    );
+
+    test(
+      'the summary goes out again on a new day, a new count, or after sign-out',
+      () async {
+        final report = PrivacyReport(
+          phone: await readPhone(pixelLikePhone()),
+          accepted: const {},
+        );
+        final host = FakePrivacySummaryHost();
+        final sender = PrivacySummarySender(host);
+        await sender.publish(report, DateTime(2026, 12, 7, 9));
+        await sender.publish(report, DateTime(2026, 12, 7, 18));
+        expect(host.published, hasLength(1));
+        await sender.publish(report, DateTime(2026, 12, 8, 9));
+        expect(host.published, hasLength(2));
+        await sender.clear();
+        await sender.publish(report, DateTime(2026, 12, 8, 10));
+        expect(host.cleared, 1);
+        expect(host.published, hasLength(3));
+        expect(host.published.last.open, report.open.length);
+        expect(host.published.last.checkedAt, DateTime(2026, 12, 8, 10));
       },
     );
 

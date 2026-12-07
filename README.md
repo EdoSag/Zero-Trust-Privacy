@@ -177,6 +177,14 @@ The first part of the dashboard is here:
   ones or which apps. Tapping it opens the app. It is updated when the app
   is opened; signing out sets it back to "open the app".
 
+- **For other ZT apps on this phone**: the same score and how many things
+  are open (never which, never an app), with when it was worked out, at
+  `content://dev.sagron.zerotrustprivacy.summary/summary` as key/value rows
+  (`score`, `open`, `checked_at` in ms, `summary` = 1). Answered only to
+  apps signed with the same key (`PrivacySummary.kt`); kept on the phone,
+  cleared at sign-out. ZT Quests' privacy quest and ZT Family's circle read
+  it.
+
 Still to come: a check of an email address against breaches, and each ZT
 app's own lock and status on this phone.
 
@@ -198,7 +206,7 @@ microphone, location or contacts) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
 
 When it signs in, the app tells the account server its name, version and
-system (`ZT Privacy/0.18.0 (android)`, nothing about the phone itself), so
+system (`ZT Privacy/0.19.0 (android)`, nothing about the phone itself), so
 the ZT account page can name it in the list of sign-ins. That page asks the
 server only for the account's own records, as counts, sizes and dates.
 How the other ZT apps lock is asked of them on the phone (`SuiteStatus.kt`),
