@@ -4350,6 +4350,96 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Email {address}'**
   String letterEmail(String address);
+
+  /// No description provided for @accountAppsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT apps on this phone'**
+  String get accountAppsTitle;
+
+  /// No description provided for @accountAppsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'How each ZT app locks on this phone. An app tells only this, and only to apps signed with the same key.'**
+  String get accountAppsIntro;
+
+  /// No description provided for @accountAppsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other ZT apps on this phone.'**
+  String get accountAppsNone;
+
+  /// No description provided for @protectLocksNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks as soon as it leaves the screen'**
+  String get protectLocksNow;
+
+  /// No description provided for @protectLocksAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks after {minutes} min'**
+  String protectLocksAfter(int minutes);
+
+  /// No description provided for @protectNeverLocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Never locks on its own'**
+  String get protectNeverLocks;
+
+  /// No description provided for @protectStaysUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays unlocked even after closing'**
+  String get protectStaysUnlocked;
+
+  /// No description provided for @protectBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint unlock on'**
+  String get protectBiometric;
+
+  /// No description provided for @protectScreenshots.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshots allowed'**
+  String get protectScreenshots;
+
+  /// No description provided for @protectLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Used without an account'**
+  String get protectLocal;
+
+  /// No description provided for @protectNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it once to see how it locks'**
+  String get protectNotOpened;
+
+  /// No description provided for @protectUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update it to see how it locks'**
+  String get protectUpdate;
+
+  /// No description provided for @protectOtherKey.
+  ///
+  /// In en, this message translates to:
+  /// **'A test build signed with another key, so it does not tell'**
+  String get protectOtherKey;
+
+  /// No description provided for @protectNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'It did not answer'**
+  String get protectNoAnswer;
+
+  /// No description provided for @protectWeakHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To lock it sooner or hide it from screenshots: open it, then Settings.'**
+  String get protectWeakHint;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

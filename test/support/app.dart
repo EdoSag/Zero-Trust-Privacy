@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 import 'package:zerotrust_privacy/accounts/account_list.dart';
 import 'package:zerotrust_privacy/account/account_source.dart';
+import 'package:zerotrust_privacy/account/app_protection.dart';
 import 'package:zerotrust_privacy/apk/apk_source.dart';
 import 'package:zerotrust_privacy/app/privacy_config.dart';
 import 'package:zerotrust_privacy/breaches/breach.dart';
@@ -220,6 +221,7 @@ class World {
 
   /// The home screen widget.
   final widget = FakeScoreWidgetHost();
+  final suite = FakeSuiteStatus();
 
   /// The account signed in.
   String? userId = 'user-1';
@@ -263,6 +265,7 @@ class World {
     accountSourceProvider.overrideWithValue(account),
     dailyHostProvider.overrideWithValue(daily),
     scoreWidgetHostProvider.overrideWithValue(widget),
+    suiteStatusSourceProvider.overrideWithValue(suite),
     accountListProvider.overrideWith((ref) async => someAccounts),
     privacyPreferencesProvider.overrideWithValue(preferences),
     currentUserIdProvider.overrideWithValue(userId),
@@ -437,3 +440,13 @@ const someAccounts = AccountList([
     domains: ['examplebook.example'],
   ),
 ]);
+
+/// What each ZT app on the phone answers about its lock; an app not named
+/// is too old to answer.
+class FakeSuiteStatus implements SuiteStatusSource {
+  final answers = <String, AppProtection>{};
+
+  @override
+  Future<AppProtection> read(String package) async =>
+      answers[package] ?? const AppProtection(ProtectionState.noHook);
+}
