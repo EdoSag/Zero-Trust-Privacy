@@ -708,5 +708,20 @@
   "letterCopy": "העתקה",
   "letterCopied": "המכתב הועתק.",
   "letterShare": "שיתוף",
-  "letterEmail": "דוא\"ל אל {address}"
+  "letterEmail": "דוא\"ל אל {address}",
+  "accountAppsTitle": "אפליקציות ZT בטלפון הזה",
+  "accountAppsIntro": "איך כל אפליקציית ZT ננעלת בטלפון הזה. אפליקציה מוסרת רק את זה, ורק לאפליקציות שחתומות באותו מפתח.",
+  "accountAppsNone": "אין אפליקציות ZT אחרות בטלפון הזה.",
+  "protectLocksNow": "ננעלת מיד כשיוצאים ממנה",
+  "protectLocksAfter": "ננעלת אחרי {minutes} דק׳",
+  "protectNeverLocks": "לא ננעלת מעצמה",
+  "protectStaysUnlocked": "נשארת פתוחה גם אחרי סגירה",
+  "protectBiometric": "פתיחה בטביעת אצבע פעילה",
+  "protectScreenshots": "צילומי מסך מותרים",
+  "protectLocal": "בשימוש בלי חשבון",
+  "protectNotOpened": "יש לפתוח אותה פעם אחת כדי לראות איך היא ננעלת",
+  "protectUpdate": "יש לעדכן אותה כדי לראות איך היא ננעלת",
+  "protectOtherKey": "גרסת בדיקה שחתומה במפתח אחר, ולכן היא לא מוסרת",
+  "protectNoAnswer": "היא לא ענתה",
+  "protectWeakHint": "כדי שתינעל מהר יותר או תוסתר מצילומי מסך: לפתוח אותה, ואז הגדרות."
 }

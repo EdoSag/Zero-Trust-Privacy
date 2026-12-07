@@ -4,6 +4,7 @@ import 'package:zero_trust_core/zero_trust_core.dart';
 
 import '../account/account_overview.dart';
 import '../account/account_source.dart';
+import '../account/app_protection.dart';
 import '../choices/choices.dart';
 import '../l10n/l10n.dart';
 import 'password_check_page.dart';
@@ -52,6 +53,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
 
   Future<void> _load() async {
     setState(() => _error = null);
+    ref.invalidate(suiteProtectionProvider);
     try {
       final results = await Future.wait<Object?>([
         _source.signIns(),
@@ -428,6 +430,8 @@ class _AccountPageState extends ConsumerState<AccountPage> {
             ),
         ],
 
+        ..._apps(context, l),
+
         SectionTitle(l.accountPasswordTitle),
         ListTile(
           key: const Key('account-password-check'),
@@ -457,6 +461,39 @@ class _AccountPageState extends ConsumerState<AccountPage> {
         const SizedBox(height: ZtSpacing.lg),
       ],
     );
+  }
+
+  /// The other ZT apps on this phone and how each locks.
+  List<Widget> _apps(BuildContext context, AppL10n l) {
+    final apps = ref.watch(suiteProtectionProvider).value;
+    if (apps == null) return const [];
+    final theme = Theme.of(context);
+    return [
+      SectionTitle(l.accountAppsTitle),
+      Paragraph(l.accountAppsIntro, key: const Key('account-apps-intro')),
+      if (apps.isEmpty)
+        Paragraph(l.accountAppsNone, key: const Key('account-apps-none')),
+      for (final (app, protection) in apps)
+        ListTile(
+          key: Key('account-app-${app.appId}'),
+          leading: Icon(app.icon, color: app.accent),
+          title: Text('ZT ${app.name}'),
+          subtitle: Text(protectionText(l, protection)),
+          trailing: protection.weak
+              ? Icon(
+                  Icons.warning_amber_rounded,
+                  key: Key('account-app-weak-${app.appId}'),
+                  color: theme.colorScheme.error,
+                )
+              : null,
+        ),
+      if (apps.any((a) => a.$2.weak))
+        Paragraph(
+          l.protectWeakHint,
+          key: const Key('account-apps-hint'),
+          small: true,
+        ),
+    ];
   }
 
   String _day(DateTime? time) =>
@@ -527,3 +564,24 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     };
   }
 }
+
+/// How an app is protected, in words: each part that applies, joined.
+String protectionText(AppL10n l, AppProtection p) => switch (p.state) {
+  ProtectionState.noHook => l.protectUpdate,
+  ProtectionState.otherSigner => l.protectOtherKey,
+  ProtectionState.noAnswer => l.protectNoAnswer,
+  ProtectionState.ok when !p.published => l.protectNotOpened,
+  ProtectionState.ok => [
+    if (p.stayUnlocked)
+      l.protectStaysUnlocked
+    else if (p.autoLock == null)
+      l.protectNeverLocks
+    else if (p.autoLock == Duration.zero)
+      l.protectLocksNow
+    else
+      l.protectLocksAfter(p.autoLock!.inMinutes.clamp(1, 1 << 20)),
+    if (p.biometric) l.protectBiometric,
+    if (p.screenshotsAllowed == true) l.protectScreenshots,
+    if (p.local) l.protectLocal,
+  ].join(' · '),
+};

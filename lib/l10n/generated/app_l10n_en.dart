@@ -2804,4 +2804,54 @@ class AppL10nEn extends AppL10n {
   String letterEmail(String address) {
     return 'Email $address';
   }
+
+  @override
+  String get accountAppsTitle => 'ZT apps on this phone';
+
+  @override
+  String get accountAppsIntro =>
+      'How each ZT app locks on this phone. An app tells only this, and only to apps signed with the same key.';
+
+  @override
+  String get accountAppsNone => 'No other ZT apps on this phone.';
+
+  @override
+  String get protectLocksNow => 'Locks as soon as it leaves the screen';
+
+  @override
+  String protectLocksAfter(int minutes) {
+    return 'Locks after $minutes min';
+  }
+
+  @override
+  String get protectNeverLocks => 'Never locks on its own';
+
+  @override
+  String get protectStaysUnlocked => 'Stays unlocked even after closing';
+
+  @override
+  String get protectBiometric => 'Fingerprint unlock on';
+
+  @override
+  String get protectScreenshots => 'Screenshots allowed';
+
+  @override
+  String get protectLocal => 'Used without an account';
+
+  @override
+  String get protectNotOpened => 'Open it once to see how it locks';
+
+  @override
+  String get protectUpdate => 'Update it to see how it locks';
+
+  @override
+  String get protectOtherKey =>
+      'A test build signed with another key, so it does not tell';
+
+  @override
+  String get protectNoAnswer => 'It did not answer';
+
+  @override
+  String get protectWeakHint =>
+      'To lock it sooner or hide it from screenshots: open it, then Settings.';
 }

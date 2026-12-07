@@ -127,6 +127,24 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
         }
         // Read by lib/probe/device_probe.dart.
         ProbeChannel.register(flutterEngine.dartExecutor.binaryMessenger, applicationContext, this)
+        // Read by lib/account/app_protection.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/suite_status")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "read" -> {
+                        val pkg = call.argument<String>("package")
+                        if (pkg == null) {
+                            result.success(mapOf("state" to "missing"))
+                        } else {
+                            Thread {
+                                val answer = SuiteStatus.read(applicationContext, pkg)
+                                runOnUiThread { result.success(answer) }
+                            }.start()
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
+            }
         // Read by lib/widget/score_widget.dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/widget")
             .setMethodCallHandler { call, result ->

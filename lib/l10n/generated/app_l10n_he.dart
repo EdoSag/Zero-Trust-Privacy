@@ -2783,4 +2783,55 @@ class AppL10nHe extends AppL10n {
   String letterEmail(String address) {
     return 'דוא\"ל אל $address';
   }
+
+  @override
+  String get accountAppsTitle => 'אפליקציות ZT בטלפון הזה';
+
+  @override
+  String get accountAppsIntro =>
+      'איך כל אפליקציית ZT ננעלת בטלפון הזה. אפליקציה מוסרת רק את זה, ורק לאפליקציות שחתומות באותו מפתח.';
+
+  @override
+  String get accountAppsNone => 'אין אפליקציות ZT אחרות בטלפון הזה.';
+
+  @override
+  String get protectLocksNow => 'ננעלת מיד כשיוצאים ממנה';
+
+  @override
+  String protectLocksAfter(int minutes) {
+    return 'ננעלת אחרי $minutes דק׳';
+  }
+
+  @override
+  String get protectNeverLocks => 'לא ננעלת מעצמה';
+
+  @override
+  String get protectStaysUnlocked => 'נשארת פתוחה גם אחרי סגירה';
+
+  @override
+  String get protectBiometric => 'פתיחה בטביעת אצבע פעילה';
+
+  @override
+  String get protectScreenshots => 'צילומי מסך מותרים';
+
+  @override
+  String get protectLocal => 'בשימוש בלי חשבון';
+
+  @override
+  String get protectNotOpened =>
+      'יש לפתוח אותה פעם אחת כדי לראות איך היא ננעלת';
+
+  @override
+  String get protectUpdate => 'יש לעדכן אותה כדי לראות איך היא ננעלת';
+
+  @override
+  String get protectOtherKey =>
+      'גרסת בדיקה שחתומה במפתח אחר, ולכן היא לא מוסרת';
+
+  @override
+  String get protectNoAnswer => 'היא לא ענתה';
+
+  @override
+  String get protectWeakHint =>
+      'כדי שתינעל מהר יותר או תוסתר מצילומי מסך: לפתוח אותה, ואז הגדרות.';
 }

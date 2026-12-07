@@ -1875,5 +1875,27 @@
         "type": "String"
       }
     }
-  }
+  },
+  "accountAppsTitle": "ZT apps on this phone",
+  "accountAppsIntro": "How each ZT app locks on this phone. An app tells only this, and only to apps signed with the same key.",
+  "accountAppsNone": "No other ZT apps on this phone.",
+  "protectLocksNow": "Locks as soon as it leaves the screen",
+  "protectLocksAfter": "Locks after {minutes} min",
+  "@protectLocksAfter": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "protectNeverLocks": "Never locks on its own",
+  "protectStaysUnlocked": "Stays unlocked even after closing",
+  "protectBiometric": "Fingerprint unlock on",
+  "protectScreenshots": "Screenshots allowed",
+  "protectLocal": "Used without an account",
+  "protectNotOpened": "Open it once to see how it locks",
+  "protectUpdate": "Update it to see how it locks",
+  "protectOtherKey": "A test build signed with another key, so it does not tell",
+  "protectNoAnswer": "It did not answer",
+  "protectWeakHint": "To lock it sooner or hide it from screenshots: open it, then Settings."
 }

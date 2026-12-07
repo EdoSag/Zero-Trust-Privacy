@@ -34,7 +34,7 @@ void main() {
   testWidgets('findings come first, then sign-ins, data and sharing', (
     tester,
   ) async {
-    await show(tester, page(), world);
+    await show(tester, page(), world, height: 4000);
     final order = [
       'account-email',
       'account-finding-oldSignIns',
@@ -55,6 +55,7 @@ void main() {
       'account-invite-1',
       'account-location',
       'account-trip-links',
+      'account-apps-none',
       'account-password-check',
       'account-settings',
       'account-privacy',

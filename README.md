@@ -152,6 +152,11 @@ The first part of the dashboard is here:
   Findings on top: a pending deletion, old sign-ins, answered invites
   waiting to be let in, the recovery key not yet marked as kept, and open
   invite links. Needs the Core migration `20261206090000_account_overview`.
+  Then the other ZT apps on this phone and how each locks: how soon, never,
+  or staying unlocked after closing, fingerprint unlock, screenshots
+  allowed, without an account. An app answers this only to apps signed with
+  the same key, through Core's status hook (Core after 1.3.0); an older
+  app shows "Update it to see how it locks".
 
 - **Score over time** (on the score page): a line of the score, one point a
   day the app was opened, and a monthly report: the score now and about a
@@ -185,9 +190,11 @@ microphone, location or contacts) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
 
 When it signs in, the app tells the account server its name, version and
-system (`ZT Privacy/0.16.0 (android)`, nothing about the phone itself), so
+system (`ZT Privacy/0.17.0 (android)`, nothing about the phone itself), so
 the ZT account page can name it in the list of sign-ins. That page asks the
 server only for the account's own records, as counts, sizes and dates.
+How the other ZT apps lock is asked of them on the phone (`SuiteStatus.kt`),
+read fresh each time and never kept or sent.
 
 The DNS test of the Tools page, only when you press "Test blocking", looks
 up five tracker server names and `zerotrust.bz` with the phone's own DNS
@@ -277,7 +284,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 
 | Path | What is there |
 |---|---|
-| `android/app/src/main/kotlin/` | The Android side: `DeviceProbe.kt` reads the phone, `AppOpsReader.kt` is deep mode, `MainActivity.kt` opens system screens. |
+| `android/app/src/main/kotlin/` | The Android side: `DeviceProbe.kt` reads the phone, `AppOpsReader.kt` is deep mode, `MainActivity.kt` opens system screens, `SuiteStatus.kt` asks the other ZT apps how they lock. |
 | `lib/probe/` | The Dart side of the same calls. |
 | `lib/phone/` | One reading of the phone, and the trips to Android's settings and back. |
 | `lib/rules/` | What counts as a finding, the score, and the device checklist. No screens, no Android: plain rules with tests. |
