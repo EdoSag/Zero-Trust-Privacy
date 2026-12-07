@@ -2834,4 +2834,43 @@ class AppL10nHe extends AppL10n {
   @override
   String get protectWeakHint =>
       'כדי שתינעל מהר יותר או תוסתר מצילומי מסך: לפתוח אותה, ואז הגדרות.';
+
+  @override
+  String get fixLaterButton => 'לתקן אחר כך ב-ZT Tasks';
+
+  @override
+  String get fixLaterHint =>
+      'ZT Tasks תיפתח עם זה ממולא, ליום בעוד שבוע. שום דבר לא נשמר לפני שמירה שם.';
+
+  @override
+  String get fixLaterNotes => 'מ-ZT Privacy: פתיחת הממצא שם מובילה ישר להגדרה.';
+
+  @override
+  String get tasksNotOpened => 'ZT Tasks לא נפתחה.';
+
+  @override
+  String get letterRemindButton => 'תזכורת ב-ZT Tasks';
+
+  @override
+  String get letterRemindHintGdpr =>
+      'לאחר השליחה: משימה לבדוק אם הגיעה תשובה, ליום בעוד חודש.';
+
+  @override
+  String get letterRemindHintOther =>
+      'לאחר השליחה: משימה לבדוק אם הגיעה תשובה, ליום בעוד 30 יום.';
+
+  @override
+  String letterReminderTitle(String service) {
+    return 'לבדוק את התשובה של $service';
+  }
+
+  @override
+  String letterReminderNotesCopy(String service) {
+    return 'נשלחה בקשה ל-$service לקבל עותק של המידע שלי. אם לא הגיעה תשובה, לכתוב שוב.';
+  }
+
+  @override
+  String letterReminderNotesDelete(String service) {
+    return 'נשלחה בקשה ל-$service למחוק את המידע שלי. אם זה לא נעשה, לכתוב שוב.';
+  }
 }

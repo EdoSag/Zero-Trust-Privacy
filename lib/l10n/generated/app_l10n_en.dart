@@ -2854,4 +2854,44 @@ class AppL10nEn extends AppL10n {
   @override
   String get protectWeakHint =>
       'To lock it sooner or hide it from screenshots: open it, then Settings.';
+
+  @override
+  String get fixLaterButton => 'Fix later in ZT Tasks';
+
+  @override
+  String get fixLaterHint =>
+      'ZT Tasks opens with this filled in, due in a week. Nothing is saved until Save there.';
+
+  @override
+  String get fixLaterNotes =>
+      'From ZT Privacy: open this finding there to go straight to the setting.';
+
+  @override
+  String get tasksNotOpened => 'ZT Tasks didn\'t open.';
+
+  @override
+  String get letterRemindButton => 'Remind me in ZT Tasks';
+
+  @override
+  String get letterRemindHintGdpr =>
+      'For after sending: a task to check for the answer, due one month from today.';
+
+  @override
+  String get letterRemindHintOther =>
+      'For after sending: a task to check for the answer, due in 30 days.';
+
+  @override
+  String letterReminderTitle(String service) {
+    return 'Check $service\'s answer';
+  }
+
+  @override
+  String letterReminderNotesCopy(String service) {
+    return 'A request for a copy of my data was sent to $service. If no answer has come, write again.';
+  }
+
+  @override
+  String letterReminderNotesDelete(String service) {
+    return 'A request to delete my data was sent to $service. If it hasn\'t been done, write again.';
+  }
 }

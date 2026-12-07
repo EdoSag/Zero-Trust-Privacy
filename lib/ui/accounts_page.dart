@@ -8,6 +8,7 @@ import '../accounts/letter.dart';
 import '../breaches/watched_service.dart';
 import '../l10n/l10n.dart';
 import '../phone/system_screens.dart';
+import '../tasks/tasks_handoff.dart';
 import 'widgets.dart';
 
 /// Old accounts: where and how to close one (JustDeleteMe's list), and
@@ -371,9 +372,32 @@ class _LetterPageState extends ConsumerState<LetterPage> {
                   icon: const Icon(Icons.copy),
                   label: Text(l.letterCopy),
                 ),
+                if (ref.watch(tasksInstalledProvider))
+                  OutlinedButton.icon(
+                    key: const Key('letter-remind'),
+                    onPressed: () => addToTasks(
+                      context,
+                      ref,
+                      letterReminderDraft(
+                        l,
+                        _input,
+                        widget.today ?? ref.read(tasksClockProvider)(),
+                      ),
+                    ),
+                    icon: const Icon(Icons.add_task),
+                    label: Text(l.letterRemindButton),
+                  ),
               ],
             ),
           ),
+          if (ref.watch(tasksInstalledProvider))
+            Paragraph(
+              _input.law == LetterLaw.gdpr
+                  ? l.letterRemindHintGdpr
+                  : l.letterRemindHintOther,
+              key: const Key('letter-remind-hint'),
+              small: true,
+            ),
         ],
       ),
     );

@@ -158,6 +158,14 @@ The first part of the dashboard is here:
   the same key, through Core's status hook (Core after 1.3.0); an older
   app shows "Update it to see how it locks".
 
+- **ZT Tasks** (when it is on the phone): "Fix later in ZT Tasks" on a
+  finding, and "Remind me in ZT Tasks" on a request letter, open ZT Tasks'
+  editor filled in (a text share sent only to ZT Tasks, with the day as
+  `bz.zerotrust.extra.DUE`; needs ZT Tasks 0.15.0). A finding is due in a
+  week; a letter one month after it is written under the GDPR, 30 days
+  otherwise. Nothing is saved until Save in ZT Tasks, where the task is
+  kept like any other task (encrypted, synced).
+
 - **Score over time** (on the score page): a line of the score, one point a
   day the app was opened, and a monthly report: the score now and about a
   month ago, what was fixed and what came up since. A check-up reminder
@@ -190,7 +198,7 @@ microphone, location or contacts) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
 
 When it signs in, the app tells the account server its name, version and
-system (`ZT Privacy/0.17.0 (android)`, nothing about the phone itself), so
+system (`ZT Privacy/0.18.0 (android)`, nothing about the phone itself), so
 the ZT account page can name it in the list of sign-ins. That page asks the
 server only for the account's own records, as counts, sizes and dates.
 How the other ZT apps lock is asked of them on the phone (`SuiteStatus.kt`),
@@ -298,6 +306,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/alternatives/` | The list of friendlier apps and what each is known for. |
 | `lib/accounts/` | Old accounts: the list of where to close them, and the data request letters. |
 | `lib/deep/` | Deep mode: Android's record of camera, microphone, location and contacts use. |
+| `lib/tasks/` | Handing a finding or a letter reminder to ZT Tasks (`TasksHandoff.kt` on the Android side). |
 | `lib/history/` | The score line and the monthly report. |
 | `lib/widget/` | What the home screen widget shows (`ScoreWidget.kt` on the Android side). |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |

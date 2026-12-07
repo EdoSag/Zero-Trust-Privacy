@@ -145,6 +145,21 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
                     else -> result.notImplemented()
                 }
             }
+        // Read by lib/tasks/tasks_handoff.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/tasks")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "add" -> result.success(
+                        TasksHandoff.add(
+                            this,
+                            call.argument<String>("subject"),
+                            call.argument<String>("text"),
+                            call.argument<String>("due"),
+                        ),
+                    )
+                    else -> result.notImplemented()
+                }
+            }
         // Read by lib/widget/score_widget.dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/widget")
             .setMethodCallHandler { call, result ->
