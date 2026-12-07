@@ -145,6 +145,26 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
                     else -> result.notImplemented()
                 }
             }
+        // Read by lib/widget/privacy_summary.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/summary")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "publish" -> {
+                        PrivacySummary.publish(
+                            applicationContext,
+                            call.argument<Int>("score") ?: 0,
+                            call.argument<Int>("open") ?: 0,
+                            (call.argument<Number>("checkedAt") ?: 0).toLong(),
+                        )
+                        result.success(true)
+                    }
+                    "clear" -> {
+                        PrivacySummary.clear(applicationContext)
+                        result.success(true)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
         // Read by lib/tasks/tasks_handoff.dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/tasks")
             .setMethodCallHandler { call, result ->

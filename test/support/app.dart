@@ -21,6 +21,7 @@ import 'package:zerotrust_privacy/l10n/l10n.dart';
 import 'package:zerotrust_privacy/phone/phone_providers.dart';
 import 'package:zerotrust_privacy/phone/system_screens.dart';
 import 'package:zerotrust_privacy/tasks/tasks_handoff.dart';
+import 'package:zerotrust_privacy/widget/privacy_summary.dart';
 import 'package:zerotrust_privacy/probe/device_probe.dart';
 import 'package:zerotrust_privacy/scan/tracker_scan.dart';
 import 'package:zerotrust_privacy/tools/tools_source.dart';
@@ -222,6 +223,9 @@ class World {
 
   /// The home screen widget.
   final widget = FakeScoreWidgetHost();
+
+  /// The score and open count other ZT apps on the phone can read.
+  final summary = FakePrivacySummaryHost();
   final suite = FakeSuiteStatus();
 
   /// Tasks handed to ZT Tasks.
@@ -269,6 +273,7 @@ class World {
     accountSourceProvider.overrideWithValue(account),
     dailyHostProvider.overrideWithValue(daily),
     scoreWidgetHostProvider.overrideWithValue(widget),
+    privacySummaryHostProvider.overrideWithValue(summary),
     suiteStatusSourceProvider.overrideWithValue(suite),
     tasksHandoffProvider.overrideWithValue(tasks),
     tasksClockProvider.overrideWithValue(() => now),
@@ -472,3 +477,19 @@ class FakeTasksHandoff implements TasksHandoff {
 /// ZT Tasks, installed on the phone.
 InstalledApp ztTasks() =>
     userApp('dev.sagron.zerotrusttasks', 'ZT Tasks', uid: 10120);
+
+/// What other ZT apps on the phone were told: score and open count.
+class FakePrivacySummaryHost implements PrivacySummaryHost {
+  final published = <({int score, int open, DateTime checkedAt})>[];
+  int cleared = 0;
+
+  @override
+  Future<void> publish({
+    required int score,
+    required int open,
+    required DateTime checkedAt,
+  }) async => published.add((score: score, open: open, checkedAt: checkedAt));
+
+  @override
+  Future<void> clear() async => cleared++;
+}

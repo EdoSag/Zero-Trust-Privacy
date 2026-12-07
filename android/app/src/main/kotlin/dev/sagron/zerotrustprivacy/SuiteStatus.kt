@@ -26,7 +26,9 @@ object SuiteStatus {
         }
         if (!same) return mapOf("state" to "other_signer")
         val authority = "$packageName.ztstatus"
-        if (pm.resolveContentProvider(authority, 0) == null) return mapOf("state" to "no_hook")
+        // The hook must be the app's own, not another app's that took its name.
+        val provider = pm.resolveContentProvider(authority, 0)
+        if (provider == null || provider.packageName != packageName) return mapOf("state" to "no_hook")
         val values = HashMap<String, String>()
         try {
             context.contentResolver.query(

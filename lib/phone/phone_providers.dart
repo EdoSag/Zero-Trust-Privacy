@@ -8,6 +8,7 @@ import '../l10n/generated/app_l10n.dart';
 import '../probe/device_probe.dart';
 import '../rules/score.dart';
 import '../trackers/tracker_providers.dart';
+import '../widget/privacy_summary.dart';
 import '../widget/score_widget.dart';
 import 'phone_snapshot.dart';
 
@@ -69,7 +70,7 @@ final reportProvider = Provider<AsyncValue<PrivacyReport>>((ref) {
 /// Notes the score in the history on the phone whenever it settles: once
 /// the tracker scan is not running, so a half-done scan is never kept.
 /// The home screen widget gets the same score, with how many things are
-/// open.
+/// open, and so do other ZT apps on this phone (counts only).
 final scoreRecorderProvider = Provider<void>((ref) {
   void record(AsyncValue<PrivacyReport>? _, AsyncValue<PrivacyReport> next) {
     final report = next.value;
@@ -80,12 +81,14 @@ final scoreRecorderProvider = Provider<void>((ref) {
     Future.microtask(() {
       if (!ref.mounted) return;
       ref.read(trackerScansProvider.notifier).recordScore(report);
+      final now = DateTime.now();
       final view = ScoreWidgetView.of(
         lookupAppL10n(_appLanguage(ref.read(ztLanguageProvider))),
         report,
-        DateTime.now(),
+        now,
       );
       ref.read(scoreWidgetProvider).show(view);
+      ref.read(privacySummaryProvider).publish(report, now);
     });
   }
 

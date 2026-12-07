@@ -117,6 +117,12 @@
         </receiver>
         <!-- Lends the clean copy of a photo to the app it is shared to,
              and only the photo check's own folder. -->
+        <!-- The score and how many things are open, for other ZT apps
+             signed with the same key (PrivacySummary.kt). -->
+        <provider
+            android:name=".PrivacySummaryProvider"
+            android:authorities="${applicationId}.summary"
+            android:exported="true"/>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"
