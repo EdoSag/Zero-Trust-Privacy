@@ -332,6 +332,8 @@ class _Dashboard extends ConsumerWidget {
           badge: breaches.open.length,
           onTap: () => push(const BreachWatchPage()),
         ),
+        // Sign-ins and what the server keeps: only with an account.
+        if (!ref.watch(ztLocalVaultOpenProvider))
         _Door(
           key: const Key('home-account'),
           icon: Icons.manage_accounts_outlined,
