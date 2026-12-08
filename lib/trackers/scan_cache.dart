@@ -242,18 +242,69 @@ class SealedFileScanCache implements ScanCache {
 
   /// Removes what other accounts left in [folder]. Without their keys the
   /// files are noise, and a list of apps should not outlive its account.
+  /// The files of data kept without an account stay: they move into the
+  /// account with that data ([adoptLocal]), or stay with it.
   static Future<void> removeOthers(Directory folder, File keep) async {
+    final local = '$_prefix$ztLocalOwnerId.';
     try {
       await for (final entry in folder.list()) {
         final name = entry.uri.pathSegments.last;
         if (entry is File &&
             name.startsWith(_prefix) &&
+            !name.startsWith(local) &&
             name != keep.uri.pathSegments.last) {
           await entry.delete();
         }
       }
     } on FileSystemException {
       // Left for the next time the app opens.
+    }
+  }
+
+  /// Data kept without an account is moving into [userId]'s account: its
+  /// scan results and history (sealed with the key of the data on this
+  /// device, [localAppKey], or with the phone's own key while the daily
+  /// check is on) become the account's, sealed with [accountAppKey]. What
+  /// the account already keeps here stays as it is. Copies only: the files
+  /// without an account go with [removeLocal] once the move is done.
+  static Future<void> adoptLocal({
+    required Directory folder,
+    required String userId,
+    required List<int> localAppKey,
+    required List<int> accountAppKey,
+  }) async {
+    final target = fileIn(folder, userId);
+    final targetPhone = fileIn(folder, userId, phone: true);
+    if (_exists(target) || _exists(targetPhone)) return;
+    final localPhone = fileIn(folder, ztLocalOwnerId, phone: true);
+    if (_exists(localPhone)) {
+      // The phone's own key seals it either way: the same file will do.
+      await localPhone.copy(targetPhone.path);
+      return;
+    }
+    final from = SealedFileScanCache(
+      fileIn(folder, ztLocalOwnerId),
+      await keyFrom(localAppKey),
+    );
+    final into = SealedFileScanCache(target, await keyFrom(accountAppKey));
+    try {
+      final kept = await from.load();
+      if (kept != null) await into.save(kept);
+    } finally {
+      from.close();
+      into.close();
+    }
+  }
+
+  /// Removes the files of data kept without an account (see [adoptLocal]).
+  static Future<void> removeLocal(Directory folder) async {
+    for (final phone in [false, true]) {
+      final file = fileIn(folder, ztLocalOwnerId, phone: phone);
+      try {
+        if (_exists(file)) await file.delete();
+      } on FileSystemException {
+        // Left for the next move.
+      }
     }
   }
 
