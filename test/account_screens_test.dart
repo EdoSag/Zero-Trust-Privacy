@@ -31,6 +31,15 @@ void main() {
     expect(byKey('account-email'), findsOneWidget);
   });
 
+  testWidgets('without an account there is no account door', (tester) async {
+    world
+      ..local = true
+      ..userId = 'local';
+    await show(tester, const PrivacyHome(), world);
+    expect(byKey('home-breaches'), findsOneWidget);
+    expect(byKey('home-account'), findsNothing);
+  });
+
   testWidgets('findings come first, then sign-ins, data and sharing', (
     tester,
   ) async {

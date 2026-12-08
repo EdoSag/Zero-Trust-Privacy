@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
-import '../app/auth_providers.dart';
 
 /// The Android side of the daily check (DailyCheck.kt): Android's job
 /// scheduler, and the one notification. Tests put a made-up one here.
@@ -103,9 +102,11 @@ final dailyHostProvider = Provider<DailyHost>(
   (ref) => const ChannelDailyHost(),
 );
 
-/// The account signed in on this phone. Tests set their own.
+/// Whose vault is open on this phone: the account's id, or 'local' when
+/// the app is used without an account. Null while locked. Tests set their
+/// own.
 final currentUserIdProvider = Provider<String?>(
-  (ref) => ref.watch(currentUserProvider)?.id,
+  (ref) => ref.watch(ztVaultOwnerProvider),
 );
 
 /// Where the daily check's choice and the phone's own key are kept:

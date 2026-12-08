@@ -234,6 +234,9 @@ class World {
   /// The account signed in.
   String? userId = 'user-1';
 
+  /// Used without an account: the vault on this device is open.
+  bool local = false;
+
   /// The time Breach watch goes by.
   DateTime now = DateTime(2026, 11, 28, 12);
 
@@ -280,6 +283,7 @@ class World {
     accountListProvider.overrideWith((ref) async => someAccounts),
     privacyPreferencesProvider.overrideWithValue(preferences),
     currentUserIdProvider.overrideWithValue(userId),
+    ztLocalVaultOpenProvider.overrideWithValue(local),
     linkOpenerProvider.overrideWithValue((url) async {
       links.add(url);
       return true;

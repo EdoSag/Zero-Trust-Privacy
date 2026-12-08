@@ -14,6 +14,7 @@ import 'app/incoming_links.dart';
 import 'app/privacy_config.dart';
 import 'daily/daily_check.dart';
 import 'daily/daily_run.dart';
+import 'trackers/local_move.dart';
 import 'l10n/l10n.dart';
 
 Future<void> main() async {
@@ -31,7 +32,13 @@ Future<void> main() async {
   await ZtLanguageController.preload();
   runApp(
     ProviderScope(
-      overrides: [ztAppConfigProvider.overrideWithValue(privacyAppConfig)],
+      overrides: [
+        ztAppConfigProvider.overrideWithValue(privacyAppConfig),
+        // Scan results kept without an account move into it too.
+        ztLocalMoveSourceProvider.overrideWith(
+          (ref) => ref.watch(privacyLocalMoveSourceProvider),
+        ),
+      ],
       child: const ZeroTrustPrivacyApp(),
     ),
   );
