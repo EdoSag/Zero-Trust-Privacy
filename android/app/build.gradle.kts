@@ -62,6 +62,9 @@ android {
                 signingConfigs.getByName("release")
             else
                 signingConfigs.getByName("debug")
+            // Keep rules for classes made by name (WorkManager's database
+            // and the daily check worker).
+            proguardFiles("proguard-rules.pro")
         }
     }
 }
@@ -81,4 +84,10 @@ dependencies {
     // camera, microphone or location needs methods Android keeps off its
     // public list. Pinned exactly; a version change gets its own PR.
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
+    // The daily check of What changed (DailyCheck.kt): Android's own way to
+    // run something once a day, also after a restart of the phone.
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
+    // FileProvider, which lends the photo check's clean copy to the app
+    // it is shared to (PhotoTools.kt).
+    implementation("androidx.core:core:1.13.1")
 }

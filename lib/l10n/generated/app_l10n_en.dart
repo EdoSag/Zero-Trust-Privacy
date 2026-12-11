@@ -1150,7 +1150,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get changesIntro =>
-      'Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission. The list is kept on this phone only.';
+      'Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission, and strong access switched on for an app, such as an accessibility service or a sensitive permission it now holds. The list is kept on this phone only.';
 
   @override
   String get changesEmpty =>
@@ -1493,5 +1493,1405 @@ class AppL10nEn extends AppL10n {
   @override
   String passwordFailed(String reason) {
     return 'The check could not be done ($reason). Check the connection and try again.';
+  }
+
+  @override
+  String get apkTile => 'Check an APK';
+
+  @override
+  String get apkTileSub => 'Before installing an app from outside a store';
+
+  @override
+  String get apkTitle => 'Check an APK';
+
+  @override
+  String get apkReading => 'Reading the file…';
+
+  @override
+  String get apkScanning => 'Looking for tracker code…';
+
+  @override
+  String get apkNotAnApp =>
+      'This file is not an app Android can read. Only single .apk files can be checked, not bundles such as .apks or .xapk.';
+
+  @override
+  String get apkTooLarge => 'This file is too large to be an app.';
+
+  @override
+  String get apkNoPicker => 'This phone has no file picker to open.';
+
+  @override
+  String get apkUnreadable => 'The file could not be read.';
+
+  @override
+  String apkVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String apkFile(String name, String size) {
+    return 'File: $name, $size';
+  }
+
+  @override
+  String get apkNotesTitle => 'What to know';
+
+  @override
+  String get apkDifferentKey =>
+      'Signed with another key than the installed app';
+
+  @override
+  String apkDifferentKeyWhy(String app) {
+    return 'Android will not install this file over the installed $app. It may not come from the same maker. Installing it would mean removing the installed app and its data first.';
+  }
+
+  @override
+  String get apkKeyUnknown => 'The signing keys could not be compared';
+
+  @override
+  String get apkKeyUnknownWhy =>
+      'Android did not give the signing key of the file or of the installed app.';
+
+  @override
+  String get apkOlder => 'Older than the installed version';
+
+  @override
+  String apkOlderWhy(String version) {
+    return 'The installed version is $version. An older version can bring back problems fixed since, and installing it means removing the installed app and its data first.';
+  }
+
+  @override
+  String apkBuiltFor(String version) {
+    return 'Built for Android $version';
+  }
+
+  @override
+  String get apkRefusedTargetWhy =>
+      'New Android versions refuse to install apps built for Android 6 or older. An app this old also skips years of protections.';
+
+  @override
+  String get apkAskAccessibility => 'Can ask to be an accessibility service';
+
+  @override
+  String get apkAskNotifications => 'Can ask to read notifications';
+
+  @override
+  String get apkAskDeviceAdmin => 'Can ask to be a device admin';
+
+  @override
+  String get apkAskKeyboard => 'Can be used as a keyboard';
+
+  @override
+  String get apkAskVpn => 'Can run as a VPN';
+
+  @override
+  String get apkWhyKeyboard =>
+      'A keyboard sees everything typed with it. Use one only from a maker you trust.';
+
+  @override
+  String get apkWhyVpn =>
+      'A VPN app can see where all of the phone\'s internet traffic goes. Use one only from a maker you trust.';
+
+  @override
+  String get apkAccessNote =>
+      'Android gives these only once they are switched on by hand in Settings.';
+
+  @override
+  String apkTrackers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Code from $count trackers',
+      one: 'Code from 1 tracker',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkTrackersWhy =>
+      'Kits from other companies are built into it. The list is below.';
+
+  @override
+  String get apkNewPermissions => 'Asks for more than the installed version';
+
+  @override
+  String apkNewPermissionsWhy(String names) {
+    return 'New: $names';
+  }
+
+  @override
+  String get apkNothingStandsOut =>
+      'Nothing stands out. Still, install apps only from makers you trust.';
+
+  @override
+  String get apkInstalledTitle => 'The installed app';
+
+  @override
+  String get apkNotInstalled => 'Not installed on this phone.';
+
+  @override
+  String apkInstalledVersion(String version) {
+    return 'Installed: version $version.';
+  }
+
+  @override
+  String get apkIsNewer => 'This file is a newer version.';
+
+  @override
+  String get apkIsSame => 'This file is the same version.';
+
+  @override
+  String get apkIsOlder => 'This file is an older version.';
+
+  @override
+  String get apkSameKey =>
+      'Signed with the same key as the installed app, so it comes from the same maker.';
+
+  @override
+  String get apkDifferentKeyShort =>
+      'Signed with another key than the installed app.';
+
+  @override
+  String get apkKeyUnknownShort => 'The signing keys could not be compared.';
+
+  @override
+  String get apkNoNewPermissions =>
+      'Asks for no permission the installed version does not.';
+
+  @override
+  String apkNewPermissionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Asks for $count permissions the installed version does not.',
+      one: 'Asks for 1 permission the installed version does not.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkPermissionsTitle => 'Permissions it asks for';
+
+  @override
+  String get apkNoPermissions => 'It asks for no permissions.';
+
+  @override
+  String get apkNoNamedPermissions =>
+      'None of the permissions ZT Privacy points out.';
+
+  @override
+  String apkAllPermissions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count by Android\'s names',
+      one: '1 permission by Android\'s name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get apkKeyTitle => 'Signing key';
+
+  @override
+  String get apkKeyWhy =>
+      'Some makers publish this fingerprint so that it can be compared before installing.';
+
+  @override
+  String get apkKeyNotRead => 'Android did not give the file\'s signing key.';
+
+  @override
+  String get apkKeyCopy => 'Copy';
+
+  @override
+  String get apkKeyCopied => 'Fingerprint copied';
+
+  @override
+  String get apkPhoneOnly =>
+      'The file was read on this phone only. Nothing was installed or sent, and the copy is deleted when this page closes.';
+
+  @override
+  String get apkHowToInstall =>
+      'To install it, open the file from where it was saved.';
+
+  @override
+  String changeAccessTurnedOn(String app, String names) {
+    return 'Access switched on for $app: $names';
+  }
+
+  @override
+  String get accessKeyboard => 'keyboard';
+
+  @override
+  String get accessAlwaysOnVpn => 'always-on VPN';
+
+  @override
+  String get dailyCheckChannel => 'Daily check';
+
+  @override
+  String get dailyCheckTitle => 'Check every day';
+
+  @override
+  String get dailyCheckBody =>
+      'Once a day, also while ZT Privacy is locked, your apps are compared with the last time, and a notification says how many changes there are, never which apps. For this, the list is sealed with a key kept on this phone instead of your account\'s key. It stays on this phone either way.';
+
+  @override
+  String get dailyCheckNoNotifications =>
+      'Notifications are off for ZT Privacy, so the daily check fills in this list without telling.';
+
+  @override
+  String get dailyCheckAllowNotifications => 'Allow notifications';
+
+  @override
+  String get toolsTile => 'Tools';
+
+  @override
+  String get toolsTileSub => 'Photo check, link cleaner, tracker-blocking DNS';
+
+  @override
+  String get toolsTitle => 'Tools';
+
+  @override
+  String get toolsIntro =>
+      'Small tools that work on this phone only. Nothing you check here is sent anywhere.';
+
+  @override
+  String get photoTitle => 'Photo check';
+
+  @override
+  String get photoToolSub =>
+      'See where and with what a photo was taken, and share it without that';
+
+  @override
+  String get photoTooLarge => 'This file is too large to be a photo.';
+
+  @override
+  String get photoUnreadable => 'This file could not be read as a photo.';
+
+  @override
+  String get photoReading => 'Reading the photo…';
+
+  @override
+  String get photoNothing =>
+      'This photo carries no details about where, when or with what it was taken.';
+
+  @override
+  String photoTellsPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This photo tells where it was taken, and $count details in all',
+      one: 'This photo tells where it was taken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoTells(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This photo carries $count details',
+      one: 'This photo carries 1 detail',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoClean => 'Make a copy without these details';
+
+  @override
+  String get photoCleanAnyway => 'Make a clean copy anyway';
+
+  @override
+  String get photoCleanFailed =>
+      'The copy could not be made. The photo was left as it is.';
+
+  @override
+  String photoCleanMade(String name) {
+    return 'Made $name.';
+  }
+
+  @override
+  String photoCleanVerified(String name) {
+    return '$name is ready, and none of these details are in it: the copy was read again to make sure.';
+  }
+
+  @override
+  String photoCleanLeftover(String parts) {
+    return 'The copy still has: $parts. Share it with care.';
+  }
+
+  @override
+  String get photoRedrawn =>
+      'This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.';
+
+  @override
+  String get photoTurned =>
+      'This photo was stored turned on its side, so the copy is the picture drawn again the right way up as a PNG.';
+
+  @override
+  String get photoShare => 'Share the copy';
+
+  @override
+  String get photoSave => 'Save the copy';
+
+  @override
+  String get photoSaved => 'Saved.';
+
+  @override
+  String get photoSaveFailed => 'The copy could not be saved there.';
+
+  @override
+  String get photoShareFailed => 'The copy could not be shared.';
+
+  @override
+  String photoPhoneOnly(String size) {
+    return 'The photo ($size) and its copy stay on this phone and are deleted when you leave this page. The original photo is not changed.';
+  }
+
+  @override
+  String get photoKindLocation => 'Where';
+
+  @override
+  String get photoKindTime => 'When';
+
+  @override
+  String get photoKindDevice => 'With what';
+
+  @override
+  String get photoKindIdentity => 'Who';
+
+  @override
+  String get photoKindText => 'Words in the photo';
+
+  @override
+  String get photoKindHidden => 'Parts that can hold more';
+
+  @override
+  String get photoFieldLocation => 'Place (latitude, longitude)';
+
+  @override
+  String get photoFieldAltitude => 'Height above the sea';
+
+  @override
+  String get photoFieldGpsDate => 'Date of the location fix';
+
+  @override
+  String get photoFieldTaken => 'Taken';
+
+  @override
+  String get photoFieldChanged => 'Last changed';
+
+  @override
+  String get photoFieldOffset => 'Time zone';
+
+  @override
+  String get photoFieldMake => 'Made by';
+
+  @override
+  String get photoFieldModel => 'Phone or camera';
+
+  @override
+  String get photoFieldLensMake => 'Lens made by';
+
+  @override
+  String get photoFieldLensModel => 'Lens';
+
+  @override
+  String get photoFieldSoftware => 'App or software';
+
+  @override
+  String get photoFieldOwner => 'Camera owner';
+
+  @override
+  String get photoFieldArtist => 'Photographer';
+
+  @override
+  String get photoFieldCopyright => 'Copyright';
+
+  @override
+  String get photoFieldBodySerial => 'Camera serial number';
+
+  @override
+  String get photoFieldLensSerial => 'Lens serial number';
+
+  @override
+  String get photoFieldUniqueId => 'Photo id';
+
+  @override
+  String get photoFieldDescription => 'Caption';
+
+  @override
+  String get photoFieldComment => 'Comment';
+
+  @override
+  String get photoFieldMakerNote => 'Maker data';
+
+  @override
+  String get photoFieldXmp => 'XMP data';
+
+  @override
+  String get photoFieldFileComment => 'File comment';
+
+  @override
+  String get photoFieldAppended => 'Data after the picture';
+
+  @override
+  String get photoFieldPngText => 'Text parts';
+
+  @override
+  String get photoExplainMakerNote =>
+      'Data in the maker\'s own form. It can hold the serial number, settings and more.';
+
+  @override
+  String get photoExplainXmp =>
+      'Extra details written by apps: edits, ratings, sometimes names and places.';
+
+  @override
+  String get photoExplainFileComment => 'A note written into the file.';
+
+  @override
+  String get photoExplainAppended =>
+      'More stored after the picture: the video of a motion photo, or a second picture. It can carry its own details.';
+
+  @override
+  String get photoExplainPngText =>
+      'Text written into the file by the app that saved it.';
+
+  @override
+  String get linkTitle => 'Link cleaner';
+
+  @override
+  String get linkToolSub =>
+      'Take the tracking parts out of a link before you share it';
+
+  @override
+  String get linkIntro =>
+      'Sites and apps add parts to a link that tell who shared it and where it was clicked. Paste a link here, or share it to ZT Privacy from any app.';
+
+  @override
+  String get linkInputLabel => 'Link';
+
+  @override
+  String get linkPaste => 'Paste';
+
+  @override
+  String get linkNone => 'No web link in this text.';
+
+  @override
+  String get linkCleaned => 'Cleaned';
+
+  @override
+  String get linkAlreadyClean => 'No tracking parts known to ZT Privacy';
+
+  @override
+  String linkUnwrapped(String host) {
+    return 'Taken out of a $host link, which counts the click before sending you on.';
+  }
+
+  @override
+  String linkRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts taken out:',
+      one: '1 part taken out:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkCopy => 'Copy';
+
+  @override
+  String get linkShare => 'Share';
+
+  @override
+  String get linkCopied => 'Copied.';
+
+  @override
+  String get linkPhoneOnly =>
+      'The link is cleaned on this phone. It is not opened or looked up, and only parts known to track are taken out, so it still opens the same page.';
+
+  @override
+  String get dnsTitle => 'Block trackers with Private DNS';
+
+  @override
+  String get dnsToolSub => 'A guide and a test, without using the VPN slot';
+
+  @override
+  String dnsToolBlocking(String name) {
+    return 'In use: $name';
+  }
+
+  @override
+  String dnsToolOwn(String host) {
+    return 'In use: $host';
+  }
+
+  @override
+  String get dnsStateOff =>
+      'Private DNS is off: the network you are on can read which sites and services the phone looks up.';
+
+  @override
+  String get dnsStateAutomatic =>
+      'Private DNS is on \"Automatic\": lookups are hidden when the network allows it, and nothing is blocked.';
+
+  @override
+  String dnsStateService(String name) {
+    return 'Private DNS uses $name, which blocks trackers.';
+  }
+
+  @override
+  String dnsStateHost(String host) {
+    return 'Private DNS uses $host. Use the test below to see whether it blocks trackers.';
+  }
+
+  @override
+  String get dnsVpnNote =>
+      'A VPN is on. While it runs it may answer lookups itself; the test shows what the phone gets now.';
+
+  @override
+  String get dnsWhyTitle => 'Why';
+
+  @override
+  String get dnsWhy =>
+      'Before an app sends anything to a tracker company, the phone looks up the company\'s server by name. A DNS service that blocks trackers answers \"no such server\", so the data has nowhere to go. Android has this built in as Private DNS: no app is needed, and the one VPN slot stays free for a real VPN. It blocks by name only, so a site may now and then miss an ad or a link that goes through a tracker; switching Private DNS back takes a moment.';
+
+  @override
+  String get dnsServicesTitle => 'Services that block trackers';
+
+  @override
+  String get dnsCopy => 'Copy the name';
+
+  @override
+  String dnsCopied(String host) {
+    return 'Copied $host.';
+  }
+
+  @override
+  String get dnsAboutAdguard => 'Blocks ads and trackers. Free, no account.';
+
+  @override
+  String get dnsAboutAdguardFamily =>
+      'Also blocks adult sites and turns on safe search.';
+
+  @override
+  String get dnsAboutDns4eu =>
+      'Blocks ads and trackers. Backed by the European Union, free, no account.';
+
+  @override
+  String get dnsServicesNote =>
+      'The service you pick sees the names the phone looks up, as your internet provider does now. ZT Privacy has no tie to these services. Checked 6 December 2026.';
+
+  @override
+  String get dnsHowTitle => 'How to set it';
+
+  @override
+  String get dnsHow =>
+      '1. Copy a name above.\n2. Open Network & internet below, then Private DNS.\n3. Pick \"Private DNS provider hostname\", paste the name and save.\n4. Come back here and run the test.';
+
+  @override
+  String get dnsOpenSettings => 'Open Network & internet';
+
+  @override
+  String get dnsTestTitle => 'Test';
+
+  @override
+  String get dnsTestIntro =>
+      'Asks the phone\'s DNS for five tracker servers of different companies, and for zerotrust.bz to make sure the phone is online.';
+
+  @override
+  String get dnsTest => 'Test blocking';
+
+  @override
+  String get dnsTesting => 'Testing…';
+
+  @override
+  String dnsResultBlocks(int blocked, int total) {
+    return 'Blocking works: $blocked of $total tracker servers were refused.';
+  }
+
+  @override
+  String dnsResultPartly(int blocked, int total) {
+    return 'Only $blocked of $total tracker servers were refused: this DNS blocks a few, not most.';
+  }
+
+  @override
+  String get dnsResultNone =>
+      'Nothing is blocked: every tracker server was found.';
+
+  @override
+  String get dnsResultOffline =>
+      'The phone could not look up anything right now, so blocking cannot be told. Check the connection and try again.';
+
+  @override
+  String get dnsHostBlocked => 'Refused';
+
+  @override
+  String get dnsHostAnswered => 'Found';
+
+  @override
+  String get dnsHostTimeout => 'No answer in time';
+
+  @override
+  String get dnsTestCache =>
+      'Just changed the setting? The phone remembers answers for a short while: wait a minute and test again.';
+
+  @override
+  String get dnsTestPrivacy =>
+      'The test only looks up these names with the phone\'s own DNS. Nothing is fetched from them, and nothing else is sent.';
+
+  @override
+  String get accountTile => 'ZT account';
+
+  @override
+  String get accountTileSub =>
+      'Where it\'s signed in, what the server keeps, what is shared';
+
+  @override
+  String accountLoadFailed(String error) {
+    return 'The account server could not be reached: $error';
+  }
+
+  @override
+  String accountEmail(String email) {
+    return 'Account: $email';
+  }
+
+  @override
+  String accountDeletion(String date) {
+    return 'This account is set to be deleted on $date. It can still be kept, in Settings.';
+  }
+
+  @override
+  String get accountAllGood => 'Nothing in the account needs a look.';
+
+  @override
+  String accountOldSignIns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sign-ins haven\'t been used for 90 days',
+      one: 'One sign-in hasn\'t been used for 90 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountOldSignInsText =>
+      'Most likely an old phone or an app that was removed. Ending them does no harm: an app still in use asks to sign in again.';
+
+  @override
+  String get accountEndOld => 'End them';
+
+  @override
+  String accountAnswered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people answered invites and wait to be let in',
+      one: 'Someone answered an invite and waits to be let in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountAnsweredText =>
+      'Let them in, or cancel the invite, in the app it came from. Only someone expected should be let in.';
+
+  @override
+  String get accountRecovery => 'Is the recovery key kept somewhere safe?';
+
+  @override
+  String get accountRecoveryText =>
+      'It\'s the only way back into the account if the password is forgotten. Nobody, not even Zero Trust, can reset the password and keep the data readable.';
+
+  @override
+  String get accountRecoveryKept => 'It\'s kept somewhere safe';
+
+  @override
+  String get accountRecoveryNew => 'Make a new one in Settings';
+
+  @override
+  String accountOpenInvites(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invite links still work',
+      one: 'One invite link still works',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountOpenInvitesText =>
+      'Anyone who has the link can ask to join until it ends. One that is no longer needed can be cancelled in its app.';
+
+  @override
+  String accountSignInsTitle(int count) {
+    return 'Signed in ($count)';
+  }
+
+  @override
+  String get accountSignInsIntro =>
+      'Each ZT app signs in on its own, so a phone shows once for every ZT app on it.';
+
+  @override
+  String get accountSignInUnknown => 'A ZT app (an older version)';
+
+  @override
+  String get accountSignInThis => 'This app on this phone';
+
+  @override
+  String accountSignInDates(String since, String used) {
+    return 'Since $since, last used $used';
+  }
+
+  @override
+  String accountSignInAddress(String address) {
+    return 'From $address';
+  }
+
+  @override
+  String get accountEnd => 'End this sign-in';
+
+  @override
+  String get accountEndTitle => 'End this sign-in?';
+
+  @override
+  String get accountEndText =>
+      'That app is signed out within the hour and asks for the password next time. Nothing is deleted.';
+
+  @override
+  String get accountEndOldTitle => 'End the sign-ins not used for 90 days?';
+
+  @override
+  String get accountEndOthers => 'Sign out everywhere else';
+
+  @override
+  String get accountEndOthersTitle => 'Sign out everywhere else?';
+
+  @override
+  String get accountEndOthersText =>
+      'Every other ZT app, on this phone and on others, is signed out within the hour and asks for the password next time. Nothing is deleted.';
+
+  @override
+  String get accountEndConfirm => 'End';
+
+  @override
+  String get accountEndOthersConfirm => 'Sign out';
+
+  @override
+  String get accountCancel => 'Cancel';
+
+  @override
+  String accountEnded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sign-ins ended.',
+      one: 'One sign-in ended.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountEndedOthers => 'Signed out everywhere else.';
+
+  @override
+  String accountEndFailed(String error) {
+    return 'That didn\'t work: $error';
+  }
+
+  @override
+  String get accountDataTitle => 'On the server';
+
+  @override
+  String accountDataIntro(String size) {
+    return 'Sealed with the account\'s key on the phone before it leaves: the server keeps it but can\'t read it. In all, $size.';
+  }
+
+  @override
+  String get accountDataNone => 'Nothing is kept on the server yet.';
+
+  @override
+  String accountItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: 'One item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: 'one file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountLastChange(String date) {
+    return 'Last change $date';
+  }
+
+  @override
+  String get accountSettings =>
+      'Download the data, or delete the account, in Settings';
+
+  @override
+  String get accountShareTitle => 'Shared';
+
+  @override
+  String get accountShareNone => 'Nothing is shared.';
+
+  @override
+  String accountSpaceAdmin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Run by this account, $count people in it',
+      one: 'Run by this account, nobody else in it yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountSpaceMember(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people in it',
+      one: 'Only this account in it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountInviteOpen(String date) {
+    return 'Invite link, works until $date';
+  }
+
+  @override
+  String get accountInviteAnswered => 'Invite answered, waiting to be let in';
+
+  @override
+  String accountLocation(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The last place is shared with $count Family circles',
+      one: 'The last place is shared with one Family circle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountLocationSent(String date) {
+    return 'Last sent $date';
+  }
+
+  @override
+  String get accountPublicTitle => 'Links anyone can open';
+
+  @override
+  String get accountPublicText =>
+      'They need no ZT account. They end by themselves, or can be stopped in their app.';
+
+  @override
+  String accountTripLinks(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Family trip links, the last live until $date',
+      one: 'One Family trip link, live until $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountBookingPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Calendar booking pages',
+      one: 'One Calendar booking page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountPolls(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open meeting polls, the last until $date',
+      one: 'One open meeting poll, until $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountPasswordTitle => 'Password';
+
+  @override
+  String get accountPrivacy =>
+      'This page asks the account server only for the account\'s own records, as counts, sizes and dates. Nothing about the phone or its apps is sent.';
+
+  @override
+  String get historyTitle => 'Over time';
+
+  @override
+  String get historyEmpty =>
+      'The score is noted each day the app is opened, on this phone only. The line starts from the second day.';
+
+  @override
+  String historyRange(String from, String to, int low, int high) {
+    return '$from to $to: lowest $low, highest $high';
+  }
+
+  @override
+  String get monthTile => 'This month';
+
+  @override
+  String get monthTileSub => 'What was fixed and what is new';
+
+  @override
+  String get monthNone =>
+      'There\'s no earlier day to compare with yet. It shows from the second day the app is opened.';
+
+  @override
+  String monthScore(String date, int then, int now) {
+    return 'Since $date the score went from $then to $now.';
+  }
+
+  @override
+  String monthScoreSame(String date, int now) {
+    return 'Since $date the score stayed at $now.';
+  }
+
+  @override
+  String monthFixed(int count) {
+    return 'Fixed or gone ($count)';
+  }
+
+  @override
+  String get monthFixedNote =>
+      'This includes findings marked as fine and apps that were removed.';
+
+  @override
+  String monthAdded(int count) {
+    return 'New ($count)';
+  }
+
+  @override
+  String get monthNothingChanged => 'No finding came or went.';
+
+  @override
+  String monthChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes noticed in the apps',
+      one: 'One change noticed in the apps',
+      zero: 'No changes noticed in the apps',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthPhoneOnly =>
+      'Kept on this phone only, in the tracker scan\'s file. It is never put in the account.';
+
+  @override
+  String get checkupSetting => 'Monthly check-up reminder';
+
+  @override
+  String get checkupSettingSub =>
+      'A notification once a month, from the daily check. It says only that it\'s time.';
+
+  @override
+  String get checkupNeedsDaily => 'Needs the daily check, under What changed.';
+
+  @override
+  String get checkupTitle => 'Monthly privacy check-up';
+
+  @override
+  String get checkupText =>
+      'A few minutes: what changed this month, and what to fix next.';
+
+  @override
+  String widgetChecked(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Checked $dateString';
+  }
+
+  @override
+  String get widgetHint =>
+      'A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen\'s widget list.';
+
+  @override
+  String get altTitle => 'Friendlier apps';
+
+  @override
+  String get altToolSub =>
+      'Other apps for the same jobs that send less about you';
+
+  @override
+  String get altIntro =>
+      'Apps that do the same job as ones on this phone and send less about you. The list is inside the app and is matched on the phone: nothing is looked up or sent. Tapping one opens its website.';
+
+  @override
+  String get altNone =>
+      'None of the apps this list knows are on this phone, or their alternatives are already here.';
+
+  @override
+  String altFor(String app) {
+    return 'Instead of $app';
+  }
+
+  @override
+  String get appAltTitle => 'Friendlier alternatives';
+
+  @override
+  String get altZt => 'Sealed on the phone before it syncs';
+
+  @override
+  String get altOpenSource => 'Open source';
+
+  @override
+  String get altNoAccount => 'No account needed';
+
+  @override
+  String get altNoAds => 'No ads';
+
+  @override
+  String get altEndToEnd => 'End-to-end encrypted';
+
+  @override
+  String get altOffline => 'Works without internet';
+
+  @override
+  String get deepTile => 'Camera, mic and location';
+
+  @override
+  String get deepTileSetup =>
+      'Which app used them and when: a one-time step on a computer';
+
+  @override
+  String deepTileSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count apps used them in the last 7 days',
+      one: '1 app used them in the last 7 days',
+      zero: 'No app used them in the last 7 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deepTitle => 'Camera, microphone and location';
+
+  @override
+  String get deepIntro =>
+      'Android\'s own record of the last time each app used these, on screen or in the background. Read on this phone and never sent.';
+
+  @override
+  String get deepCamera => 'Camera';
+
+  @override
+  String get deepMicrophone => 'Microphone';
+
+  @override
+  String get deepLocation => 'Location';
+
+  @override
+  String get deepContacts => 'Contacts';
+
+  @override
+  String get deepNoneOfKind => 'No app used this.';
+
+  @override
+  String get deepNow => 'In use now';
+
+  @override
+  String deepLast(String time) {
+    return 'Last used $time';
+  }
+
+  @override
+  String deepRefused(String time) {
+    return 'Android refused it $time';
+  }
+
+  @override
+  String get deepWhy =>
+      'Android keeps a record of which app last used the camera, microphone, location or contacts, and when. It lets an app read that record only after a one-time step on a computer.';
+
+  @override
+  String get deepStepsTitle => 'The step on a computer';
+
+  @override
+  String get deepStep1 =>
+      'Install Android\'s platform tools (adb) on the computer.';
+
+  @override
+  String get deepStep2 =>
+      'On the phone, switch on USB debugging under Developer options, and connect it to the computer with a cable.';
+
+  @override
+  String get deepStep3 => 'On the computer, run this once:';
+
+  @override
+  String get deepStep4 =>
+      'Switch USB debugging off again. The step stays until the app is removed.';
+
+  @override
+  String get deepCopy => 'Copy';
+
+  @override
+  String get deepCopied => 'Copied.';
+
+  @override
+  String get deepCheck => 'Check again';
+
+  @override
+  String get deepGrantedNoRecord =>
+      'The step was done, but Android gave no record on this phone.';
+
+  @override
+  String get deepNoComputerTitle => 'Without a computer';
+
+  @override
+  String get deepNoComputer =>
+      'Android\'s own Privacy dashboard, under Privacy in Settings, shows the last 24 hours.';
+
+  @override
+  String get deepOpenPrivacy => 'Open privacy settings';
+
+  @override
+  String get closeTitle => 'Old accounts';
+
+  @override
+  String get closeToolSub =>
+      'Close an account, or ask a service for a copy of your data or to delete it';
+
+  @override
+  String get closeIntro =>
+      'Where and how to close an account, from JustDeleteMe\'s list inside the app, and letters that ask a service for your data or to delete it. Searched on the phone; nothing is looked up.';
+
+  @override
+  String get closeSearch => 'Search for a service';
+
+  @override
+  String get closeWatched => 'From Breach watch';
+
+  @override
+  String get closeWatchedNone => 'Services added in Breach watch show here.';
+
+  @override
+  String get closeNotListed => 'Not in the list';
+
+  @override
+  String get closeNoResults => 'No service by that name in the list.';
+
+  @override
+  String closeWriteTo(String service) {
+    return 'Write a letter to $service';
+  }
+
+  @override
+  String get closeCredit => 'Account list: JustDeleteMe, MIT licence.';
+
+  @override
+  String get closeEasy => 'Easy: a simple way to close it';
+
+  @override
+  String get closeMedium => 'Medium: some extra steps';
+
+  @override
+  String get closeHard => 'Hard: has to be asked for, often by email or phone';
+
+  @override
+  String get closeLimited => 'Limited: only some of it can be deleted';
+
+  @override
+  String get closeImpossible => 'Cannot be closed, says the list';
+
+  @override
+  String get closeUnknown => 'Not known how hard';
+
+  @override
+  String get closeNotes => 'How, from the list';
+
+  @override
+  String get closeNotesEnglish => 'The list\'s notes are in English.';
+
+  @override
+  String get closeOpenPage => 'Open the page for closing it';
+
+  @override
+  String get closeLetter => 'Write a letter';
+
+  @override
+  String letterTitle(String service) {
+    return 'Letter to $service';
+  }
+
+  @override
+  String get letterKindCopy => 'A copy of my data';
+
+  @override
+  String get letterKindDelete => 'Delete my account and data';
+
+  @override
+  String get letterLawGdpr => 'GDPR (Europe)';
+
+  @override
+  String get letterLawIsrael => 'Israeli law';
+
+  @override
+  String get letterLawNone => 'No law';
+
+  @override
+  String get letterLanguage => 'Letter in';
+
+  @override
+  String get letterEnglish => 'English';
+
+  @override
+  String get letterHebrew => 'Hebrew';
+
+  @override
+  String get letterName => 'Full name';
+
+  @override
+  String get letterAccount => 'Email or user name of that account';
+
+  @override
+  String get letterGdprNote =>
+      'The GDPR covers services in Europe and any service that offers itself to people there. It gives one month to answer, which a service may stretch by two more months for a hard request.';
+
+  @override
+  String get letterIsraelNote =>
+      'Israel\'s Protection of Privacy Law gives a right to inspect the information a database holds about you, and to have it taken out of direct mailing databases. Keep the date the letter was sent.';
+
+  @override
+  String get letterNotAdvice =>
+      'A starting point, not legal advice. The letter is written on the phone; nothing is sent until you send it.';
+
+  @override
+  String get letterCopy => 'Copy';
+
+  @override
+  String get letterCopied => 'Letter copied.';
+
+  @override
+  String get letterShare => 'Share';
+
+  @override
+  String letterEmail(String address) {
+    return 'Email $address';
+  }
+
+  @override
+  String get accountAppsTitle => 'ZT apps on this phone';
+
+  @override
+  String get accountAppsIntro =>
+      'How each ZT app locks on this phone. An app tells only this, and only to apps signed with the same key.';
+
+  @override
+  String get accountAppsNone => 'No other ZT apps on this phone.';
+
+  @override
+  String get protectLocksNow => 'Locks as soon as it leaves the screen';
+
+  @override
+  String protectLocksAfter(int minutes) {
+    return 'Locks after $minutes min';
+  }
+
+  @override
+  String get protectNeverLocks => 'Never locks on its own';
+
+  @override
+  String get protectStaysUnlocked => 'Stays unlocked even after closing';
+
+  @override
+  String get protectBiometric => 'Fingerprint unlock on';
+
+  @override
+  String get protectScreenshots => 'Screenshots allowed';
+
+  @override
+  String get protectLocal => 'Used without an account';
+
+  @override
+  String get protectNotOpened => 'Open it once to see how it locks';
+
+  @override
+  String get protectUpdate => 'Update it to see how it locks';
+
+  @override
+  String get protectOtherKey =>
+      'A test build signed with another key, so it does not tell';
+
+  @override
+  String get protectNoAnswer => 'It did not answer';
+
+  @override
+  String get protectWeakHint =>
+      'To lock it sooner or hide it from screenshots: open it, then Settings.';
+
+  @override
+  String get fixLaterButton => 'Fix later in ZT Tasks';
+
+  @override
+  String get fixLaterHint =>
+      'ZT Tasks opens with this filled in, due in a week. Nothing is saved until Save there.';
+
+  @override
+  String get fixLaterNotes =>
+      'From ZT Privacy: open this finding there to go straight to the setting.';
+
+  @override
+  String get tasksNotOpened => 'ZT Tasks didn\'t open.';
+
+  @override
+  String get letterRemindButton => 'Remind me in ZT Tasks';
+
+  @override
+  String get letterRemindHintGdpr =>
+      'For after sending: a task to check for the answer, due one month from today.';
+
+  @override
+  String get letterRemindHintOther =>
+      'For after sending: a task to check for the answer, due in 30 days.';
+
+  @override
+  String letterReminderTitle(String service) {
+    return 'Check $service\'s answer';
+  }
+
+  @override
+  String letterReminderNotesCopy(String service) {
+    return 'A request for a copy of my data was sent to $service. If no answer has come, write again.';
+  }
+
+  @override
+  String letterReminderNotesDelete(String service) {
+    return 'A request to delete my data was sent to $service. If it hasn\'t been done, write again.';
   }
 }

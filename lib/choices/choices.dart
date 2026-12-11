@@ -36,8 +36,12 @@ class Choices {
   /// [Finding.id]s.
   final Set<String> accepted;
 
-  /// Names of [CheckId]s ticked off by hand.
+  /// Names of [CheckId]s ticked off by hand, and [recoveryKeyKept].
   final Set<String> checked;
+
+  /// The ZT account's recovery key is kept somewhere safe, as ticked on
+  /// the account page.
+  static const recoveryKeyKept = 'account.recoveryKey';
 
   Map<String, Object?> toJson() => {
     'accepted': accepted.toList()..sort(),
@@ -156,9 +160,15 @@ class ChoicesController {
   });
 
   /// Ticks a check the phone cannot read.
-  Future<void> setChecked(CheckId id, bool checked) => _change((now) {
+  Future<void> setChecked(CheckId id, bool checked) => _tick(id.name, checked);
+
+  /// "My recovery key is kept somewhere safe" and back.
+  Future<void> setRecoveryKeyKept(bool kept) =>
+      _tick(Choices.recoveryKeyKept, kept);
+
+  Future<void> _tick(String name, bool checked) => _change((now) {
     final next = {...now.checked};
-    checked ? next.add(id.name) : next.remove(id.name);
+    checked ? next.add(name) : next.remove(name);
     return now.copyWith(checked: next);
   });
 }

@@ -6,22 +6,34 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
+import 'package:zerotrust_privacy/accounts/account_list.dart';
+import 'package:zerotrust_privacy/account/account_source.dart';
+import 'package:zerotrust_privacy/account/app_protection.dart';
+import 'package:zerotrust_privacy/apk/apk_source.dart';
 import 'package:zerotrust_privacy/app/privacy_config.dart';
 import 'package:zerotrust_privacy/breaches/breach.dart';
 import 'package:zerotrust_privacy/breaches/breach_providers.dart';
 import 'package:zerotrust_privacy/breaches/breach_store.dart';
 import 'package:zerotrust_privacy/breaches/watched_service.dart';
 import 'package:zerotrust_privacy/choices/choices.dart';
+import 'package:zerotrust_privacy/daily/daily_check.dart';
 import 'package:zerotrust_privacy/l10n/l10n.dart';
 import 'package:zerotrust_privacy/phone/phone_providers.dart';
 import 'package:zerotrust_privacy/phone/system_screens.dart';
+import 'package:zerotrust_privacy/tasks/tasks_handoff.dart';
+import 'package:zerotrust_privacy/widget/privacy_summary.dart';
 import 'package:zerotrust_privacy/probe/device_probe.dart';
 import 'package:zerotrust_privacy/scan/tracker_scan.dart';
+import 'package:zerotrust_privacy/tools/tools_source.dart';
 import 'package:zerotrust_privacy/trackers/tracker_providers.dart';
 import 'package:zerotrust_privacy/ui/widgets.dart';
+import 'package:zerotrust_privacy/widget/score_widget.dart';
 
+import 'fake_account.dart';
+import 'fake_apk.dart';
 import 'fake_breaches.dart';
 import 'fake_phone.dart';
+import 'fake_tools.dart';
 
 /// Logical sizes: a Pixel 10 Pro, and the smallest phone still in use.
 const pixel = Size(412, 915);
@@ -191,6 +203,40 @@ class World {
   final breachStore = MemoryBreachStore();
   final watch = MemoryWatch();
 
+  /// Stands in for the vault's "keep the app unlocked while a system screen
+  /// shows". None unless a test sets one.
+  Hold? hold;
+
+  /// APK files picked or shared, and what Android says about them.
+  final apks = FakeApkSource();
+
+  /// Photo check, link cleaner and DNS test on the Android side.
+  final tools = FakeToolsSource();
+
+  /// The account server's answers for the ZT account page.
+  final account = FakeAccountSource();
+
+  /// The daily check's Android side, and the keystore it keeps its choice
+  /// and the phone's key in.
+  final daily = FakeDailyHost();
+  final preferences = InMemoryPreferencesStore();
+
+  /// The home screen widget.
+  final widget = FakeScoreWidgetHost();
+
+  /// The score and open count other ZT apps on the phone can read.
+  final summary = FakePrivacySummaryHost();
+  final suite = FakeSuiteStatus();
+
+  /// Tasks handed to ZT Tasks.
+  final tasks = FakeTasksHandoff();
+
+  /// The account signed in.
+  String? userId = 'user-1';
+
+  /// Used without an account: the vault on this device is open.
+  bool local = false;
+
   /// The time Breach watch goes by.
   DateTime now = DateTime(2026, 11, 28, 12);
 
@@ -225,12 +271,27 @@ class World {
     breachParserProvider.overrideWithValue((body) async => parseBreaches(body)),
     breachClockProvider.overrideWithValue(() => now),
     watchRepositoryProvider.overrideWithValue(watch),
+    apkSourceProvider.overrideWithValue(apks),
+    toolsSourceProvider.overrideWithValue(tools),
+    accountSourceProvider.overrideWithValue(account),
+    dailyHostProvider.overrideWithValue(daily),
+    scoreWidgetHostProvider.overrideWithValue(widget),
+    privacySummaryHostProvider.overrideWithValue(summary),
+    suiteStatusSourceProvider.overrideWithValue(suite),
+    tasksHandoffProvider.overrideWithValue(tasks),
+    tasksClockProvider.overrideWithValue(() => now),
+    accountListProvider.overrideWith((ref) async => someAccounts),
+    privacyPreferencesProvider.overrideWithValue(preferences),
+    currentUserIdProvider.overrideWithValue(userId),
+    ztLocalVaultOpenProvider.overrideWithValue(local),
     linkOpenerProvider.overrideWithValue((url) async {
       links.add(url);
       return true;
     }),
     // No vault in a test: nothing to keep open while Settings is in front.
-    systemScreensProvider.overrideWith((ref) => SystemScreens(probe)),
+    systemScreensProvider.overrideWith(
+      (ref) => SystemScreens(probe, hold: hold, watchLifecycle: false),
+    ),
   ];
 }
 
@@ -288,4 +349,151 @@ void expectButtonsFit(WidgetTester tester, double width, {int atLeast = 1}) {
     expect(rect.width, greaterThan(40), reason: reason);
     expect(rect.height, greaterThanOrEqualTo(40), reason: reason);
   }
+}
+
+/// Stands in for DailyCheck.kt.
+class FakeDailyHost implements DailyHost {
+  bool scheduled = false;
+  bool allowed = true;
+
+  /// What Android answers when asked to let the app notify.
+  bool answer = true;
+  int asked = 0;
+
+  /// The daily check runs; the app's screen holds the file.
+  bool checkRuns = false;
+  bool appHolds = false;
+  bool stop = false;
+  int claims = 0;
+  bool finished = false;
+  final notes = <(String, String, String)>[];
+
+  @override
+  Future<void> schedule() async => scheduled = true;
+
+  @override
+  Future<void> cancel() async => scheduled = false;
+
+  @override
+  Future<bool> notificationsAllowed() async => allowed;
+
+  /// Called when Android is asked.
+  void Function()? onAsk;
+
+  @override
+  Future<bool> askNotifications() async {
+    asked++;
+    onAsk?.call();
+    return allowed = answer;
+  }
+
+  @override
+  Future<bool> claim() async {
+    claims++;
+    if (checkRuns) {
+      stop = true;
+      return false;
+    }
+    return appHolds = true;
+  }
+
+  @override
+  Future<void> release() async => appHolds = false;
+
+  /// Asked for when this says so, if set.
+  bool Function()? stopWhen;
+
+  @override
+  Future<bool> stopAsked() async => stop || (stopWhen?.call() ?? false);
+
+  @override
+  Future<bool> notify({
+    required String channel,
+    required String title,
+    required String text,
+  }) async {
+    notes.add((channel, title, text));
+    return allowed;
+  }
+
+  @override
+  Future<void> finish() async => finished = true;
+}
+
+/// The home screen widget: what it was last told to show.
+class FakeScoreWidgetHost implements ScoreWidgetHost {
+  final shown = <ScoreWidgetView>[];
+  int cleared = 0;
+
+  /// Whether a widget is placed on the home screen.
+  bool placed = true;
+
+  @override
+  Future<bool> show(ScoreWidgetView view) async {
+    shown.add(view);
+    return placed;
+  }
+
+  @override
+  Future<void> clear() async => cleared++;
+}
+
+/// A few services from the account list.
+const someAccounts = AccountList([
+  AccountSite(
+    name: 'Example Shop',
+    page: null,
+    difficulty: CloseDifficulty.hard,
+    notes: 'Write to their support team.',
+    email: 'privacy@shop.example',
+    domains: ['shop.example'],
+  ),
+  AccountSite(
+    name: 'Examplebook',
+    difficulty: CloseDifficulty.easy,
+    notes: 'Settings, then Delete account.',
+    domains: ['examplebook.example'],
+  ),
+]);
+
+/// What each ZT app on the phone answers about its lock; an app not named
+/// is too old to answer.
+class FakeSuiteStatus implements SuiteStatusSource {
+  final answers = <String, AppProtection>{};
+
+  @override
+  Future<AppProtection> read(String package) async =>
+      answers[package] ?? const AppProtection(ProtectionState.noHook);
+}
+
+/// ZT Tasks as the app sees it: what it was handed, and whether it opened.
+class FakeTasksHandoff implements TasksHandoff {
+  final added = <TaskDraft>[];
+  bool opens = true;
+
+  @override
+  Future<bool> add(TaskDraft draft) async {
+    added.add(draft);
+    return opens;
+  }
+}
+
+/// ZT Tasks, installed on the phone.
+InstalledApp ztTasks() =>
+    userApp('dev.sagron.zerotrusttasks', 'ZT Tasks', uid: 10120);
+
+/// What other ZT apps on the phone were told: score and open count.
+class FakePrivacySummaryHost implements PrivacySummaryHost {
+  final published = <({int score, int open, DateTime checkedAt})>[];
+  int cleared = 0;
+
+  @override
+  Future<void> publish({
+    required int score,
+    required int open,
+    required DateTime checkedAt,
+  }) async => published.add((score: score, open: open, checkedAt: checkedAt));
+
+  @override
+  Future<void> clear() async => cleared++;
 }

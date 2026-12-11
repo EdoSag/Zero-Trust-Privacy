@@ -29,8 +29,18 @@
     <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE"/>
     <!-- Whether Private DNS or a VPN is in use. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- The daily check of What changed, when the user switches it on: one
+         notification that says how many changes there are, never which
+         apps. Asked for when the check is switched on. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- WorkManager, which runs the daily check, asks for this one too; the
+         check never runs as a foreground service. -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:node="remove"/>
 
     <application
+        android:allowBackup="false"
         android:supportsRtl="true"
         android:label="ZT Privacy"
         android:name="${applicationName}"
@@ -60,6 +70,30 @@
                  IncomingLinks), not Flutter's router: AppGate has no route
                  for them. -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
+            <!-- "Check an APK": an app file shared from a file manager or a
+                 browser's downloads is read before it is installed. Only
+                 sharing, not opening: the phone's installer stays the app
+                 that opens an APK. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="application/vnd.android.package-archive"/>
+            </intent-filter>
+            <!-- Photo check: a photo shared from the gallery or the camera
+                 is shown with the details it carries (where it was taken,
+                 the phone that took it), and a copy without them is made. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
+            <!-- Link cleaner: a link shared from any app comes back without
+                 its tracking parts. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
             <!-- Password-reset emails: https://zerotrust.bz/auth/privacy/#token_hash=… -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
@@ -68,6 +102,36 @@
                 <data android:scheme="https" android:host="zerotrust.bz" android:pathPrefix="/auth/privacy/"/>
             </intent-filter>
         </activity>
+        <!-- The home screen widget: the score and how many things there are
+             to look at, never which ones. -->
+        <receiver
+            android:name=".ScoreWidget"
+            android:exported="false"
+            android:label="@string/widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/score_widget_info"/>
+        </receiver>
+        <!-- Lends the clean copy of a photo to the app it is shared to,
+             and only the photo check's own folder. -->
+        <!-- The score and how many things are open, for other ZT apps
+             signed with the same key (PrivacySummary.kt). -->
+        <provider
+            android:name=".PrivacySummaryProvider"
+            android:authorities="${applicationId}.summary"
+            android:exported="true"/>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files"/>
+        </provider>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
@@ -83,6 +147,11 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- A data request letter, written to a service's address. -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
         </intent>
         <!-- Opening the privacy policy, terms and support pages. -->
         <intent>

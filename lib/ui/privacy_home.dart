@@ -4,19 +4,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../apk/apk_source.dart';
 import '../breaches/breach_providers.dart';
 import '../choices/choices.dart';
+import '../deep/deep_use.dart';
 import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
 import '../rules/checklist.dart';
 import '../rules/score.dart';
+import '../tools/tools_source.dart';
 import '../trackers/tracker_providers.dart';
+import 'account_page.dart';
+import 'apk_check_page.dart';
 import 'apps_page.dart';
 import 'breach_watch_page.dart';
 import 'changes_page.dart';
 import 'checklist_page.dart';
+import 'deep_mode_page.dart';
 import 'score_page.dart';
 import 'settings_page.dart';
+import 'tools_page.dart';
 import 'trackers_page.dart';
 import 'widgets.dart';
 
@@ -31,18 +38,56 @@ class PrivacyHome extends ConsumerStatefulWidget {
 
 class _PrivacyHomeState extends ConsumerState<PrivacyHome>
     with WidgetsBindingObserver {
+  StreamSubscription<void>? _shares;
+  StreamSubscription<void>? _toolShares;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     // After an unlock the phone may have changed while the app was away.
     Future.microtask(_refresh);
+    // An APK shared to the app: shown once the app is open and unlocked,
+    // whether it came before this screen or while it shows.
+    final apks = ref.read(apkSourceProvider);
+    _shares = apks.shared.listen((_) => _openSharedApk());
+    Future.microtask(_openSharedApk);
+    // The same for a photo (photo check) or a text with a link (link
+    // cleaner).
+    _toolShares = ref
+        .read(toolsSourceProvider)
+        .shared
+        .listen((_) => _openSharedTool());
+    Future.microtask(_openSharedTool);
   }
 
   @override
   void dispose() {
+    unawaited(_shares?.cancel());
+    unawaited(_toolShares?.cancel());
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  Future<void> _openSharedApk() async {
+    if (!mounted) return;
+    final source = ref.read(apkSourceProvider);
+    final ApkCopy? copy;
+    try {
+      copy = await source.takeShared();
+    } on Object {
+      return;
+    }
+    if (copy == null) return;
+    if (!mounted) {
+      if (copy.file case final file?) unawaited(source.delete(file.path));
+      return;
+    }
+    showApkCopy(context, copy);
+  }
+
+  Future<void> _openSharedTool() async {
+    if (mounted) await openSharedTool(context, ref);
   }
 
   /// Back from Settings: what was just changed there shows right away.
@@ -146,6 +191,8 @@ class _Dashboard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Today's score goes into the history kept on the phone.
+    ref.watch(scoreRecorderProvider);
     final l = context.l10n;
     final theme = Theme.of(context);
     final phone = report.phone;
@@ -248,6 +295,18 @@ class _Dashboard extends ConsumerWidget {
           onTap: () => push(const TrackersPage()),
         ),
         _Door(
+          key: const Key('home-deep'),
+          icon: Icons.videocam_outlined,
+          title: l.deepTile,
+          subtitle: switch (ref.watch(deepUseProvider).value) {
+            final deep? when deep.works => l.deepTileSub(
+              deep.appsSince(DateTime.now().subtract(const Duration(days: 7))),
+            ),
+            _ => l.deepTileSetup,
+          },
+          onTap: () => push(const DeepModePage()),
+        ),
+        _Door(
           key: const Key('home-changes'),
           icon: Icons.update,
           title: l.changesTile,
@@ -272,6 +331,29 @@ class _Dashboard extends ConsumerWidget {
               : l.breachTileOpen(breaches.open.length),
           badge: breaches.open.length,
           onTap: () => push(const BreachWatchPage()),
+        ),
+        // Sign-ins and what the server keeps: only with an account.
+        if (!ref.watch(ztLocalVaultOpenProvider))
+        _Door(
+          key: const Key('home-account'),
+          icon: Icons.manage_accounts_outlined,
+          title: l.accountTile,
+          subtitle: l.accountTileSub,
+          onTap: () => push(const AccountPage()),
+        ),
+        _Door(
+          key: const Key('home-apk'),
+          icon: Icons.install_mobile,
+          title: l.apkTile,
+          subtitle: l.apkTileSub,
+          onTap: () => pickAndCheckApk(context, ref),
+        ),
+        _Door(
+          key: const Key('home-tools'),
+          icon: Icons.handyman_outlined,
+          title: l.toolsTile,
+          subtitle: l.toolsTileSub,
+          onTap: () => push(const ToolsPage()),
         ),
         _Door(
           key: const Key('home-checklist'),

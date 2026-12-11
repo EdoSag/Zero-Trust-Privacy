@@ -11,6 +11,7 @@ class PhoneSnapshot {
     this.facts = const {},
     this.accessLists = const {},
     this.specialAccess = const {},
+    this.specialUnknown = const {},
     this.usage,
     this.errors = const {},
   });
@@ -28,6 +29,11 @@ class PhoneSnapshot {
 
   /// For each [SpecialAccess] permission, the apps that really hold it.
   final Map<String, Set<String>> specialAccess;
+
+  /// For each [SpecialAccess] permission, the apps Android gave no clear
+  /// answer about this time. Each of them counts as not holding it in
+  /// [specialAccess], which is only a guess.
+  final Map<String, Set<String>> specialUnknown;
 
   /// Null when usage access could not be read at all.
   final UsageReport? usage;
@@ -122,7 +128,20 @@ class PhoneSnapshot {
 
   bool holdsSpecial(String permission, String package) =>
       specialAccess[permission]?.contains(package) ?? false;
+
+  /// Whether [holdsSpecial] is Android's answer rather than a guess.
+  bool knowsSpecial(String permission, String package) =>
+      !errors.containsKey('accessAnswers') &&
+      specialAccess.containsKey(permission) &&
+      !(specialUnknown[permission]?.contains(package) ?? false);
 }
+
+/// Android's answers about a special access that mean something. Anything
+/// else is the error a single question ran into.
+const _clearModes = {'allowed', 'foreground', 'default', 'ignored', 'errored'};
+
+bool _clearMode(String mode) =>
+    _clearModes.contains(mode) || mode.startsWith('mode ');
 
 /// What Android's direct answer about a special access means, together with
 /// the granted flag from the app list. Checked on a Pixel 10 Pro with
@@ -161,6 +180,7 @@ Future<PhoneSnapshot> readPhone(
     probe.specialAccess,
     const <String, AccessList>{},
   );
+  final unknown = <String, Set<String>>{};
   final special = await part('accessAnswers', () async {
     final held = <String, Set<String>>{};
     for (final access in SpecialAccess.all) {
@@ -180,6 +200,10 @@ Future<PhoneSnapshot> readPhone(
           ))
             asking[i].package,
       };
+      unknown[access.permission] = {
+        for (var i = 0; i < asking.length; i++)
+          if (i >= modes.length || !_clearMode(modes[i])) asking[i].package,
+      };
     }
     return held;
   }, const <String, Set<String>>{});
@@ -193,6 +217,7 @@ Future<PhoneSnapshot> readPhone(
     facts: {for (final fact in facts) fact.id: fact},
     accessLists: lists,
     specialAccess: special,
+    specialUnknown: unknown,
     usage: usage,
     errors: errors,
   );

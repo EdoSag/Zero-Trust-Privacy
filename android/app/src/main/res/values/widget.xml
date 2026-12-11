@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget (ScoreWidget.kt). Once the app has been opened,
+         its words come from the app, in the app's language. -->
+    <string name="widget_title">Privacy score</string>
+    <string name="widget_empty">Open ZT Privacy to see the score</string>
+    <string name="widget_description">The privacy score and how many things there are to look at, never which ones.</string>
+    <color name="widget_background">#FFF8FAFC</color>
+    <color name="widget_text">#FF1E293B</color>
+    <color name="widget_text_soft">#FF64748B</color>
+    <color name="widget_accent">#FF475569</color>
+</resources>

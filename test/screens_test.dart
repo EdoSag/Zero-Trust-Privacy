@@ -24,8 +24,12 @@ const dashboardParts = [
   'home-usage',
   'home-apps',
   'home-trackers',
+  'home-deep',
   'home-changes',
   'home-breaches',
+  'home-account',
+  'home-apk',
+  'home-tools',
   'home-checklist',
 ];
 
@@ -88,7 +92,7 @@ void main() {
           size: smallPhone,
           locale: locale,
           // Narrow and with large text the page is long.
-          height: 4500,
+          height: 6000,
         );
         expect(tester.takeException(), isNull);
         for (final part in dashboardParts) {

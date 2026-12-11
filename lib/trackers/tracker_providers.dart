@@ -6,10 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
+import '../daily/daily_check.dart';
+import '../history/score_history.dart';
 import '../phone/phone_providers.dart';
 import '../phone/phone_snapshot.dart';
 import '../probe/device_probe.dart';
 import '../rules/rules.dart';
+import '../rules/score.dart';
 import '../scan/tracker_list.dart';
 import '../scan/tracker_scan.dart';
 import 'changes.dart';
@@ -29,7 +32,8 @@ final trackerScannerProvider = Provider<TrackerScanner>(
 );
 
 /// Where results are kept on this phone: null while the app is locked.
-/// A new one for every unlock and every account.
+/// A new one for every unlock, every account, and every switch of the
+/// daily check.
 final scanCacheProvider = FutureProvider<ScanCache?>((ref) async {
   final unlocked = ref.watch(
     vaultControllerProvider.select((s) => s is VaultUnlocked ? s.appKey : null),
@@ -39,20 +43,46 @@ final scanCacheProvider = FutureProvider<ScanCache?>((ref) async {
   final appKey = Uint8List.fromList(unlocked);
   SealedFileScanCache? cache;
   var disposed = false;
+  var claimed = false;
+  final host = ref.watch(dailyHostProvider);
   ref.onDispose(() {
     disposed = true;
     cache?.close();
+    if (claimed) unawaited(host.release());
   });
-  final userId = ref.watch(accountServiceProvider).currentUserId;
+  final userId = ref.watch(currentUserIdProvider);
+  final store = ref.watch(privacyPreferencesProvider);
+  final daily = ref.watch(dailyCheckProvider.selectAsync((check) => check.on));
   try {
     if (userId == null) return null;
     final key = await SealedFileScanCache.keyFrom(appKey);
     try {
+      // Not readable: the account's key, as before the daily check.
+      final on = await daily.catchError((Object _) => false);
+      final phoneKey = await DailyCheckStore.keyOf(
+        store,
+      ).catchError((Object _) => null);
       final folder = await getApplicationSupportDirectory();
       await folder.create(recursive: true);
-      final file = SealedFileScanCache.fileIn(folder, userId);
-      await SealedFileScanCache.removeOthers(folder, file);
-      final opened = SealedFileScanCache(file, key);
+      // The daily check may be writing the file: it is asked to stop, and
+      // is given a moment to write what it has.
+      final giveUp = DateTime.now().add(const Duration(seconds: 30));
+      while (!(claimed = await host.claim()) &&
+          DateTime.now().isBefore(giveUp)) {
+        if (disposed) return null;
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+      if (disposed) {
+        key.fillRange(0, key.length, 0);
+        return null;
+      }
+      final opened = await SealedFileScanCache.openFor(
+        folder: folder,
+        userId: userId,
+        accountKey: key,
+        phoneKey: phoneKey,
+        daily: on,
+      );
       if (disposed) {
         opened.close();
         return null;
@@ -83,6 +113,15 @@ final scanActivityProvider = Provider<void Function()>(
 /// The time, for the date on a change. Tests set their own.
 final scanClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
+/// The special accesses whose switching on is told in What changed: the
+/// ones the app names everywhere else.
+const _specialWatched = [
+  allFilesPermission,
+  overlayPermission,
+  installAppsPermission,
+  usageAccessPermission,
+];
+
 /// Where the scan of the phone's apps stands.
 class TrackerScanState {
   const TrackerScanState({
@@ -93,6 +132,7 @@ class TrackerScanState {
     this.starting = false,
     this.changes = const [],
     this.seenAt = 0,
+    this.history = const [],
   });
 
   /// What is known so far. Null until the list and the kept results are
@@ -118,6 +158,9 @@ class TrackerScanState {
 
   /// Changes noticed since the user last opened the list.
   int get unseenChanges => changes.where((c) => c.at > seenAt).length;
+
+  /// The score on each day the app was opened, oldest first.
+  final List<ScorePoint> history;
 }
 
 /// Reads the apps that were not read yet, one at a time in the background,
@@ -173,6 +216,22 @@ class TrackerScans extends Notifier<TrackerScanState> {
 
   /// The user has the list of changes in front of them: none is new now.
   void markChangesSeen() => _run?.markSeen();
+
+  /// Notes today's score in the history kept on the phone.
+  void recordScore(PrivacyReport report) => _run?.recordScore(report);
+
+  /// Done when everything noticed so far is written to the phone.
+  Future<void> saved() async {
+    final run = _run;
+    if (run == null) return;
+    // A write can queue another one while it runs.
+    var last = run._saved;
+    while (true) {
+      await last;
+      if (identical(last, run._saved)) return;
+      last = run._saved;
+    }
+  }
 }
 
 class _ScanRun {
@@ -250,8 +309,27 @@ class _ScanRun {
         scanning: _scan != null,
         changes: List.unmodifiable(memory.changes.reversed),
         seenAt: memory.seenAt,
+        history: List.unmodifiable(memory.history),
       ),
     );
+  }
+
+  void recordScore(PrivacyReport report) {
+    final memory = _memory;
+    if (memory == null || _stopped) return;
+    final next = ScoreHistory.record(memory.history, report, clock());
+    final before = memory.history.isEmpty ? null : memory.history.last;
+    final after = next.last;
+    memory.history = next;
+    // The same score and findings as earlier today: nothing to write.
+    if (before != null &&
+        before.day == after.day &&
+        before.score == after.score &&
+        before.findings?.join(',') == after.findings?.join(',')) {
+      return;
+    }
+    _save();
+    _publish();
   }
 
   void markSeen() {
@@ -295,6 +373,112 @@ class _ScanRun {
         permissions: permissions,
       ),
     );
+  }
+
+  /// Compares the strong access the user's apps hold with the last look,
+  /// and tells what was switched on. Runs before [_lookAtPermissions], so
+  /// that what an app asked for at the last look is still known: a
+  /// permission an update just asked for is told there, not here.
+  ///
+  /// A list Android did not give this time says nothing: what was known
+  /// from it is kept as it was. Access Android never answered about for an
+  /// app is not told when the first answer comes: that is its starting
+  /// point. True when anything was written down.
+  bool _lookAtAccess(PhoneSnapshot phone, ScanMemory memory) {
+    var changed = false;
+    final wasBaselined = memory.heldBaselined;
+    final lists = {
+      for (final list in AccessChange.lists)
+        if (phone.accessLists[list]?.ok ?? false) list: phone.listed(list),
+    };
+    final vpnKnown = phone.facts['secure.always_on_vpn_app']?.ok ?? false;
+    final vpn = phone.fact('secure.always_on_vpn_app');
+    final mine = <String>{};
+    for (final app in phone.userApps) {
+      if (app.package == DeepModeReport.ownPackage) continue;
+      mine.add(app.package);
+      final before = memory.held[app.package];
+      final kept = before?.toSet() ?? const <String>{};
+      bool known(String token) => kept.contains(token);
+      final unanswered = <String>{
+        for (final list in AccessChange.lists)
+          if (!lists.containsKey(list)) list,
+        if (!vpnKnown) AccessChange.alwaysOnVpn,
+        for (final permission in _specialWatched)
+          if (!phone.knowsSpecial(permission, app.package)) permission,
+      };
+      final wasUnread = memory.unread[app.package]?.toSet() ?? const {};
+      final now = <String>[
+        for (final list in AccessChange.lists)
+          if (lists[list]?.contains(app.package) ?? known(list)) list,
+        if (vpnKnown ? vpn == app.package : known(AccessChange.alwaysOnVpn))
+          AccessChange.alwaysOnVpn,
+        for (final permission in _specialWatched)
+          if (phone.knowsSpecial(permission, app.package)
+              ? phone.holdsSpecial(permission, app.package)
+              : known(permission))
+            permission,
+        for (final permission in sensitivePermissions)
+          if (app.holds(permission) ||
+              (known(permission) && app.requests(permission)))
+            permission,
+      ];
+      if (before == null) {
+        // Installed since the last look (unless this is the first look of
+        // all): what it was given at once is told, all but the permissions
+        // every new app asks for while it is set up.
+        if (wasBaselined) {
+          final given = [
+            for (final token in now)
+              if (!token.contains('.') || _specialWatched.contains(token))
+                token,
+          ];
+          if (given.isNotEmpty) {
+            _note(ChangeKind.accessTurnedOn, app, permissions: given);
+          }
+        }
+      } else {
+        final askedBefore = memory.asked[app.package]?.toSet() ?? const {};
+        final added = [
+          for (final token in now)
+            if (!kept.contains(token) &&
+                !wasUnread.contains(token) &&
+                (!token.contains('.') || askedBefore.contains(token)))
+              token,
+        ];
+        if (added.isNotEmpty) {
+          _note(ChangeKind.accessTurnedOn, app, permissions: added);
+        }
+      }
+      // A new app starts with all it got no answer about; a known one
+      // keeps those still waiting for their first answer.
+      final unread = before == null
+          ? unanswered
+          : wasUnread.intersection(unanswered);
+      if (unread.length != wasUnread.length) {
+        if (unread.isEmpty) {
+          memory.unread.remove(app.package);
+        } else {
+          memory.unread[app.package] = unread.toList();
+        }
+        changed = true;
+      }
+      if (before != null &&
+          now.length == before.length &&
+          now.every(kept.contains)) {
+        continue;
+      }
+      memory.held[app.package] = now;
+      changed = true;
+    }
+    final count = memory.held.length + memory.unread.length;
+    memory.held.removeWhere((package, _) => !mine.contains(package));
+    memory.unread.removeWhere((package, _) => !mine.contains(package));
+    if (!wasBaselined) {
+      memory.heldBaselined = true;
+      changed = true;
+    }
+    return changed || memory.held.length + memory.unread.length != count;
   }
 
   /// Compares what the user's apps ask for with the last look. True when
@@ -350,7 +534,8 @@ class _ScanRun {
     }
 
     final installed = phone.byPackage;
-    var changed = _lookAtPermissions(phone, memory);
+    var changed = _lookAtAccess(phone, memory);
+    changed = _lookAtPermissions(phone, memory) || changed;
     final system = phone.fact('build.display') ?? '';
     if (memory.system != system) {
       // The phone was updated: its own apps were replaced under the same

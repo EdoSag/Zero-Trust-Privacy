@@ -783,7 +783,7 @@
   },
   "changesTileNothingNew": "Nothing new since you last looked",
   "changesTileNone": "Nothing has changed yet",
-  "changesIntro": "Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission. The list is kept on this phone only.",
+  "changesIntro": "Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission, and strong access switched on for an app, such as an accessibility service or a sensitive permission it now holds. The list is kept on this phone only.",
   "changesEmpty": "Nothing has changed since ZT Privacy first looked at this phone.",
   "changesNew": "New",
   "changeNewApp": "{app} was installed. It contains code from: {names}",
@@ -1064,6 +1064,867 @@
   "@passwordFailed": {
     "placeholders": {
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "apkTile": "Check an APK",
+  "apkTileSub": "Before installing an app from outside a store",
+  "apkTitle": "Check an APK",
+  "apkReading": "Reading the file…",
+  "apkScanning": "Looking for tracker code…",
+  "apkNotAnApp": "This file is not an app Android can read. Only single .apk files can be checked, not bundles such as .apks or .xapk.",
+  "apkTooLarge": "This file is too large to be an app.",
+  "apkNoPicker": "This phone has no file picker to open.",
+  "apkUnreadable": "The file could not be read.",
+  "apkVersion": "Version {version}",
+  "@apkVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "apkFile": "File: {name}, {size}",
+  "@apkFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "apkNotesTitle": "What to know",
+  "apkDifferentKey": "Signed with another key than the installed app",
+  "apkDifferentKeyWhy": "Android will not install this file over the installed {app}. It may not come from the same maker. Installing it would mean removing the installed app and its data first.",
+  "@apkDifferentKeyWhy": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "apkKeyUnknown": "The signing keys could not be compared",
+  "apkKeyUnknownWhy": "Android did not give the signing key of the file or of the installed app.",
+  "apkOlder": "Older than the installed version",
+  "apkOlderWhy": "The installed version is {version}. An older version can bring back problems fixed since, and installing it means removing the installed app and its data first.",
+  "@apkOlderWhy": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "apkBuiltFor": "Built for Android {version}",
+  "@apkBuiltFor": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "apkRefusedTargetWhy": "New Android versions refuse to install apps built for Android 6 or older. An app this old also skips years of protections.",
+  "apkAskAccessibility": "Can ask to be an accessibility service",
+  "apkAskNotifications": "Can ask to read notifications",
+  "apkAskDeviceAdmin": "Can ask to be a device admin",
+  "apkAskKeyboard": "Can be used as a keyboard",
+  "apkAskVpn": "Can run as a VPN",
+  "apkWhyKeyboard": "A keyboard sees everything typed with it. Use one only from a maker you trust.",
+  "apkWhyVpn": "A VPN app can see where all of the phone's internet traffic goes. Use one only from a maker you trust.",
+  "apkAccessNote": "Android gives these only once they are switched on by hand in Settings.",
+  "apkTrackers": "{count, plural, =1{Code from 1 tracker} other{Code from {count} trackers}}",
+  "@apkTrackers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "apkTrackersWhy": "Kits from other companies are built into it. The list is below.",
+  "apkNewPermissions": "Asks for more than the installed version",
+  "apkNewPermissionsWhy": "New: {names}",
+  "@apkNewPermissionsWhy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "apkNothingStandsOut": "Nothing stands out. Still, install apps only from makers you trust.",
+  "apkInstalledTitle": "The installed app",
+  "apkNotInstalled": "Not installed on this phone.",
+  "apkInstalledVersion": "Installed: version {version}.",
+  "@apkInstalledVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "apkIsNewer": "This file is a newer version.",
+  "apkIsSame": "This file is the same version.",
+  "apkIsOlder": "This file is an older version.",
+  "apkSameKey": "Signed with the same key as the installed app, so it comes from the same maker.",
+  "apkDifferentKeyShort": "Signed with another key than the installed app.",
+  "apkKeyUnknownShort": "The signing keys could not be compared.",
+  "apkNoNewPermissions": "Asks for no permission the installed version does not.",
+  "apkNewPermissionCount": "{count, plural, =1{Asks for 1 permission the installed version does not.} other{Asks for {count} permissions the installed version does not.}}",
+  "@apkNewPermissionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "apkPermissionsTitle": "Permissions it asks for",
+  "apkNoPermissions": "It asks for no permissions.",
+  "apkNoNamedPermissions": "None of the permissions ZT Privacy points out.",
+  "apkAllPermissions": "{count, plural, =1{1 permission by Android's name} other{All {count} by Android's names}}",
+  "@apkAllPermissions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "apkKeyTitle": "Signing key",
+  "apkKeyWhy": "Some makers publish this fingerprint so that it can be compared before installing.",
+  "apkKeyNotRead": "Android did not give the file's signing key.",
+  "apkKeyCopy": "Copy",
+  "apkKeyCopied": "Fingerprint copied",
+  "apkPhoneOnly": "The file was read on this phone only. Nothing was installed or sent, and the copy is deleted when this page closes.",
+  "apkHowToInstall": "To install it, open the file from where it was saved.",
+  "changeAccessTurnedOn": "Access switched on for {app}: {names}",
+  "@changeAccessTurnedOn": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKeyboard": "keyboard",
+  "accessAlwaysOnVpn": "always-on VPN",
+  "dailyCheckChannel": "Daily check",
+  "dailyCheckTitle": "Check every day",
+  "dailyCheckBody": "Once a day, also while ZT Privacy is locked, your apps are compared with the last time, and a notification says how many changes there are, never which apps. For this, the list is sealed with a key kept on this phone instead of your account's key. It stays on this phone either way.",
+  "dailyCheckNoNotifications": "Notifications are off for ZT Privacy, so the daily check fills in this list without telling.",
+  "dailyCheckAllowNotifications": "Allow notifications",
+  "toolsTile": "Tools",
+  "toolsTileSub": "Photo check, link cleaner, tracker-blocking DNS",
+  "toolsTitle": "Tools",
+  "toolsIntro": "Small tools that work on this phone only. Nothing you check here is sent anywhere.",
+  "photoTitle": "Photo check",
+  "photoToolSub": "See where and with what a photo was taken, and share it without that",
+  "photoTooLarge": "This file is too large to be a photo.",
+  "photoUnreadable": "This file could not be read as a photo.",
+  "photoReading": "Reading the photo…",
+  "photoNothing": "This photo carries no details about where, when or with what it was taken.",
+  "photoTellsPlace": "{count, plural, =1{This photo tells where it was taken} other{This photo tells where it was taken, and {count} details in all}}",
+  "@photoTellsPlace": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoTells": "{count, plural, =1{This photo carries 1 detail} other{This photo carries {count} details}}",
+  "@photoTells": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoClean": "Make a copy without these details",
+  "photoCleanAnyway": "Make a clean copy anyway",
+  "photoCleanFailed": "The copy could not be made. The photo was left as it is.",
+  "photoCleanMade": "Made {name}.",
+  "@photoCleanMade": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCleanVerified": "{name} is ready, and none of these details are in it: the copy was read again to make sure.",
+  "@photoCleanVerified": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCleanLeftover": "The copy still has: {parts}. Share it with care.",
+  "@photoCleanLeftover": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "photoRedrawn": "This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.",
+  "photoTurned": "This photo was stored turned on its side, so the copy is the picture drawn again the right way up as a PNG.",
+  "photoShare": "Share the copy",
+  "photoSave": "Save the copy",
+  "photoSaved": "Saved.",
+  "photoSaveFailed": "The copy could not be saved there.",
+  "photoShareFailed": "The copy could not be shared.",
+  "photoPhoneOnly": "The photo ({size}) and its copy stay on this phone and are deleted when you leave this page. The original photo is not changed.",
+  "@photoPhoneOnly": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "photoKindLocation": "Where",
+  "photoKindTime": "When",
+  "photoKindDevice": "With what",
+  "photoKindIdentity": "Who",
+  "photoKindText": "Words in the photo",
+  "photoKindHidden": "Parts that can hold more",
+  "photoFieldLocation": "Place (latitude, longitude)",
+  "photoFieldAltitude": "Height above the sea",
+  "photoFieldGpsDate": "Date of the location fix",
+  "photoFieldTaken": "Taken",
+  "photoFieldChanged": "Last changed",
+  "photoFieldOffset": "Time zone",
+  "photoFieldMake": "Made by",
+  "photoFieldModel": "Phone or camera",
+  "photoFieldLensMake": "Lens made by",
+  "photoFieldLensModel": "Lens",
+  "photoFieldSoftware": "App or software",
+  "photoFieldOwner": "Camera owner",
+  "photoFieldArtist": "Photographer",
+  "photoFieldCopyright": "Copyright",
+  "photoFieldBodySerial": "Camera serial number",
+  "photoFieldLensSerial": "Lens serial number",
+  "photoFieldUniqueId": "Photo id",
+  "photoFieldDescription": "Caption",
+  "photoFieldComment": "Comment",
+  "photoFieldMakerNote": "Maker data",
+  "photoFieldXmp": "XMP data",
+  "photoFieldFileComment": "File comment",
+  "photoFieldAppended": "Data after the picture",
+  "photoFieldPngText": "Text parts",
+  "photoExplainMakerNote": "Data in the maker's own form. It can hold the serial number, settings and more.",
+  "photoExplainXmp": "Extra details written by apps: edits, ratings, sometimes names and places.",
+  "photoExplainFileComment": "A note written into the file.",
+  "photoExplainAppended": "More stored after the picture: the video of a motion photo, or a second picture. It can carry its own details.",
+  "photoExplainPngText": "Text written into the file by the app that saved it.",
+  "linkTitle": "Link cleaner",
+  "linkToolSub": "Take the tracking parts out of a link before you share it",
+  "linkIntro": "Sites and apps add parts to a link that tell who shared it and where it was clicked. Paste a link here, or share it to ZT Privacy from any app.",
+  "linkInputLabel": "Link",
+  "linkPaste": "Paste",
+  "linkNone": "No web link in this text.",
+  "linkCleaned": "Cleaned",
+  "linkAlreadyClean": "No tracking parts known to ZT Privacy",
+  "linkUnwrapped": "Taken out of a {host} link, which counts the click before sending you on.",
+  "@linkUnwrapped": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "linkRemoved": "{count, plural, =1{1 part taken out:} other{{count} parts taken out:}}",
+  "@linkRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "linkCopy": "Copy",
+  "linkShare": "Share",
+  "linkCopied": "Copied.",
+  "linkPhoneOnly": "The link is cleaned on this phone. It is not opened or looked up, and only parts known to track are taken out, so it still opens the same page.",
+  "dnsTitle": "Block trackers with Private DNS",
+  "dnsToolSub": "A guide and a test, without using the VPN slot",
+  "dnsToolBlocking": "In use: {name}",
+  "@dnsToolBlocking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsToolOwn": "In use: {host}",
+  "@dnsToolOwn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsStateOff": "Private DNS is off: the network you are on can read which sites and services the phone looks up.",
+  "dnsStateAutomatic": "Private DNS is on \"Automatic\": lookups are hidden when the network allows it, and nothing is blocked.",
+  "dnsStateService": "Private DNS uses {name}, which blocks trackers.",
+  "@dnsStateService": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsStateHost": "Private DNS uses {host}. Use the test below to see whether it blocks trackers.",
+  "@dnsStateHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsVpnNote": "A VPN is on. While it runs it may answer lookups itself; the test shows what the phone gets now.",
+  "dnsWhyTitle": "Why",
+  "dnsWhy": "Before an app sends anything to a tracker company, the phone looks up the company's server by name. A DNS service that blocks trackers answers \"no such server\", so the data has nowhere to go. Android has this built in as Private DNS: no app is needed, and the one VPN slot stays free for a real VPN. It blocks by name only, so a site may now and then miss an ad or a link that goes through a tracker; switching Private DNS back takes a moment.",
+  "dnsServicesTitle": "Services that block trackers",
+  "dnsCopy": "Copy the name",
+  "dnsCopied": "Copied {host}.",
+  "@dnsCopied": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "dnsAboutAdguard": "Blocks ads and trackers. Free, no account.",
+  "dnsAboutAdguardFamily": "Also blocks adult sites and turns on safe search.",
+  "dnsAboutDns4eu": "Blocks ads and trackers. Backed by the European Union, free, no account.",
+  "dnsServicesNote": "The service you pick sees the names the phone looks up, as your internet provider does now. ZT Privacy has no tie to these services. Checked 6 December 2026.",
+  "dnsHowTitle": "How to set it",
+  "dnsHow": "1. Copy a name above.\n2. Open Network & internet below, then Private DNS.\n3. Pick \"Private DNS provider hostname\", paste the name and save.\n4. Come back here and run the test.",
+  "dnsOpenSettings": "Open Network & internet",
+  "dnsTestTitle": "Test",
+  "dnsTestIntro": "Asks the phone's DNS for five tracker servers of different companies, and for zerotrust.bz to make sure the phone is online.",
+  "dnsTest": "Test blocking",
+  "dnsTesting": "Testing…",
+  "dnsResultBlocks": "Blocking works: {blocked} of {total} tracker servers were refused.",
+  "@dnsResultBlocks": {
+    "placeholders": {
+      "blocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dnsResultPartly": "Only {blocked} of {total} tracker servers were refused: this DNS blocks a few, not most.",
+  "@dnsResultPartly": {
+    "placeholders": {
+      "blocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dnsResultNone": "Nothing is blocked: every tracker server was found.",
+  "dnsResultOffline": "The phone could not look up anything right now, so blocking cannot be told. Check the connection and try again.",
+  "dnsHostBlocked": "Refused",
+  "dnsHostAnswered": "Found",
+  "dnsHostTimeout": "No answer in time",
+  "dnsTestCache": "Just changed the setting? The phone remembers answers for a short while: wait a minute and test again.",
+  "dnsTestPrivacy": "The test only looks up these names with the phone's own DNS. Nothing is fetched from them, and nothing else is sent.",
+  "accountTile": "ZT account",
+  "accountTileSub": "Where it's signed in, what the server keeps, what is shared",
+  "accountLoadFailed": "The account server could not be reached: {error}",
+  "@accountLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Account: {email}",
+  "@accountEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeletion": "This account is set to be deleted on {date}. It can still be kept, in Settings.",
+  "@accountDeletion": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountAllGood": "Nothing in the account needs a look.",
+  "accountOldSignIns": "{count, plural, =1{One sign-in hasn't been used for 90 days} other{{count} sign-ins haven't been used for 90 days}}",
+  "@accountOldSignIns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountOldSignInsText": "Most likely an old phone or an app that was removed. Ending them does no harm: an app still in use asks to sign in again.",
+  "accountEndOld": "End them",
+  "accountAnswered": "{count, plural, =1{Someone answered an invite and waits to be let in} other{{count} people answered invites and wait to be let in}}",
+  "@accountAnswered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountAnsweredText": "Let them in, or cancel the invite, in the app it came from. Only someone expected should be let in.",
+  "accountRecovery": "Is the recovery key kept somewhere safe?",
+  "accountRecoveryText": "It's the only way back into the account if the password is forgotten. Nobody, not even Zero Trust, can reset the password and keep the data readable.",
+  "accountRecoveryKept": "It's kept somewhere safe",
+  "accountRecoveryNew": "Make a new one in Settings",
+  "accountOpenInvites": "{count, plural, =1{One invite link still works} other{{count} invite links still work}}",
+  "@accountOpenInvites": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountOpenInvitesText": "Anyone who has the link can ask to join until it ends. One that is no longer needed can be cancelled in its app.",
+  "accountSignInsTitle": "Signed in ({count})",
+  "@accountSignInsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSignInsIntro": "Each ZT app signs in on its own, so a phone shows once for every ZT app on it.",
+  "accountSignInUnknown": "A ZT app (an older version)",
+  "accountSignInThis": "This app on this phone",
+  "accountSignInDates": "Since {since}, last used {used}",
+  "@accountSignInDates": {
+    "placeholders": {
+      "since": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSignInAddress": "From {address}",
+  "@accountSignInAddress": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEnd": "End this sign-in",
+  "accountEndTitle": "End this sign-in?",
+  "accountEndText": "That app is signed out within the hour and asks for the password next time. Nothing is deleted.",
+  "accountEndOldTitle": "End the sign-ins not used for 90 days?",
+  "accountEndOthers": "Sign out everywhere else",
+  "accountEndOthersTitle": "Sign out everywhere else?",
+  "accountEndOthersText": "Every other ZT app, on this phone and on others, is signed out within the hour and asks for the password next time. Nothing is deleted.",
+  "accountEndConfirm": "End",
+  "accountEndOthersConfirm": "Sign out",
+  "accountCancel": "Cancel",
+  "accountEnded": "{count, plural, =1{One sign-in ended.} other{{count} sign-ins ended.}}",
+  "@accountEnded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountEndedOthers": "Signed out everywhere else.",
+  "accountEndFailed": "That didn't work: {error}",
+  "@accountEndFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDataTitle": "On the server",
+  "accountDataIntro": "Sealed with the account's key on the phone before it leaves: the server keeps it but can't read it. In all, {size}.",
+  "@accountDataIntro": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDataNone": "Nothing is kept on the server yet.",
+  "accountItems": "{count, plural, =1{One item} other{{count} items}}",
+  "@accountItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountFiles": "{count, plural, =1{one file} other{{count} files}}",
+  "@accountFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountLastChange": "Last change {date}",
+  "@accountLastChange": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSettings": "Download the data, or delete the account, in Settings",
+  "accountShareTitle": "Shared",
+  "accountShareNone": "Nothing is shared.",
+  "accountSpaceAdmin": "{count, plural, =1{Run by this account, nobody else in it yet} other{Run by this account, {count} people in it}}",
+  "@accountSpaceAdmin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSpaceMember": "{count, plural, =1{Only this account in it} other{{count} people in it}}",
+  "@accountSpaceMember": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountInviteOpen": "Invite link, works until {date}",
+  "@accountInviteOpen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountInviteAnswered": "Invite answered, waiting to be let in",
+  "accountLocation": "{count, plural, =1{The last place is shared with one Family circle} other{The last place is shared with {count} Family circles}}",
+  "@accountLocation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountLocationSent": "Last sent {date}",
+  "@accountLocationSent": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPublicTitle": "Links anyone can open",
+  "accountPublicText": "They need no ZT account. They end by themselves, or can be stopped in their app.",
+  "accountTripLinks": "{count, plural, =1{One Family trip link, live until {date}} other{{count} Family trip links, the last live until {date}}}",
+  "@accountTripLinks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountBookingPages": "{count, plural, =1{One Calendar booking page} other{{count} Calendar booking pages}}",
+  "@accountBookingPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountPolls": "{count, plural, =1{One open meeting poll, until {date}} other{{count} open meeting polls, the last until {date}}}",
+  "@accountPolls": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPasswordTitle": "Password",
+  "accountPrivacy": "This page asks the account server only for the account's own records, as counts, sizes and dates. Nothing about the phone or its apps is sent.",
+  "historyTitle": "Over time",
+  "historyEmpty": "The score is noted each day the app is opened, on this phone only. The line starts from the second day.",
+  "historyRange": "{from} to {to}: lowest {low}, highest {high}",
+  "@historyRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "monthTile": "This month",
+  "monthTileSub": "What was fixed and what is new",
+  "monthNone": "There's no earlier day to compare with yet. It shows from the second day the app is opened.",
+  "monthScore": "Since {date} the score went from {then} to {now}.",
+  "@monthScore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "then": {
+        "type": "int"
+      },
+      "now": {
+        "type": "int"
+      }
+    }
+  },
+  "monthScoreSame": "Since {date} the score stayed at {now}.",
+  "@monthScoreSame": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "now": {
+        "type": "int"
+      }
+    }
+  },
+  "monthFixed": "Fixed or gone ({count})",
+  "@monthFixed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthFixedNote": "This includes findings marked as fine and apps that were removed.",
+  "monthAdded": "New ({count})",
+  "@monthAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthNothingChanged": "No finding came or went.",
+  "monthChanges": "{count, plural, =0{No changes noticed in the apps} =1{One change noticed in the apps} other{{count} changes noticed in the apps}}",
+  "@monthChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthPhoneOnly": "Kept on this phone only, in the tracker scan's file. It is never put in the account.",
+  "checkupSetting": "Monthly check-up reminder",
+  "checkupSettingSub": "A notification once a month, from the daily check. It says only that it's time.",
+  "checkupNeedsDaily": "Needs the daily check, under What changed.",
+  "checkupTitle": "Monthly privacy check-up",
+  "checkupText": "A few minutes: what changed this month, and what to fix next.",
+  "widgetChecked": "Checked {date}",
+  "@widgetChecked": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "widgetHint": "A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen's widget list.",
+  "altTitle": "Friendlier apps",
+  "altToolSub": "Other apps for the same jobs that send less about you",
+  "altIntro": "Apps that do the same job as ones on this phone and send less about you. The list is inside the app and is matched on the phone: nothing is looked up or sent. Tapping one opens its website.",
+  "altNone": "None of the apps this list knows are on this phone, or their alternatives are already here.",
+  "altFor": "Instead of {app}",
+  "@altFor": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "appAltTitle": "Friendlier alternatives",
+  "altZt": "Sealed on the phone before it syncs",
+  "altOpenSource": "Open source",
+  "altNoAccount": "No account needed",
+  "altNoAds": "No ads",
+  "altEndToEnd": "End-to-end encrypted",
+  "altOffline": "Works without internet",
+  "deepTile": "Camera, mic and location",
+  "deepTileSetup": "Which app used them and when: a one-time step on a computer",
+  "deepTileSub": "{count, plural, =0{No app used them in the last 7 days} =1{1 app used them in the last 7 days} other{{count} apps used them in the last 7 days}}",
+  "@deepTileSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deepTitle": "Camera, microphone and location",
+  "deepIntro": "Android's own record of the last time each app used these, on screen or in the background. Read on this phone and never sent.",
+  "deepCamera": "Camera",
+  "deepMicrophone": "Microphone",
+  "deepLocation": "Location",
+  "deepContacts": "Contacts",
+  "deepNoneOfKind": "No app used this.",
+  "deepNow": "In use now",
+  "deepLast": "Last used {time}",
+  "@deepLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deepRefused": "Android refused it {time}",
+  "@deepRefused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deepWhy": "Android keeps a record of which app last used the camera, microphone, location or contacts, and when. It lets an app read that record only after a one-time step on a computer.",
+  "deepStepsTitle": "The step on a computer",
+  "deepStep1": "Install Android's platform tools (adb) on the computer.",
+  "deepStep2": "On the phone, switch on USB debugging under Developer options, and connect it to the computer with a cable.",
+  "deepStep3": "On the computer, run this once:",
+  "deepStep4": "Switch USB debugging off again. The step stays until the app is removed.",
+  "deepCopy": "Copy",
+  "deepCopied": "Copied.",
+  "deepCheck": "Check again",
+  "deepGrantedNoRecord": "The step was done, but Android gave no record on this phone.",
+  "deepNoComputerTitle": "Without a computer",
+  "deepNoComputer": "Android's own Privacy dashboard, under Privacy in Settings, shows the last 24 hours.",
+  "deepOpenPrivacy": "Open privacy settings",
+  "closeTitle": "Old accounts",
+  "closeToolSub": "Close an account, or ask a service for a copy of your data or to delete it",
+  "closeIntro": "Where and how to close an account, from JustDeleteMe's list inside the app, and letters that ask a service for your data or to delete it. Searched on the phone; nothing is looked up.",
+  "closeSearch": "Search for a service",
+  "closeWatched": "From Breach watch",
+  "closeWatchedNone": "Services added in Breach watch show here.",
+  "closeNotListed": "Not in the list",
+  "closeNoResults": "No service by that name in the list.",
+  "closeWriteTo": "Write a letter to {service}",
+  "@closeWriteTo": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "closeCredit": "Account list: JustDeleteMe, MIT licence.",
+  "closeEasy": "Easy: a simple way to close it",
+  "closeMedium": "Medium: some extra steps",
+  "closeHard": "Hard: has to be asked for, often by email or phone",
+  "closeLimited": "Limited: only some of it can be deleted",
+  "closeImpossible": "Cannot be closed, says the list",
+  "closeUnknown": "Not known how hard",
+  "closeNotes": "How, from the list",
+  "closeNotesEnglish": "The list's notes are in English.",
+  "closeOpenPage": "Open the page for closing it",
+  "closeLetter": "Write a letter",
+  "letterTitle": "Letter to {service}",
+  "@letterTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "letterKindCopy": "A copy of my data",
+  "letterKindDelete": "Delete my account and data",
+  "letterLawGdpr": "GDPR (Europe)",
+  "letterLawIsrael": "Israeli law",
+  "letterLawNone": "No law",
+  "letterLanguage": "Letter in",
+  "letterEnglish": "English",
+  "letterHebrew": "Hebrew",
+  "letterName": "Full name",
+  "letterAccount": "Email or user name of that account",
+  "letterGdprNote": "The GDPR covers services in Europe and any service that offers itself to people there. It gives one month to answer, which a service may stretch by two more months for a hard request.",
+  "letterIsraelNote": "Israel's Protection of Privacy Law gives a right to inspect the information a database holds about you, and to have it taken out of direct mailing databases. Keep the date the letter was sent.",
+  "letterNotAdvice": "A starting point, not legal advice. The letter is written on the phone; nothing is sent until you send it.",
+  "letterCopy": "Copy",
+  "letterCopied": "Letter copied.",
+  "letterShare": "Share",
+  "letterEmail": "Email {address}",
+  "@letterEmail": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "accountAppsTitle": "ZT apps on this phone",
+  "accountAppsIntro": "How each ZT app locks on this phone. An app tells only this, and only to apps signed with the same key.",
+  "accountAppsNone": "No other ZT apps on this phone.",
+  "protectLocksNow": "Locks as soon as it leaves the screen",
+  "protectLocksAfter": "Locks after {minutes} min",
+  "@protectLocksAfter": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "protectNeverLocks": "Never locks on its own",
+  "protectStaysUnlocked": "Stays unlocked even after closing",
+  "protectBiometric": "Fingerprint unlock on",
+  "protectScreenshots": "Screenshots allowed",
+  "protectLocal": "Used without an account",
+  "protectNotOpened": "Open it once to see how it locks",
+  "protectUpdate": "Update it to see how it locks",
+  "protectOtherKey": "A test build signed with another key, so it does not tell",
+  "protectNoAnswer": "It did not answer",
+  "protectWeakHint": "To lock it sooner or hide it from screenshots: open it, then Settings.",
+  "fixLaterButton": "Fix later in ZT Tasks",
+  "fixLaterHint": "ZT Tasks opens with this filled in, due in a week. Nothing is saved until Save there.",
+  "fixLaterNotes": "From ZT Privacy: open this finding there to go straight to the setting.",
+  "tasksNotOpened": "ZT Tasks didn't open.",
+  "letterRemindButton": "Remind me in ZT Tasks",
+  "letterRemindHintGdpr": "For after sending: a task to check for the answer, due one month from today.",
+  "letterRemindHintOther": "For after sending: a task to check for the answer, due in 30 days.",
+  "letterReminderTitle": "Check {service}'s answer",
+  "@letterReminderTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "letterReminderNotesCopy": "A request for a copy of my data was sent to {service}. If no answer has come, write again.",
+  "@letterReminderNotesCopy": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "letterReminderNotesDelete": "A request to delete my data was sent to {service}. If it hasn't been done, write again.",
+  "@letterReminderNotesDelete": {
+    "placeholders": {
+      "service": {
         "type": "String"
       }
     }

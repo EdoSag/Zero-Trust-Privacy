@@ -48,6 +48,23 @@ The first part of the dashboard is here:
   for a sensitive permission. The first look at a phone is the starting
   point, not a change, and a newer tracker list is never told as a change in
   an app. The dashboard counts what is new since the list was last opened.
+  It also tells when access is switched on for an app with no update at
+  all: a new accessibility service, device admin, notification access,
+  keyboard or always-on VPN, special access such as drawing over other
+  apps, or a sensitive permission newly allowed. A permission Android takes
+  back and gives again (allowed only this time, or while in use) is told
+  once. A list Android does not give at one look changes nothing, and
+  access Android had never answered about starts at its first answer.
+
+- **Daily check** (switch on the What changed page, off until switched on):
+  once a day, also while the app is locked, Android runs the same
+  comparison in the background (WorkManager, `DailyCheck.kt` and
+  `dailyCheck` in `lib/main.dart`) and posts one notification that says how
+  many changes are new, never which apps. To run while locked, the results
+  are then sealed with a key kept in this phone's keystore instead of the
+  account's key; switching the check off moves them back. They stay on the
+  phone either way. While the app is open with its results, the check waits
+  an hour, so the two never write the same file at once.
 
 - **Breach watch**: pick the services you use, and the app says which of
   them were breached, when, what leaked and what to do about it. Each breach
@@ -68,9 +85,108 @@ The first part of the dashboard is here:
   amount. Android says how much, never what or to whom. An app's page
   shows both facts.
 
-Still to come: a daily re-scan in the background with a notification, a
-check of an email address against breaches, and the state of the Zero-Trust
-account.
+- **Check an APK before installing it**: share an APK file to ZT Privacy,
+  or pick one from its dashboard. Without installing it, the app shows who
+  signed it (the key's SHA-256 fingerprint, to compare with the one its
+  maker publishes), the strong access it can ask for (accessibility,
+  notification access, device admin, keyboard, VPN), its permissions and
+  the tracker code in it. When the same app is installed, it also says
+  whether the file comes from the same signing key, whether it is older,
+  and which permissions are new. The file is copied into the app's own
+  folder to be read and deleted when the page closes; nothing is sent.
+
+- **Tools** (a door on the dashboard):
+  - *Photo check*: share a photo to ZT Privacy, or pick one. It shows what
+    the photo carries (where it was taken, when, the phone and lens, names
+    and serial numbers, and parts that can hold more, such as the video of
+    a motion photo) and makes a copy without any of it, to share or save.
+    JPEG, PNG and WebP are cleaned part by part without touching the
+    picture (only which way is up is kept); HEIC and AVIF are drawn again as
+    a JPEG. The copy is read again to make sure nothing is left. The photo
+    and the copy are kept in the app's own folder and deleted when the page
+    closes; the original is not changed.
+  - *Link cleaner*: share a link (or paste one) and the tracking parts come
+    out: `utm_` parts, click ids such as `fbclid` and `gclid`, share ids on
+    YouTube, Spotify, Instagram and others, Amazon's `ref=` path, and
+    Google, Facebook and other redirect wrappers. Only parts known to track
+    are taken out, so the link still opens the same page. The link is never
+    opened or looked up.
+  - *Block trackers with Private DNS*: how Android's Private DNS can block
+    tracker servers without taking the VPN slot, three free services
+    (AdGuard DNS, AdGuard DNS Family, DNS4EU), and a test that looks up five
+    tracker servers and `zerotrust.bz` with the phone's own DNS to show
+    whether blocking works.
+  - *Friendlier apps*: for apps on the phone that a short list inside the
+    app knows (browsers, maps, chats, email, notes, keyboards and others),
+    apps that do the same job and send less about you, ZT apps first, with
+    what each is known for (open source, no account, no ads, end-to-end
+    encrypted, works without internet). Also on each app's page. Matched on
+    the phone; a tap opens the alternative's website.
+  - *Old accounts*: where and how to close an account, from the
+    [JustDeleteMe](https://github.com/jdm-contrib/jdm) list (MIT licence,
+    about 2,700 sites, inside the app, so a search never leaves the phone).
+    Services in Breach watch come first. Each site shows how hard closing
+    is, its notes and a link to its page. For any service, the app writes a
+    request letter: a copy of my data or deletion, under the GDPR or the
+    Israeli Privacy Protection Law, in English or Hebrew. The letter is
+    made on the phone and sent only by the person, by email, share or copy.
+
+- **Camera, mic and location** (deep mode, a door on the dashboard): from
+  Android's own record, the last time each app used the camera,
+  microphone, location or contacts, whether it is using one now, and when
+  Android refused one. Android lets an app read that record only after a
+  one-time step on a computer (`adb shell pm grant
+  dev.sagron.zerotrustprivacy android.permission.GET_APP_OPS_STATS`); the
+  page walks through it and, without a computer, opens Android's privacy
+  settings, whose Privacy dashboard shows the last 24 hours. Each app's
+  page shows its own lines.
+
+- **ZT account** (a door on the dashboard): where the account is signed in
+  (each ZT app signs in on its own; an app that says what it is shows by
+  name, "This app on this phone" is marked), with ending one sign-in,
+  ending the ones not used for 90 days, or signing out everywhere else;
+  how much each app keeps on the server (sealed, so only sizes and dates);
+  the shared spaces the account is in and how many people are in each, its
+  open invite links, Family circles holding its place, and the links
+  anyone can open (Family trip links, Calendar booking pages and polls).
+  Findings on top: a pending deletion, old sign-ins, answered invites
+  waiting to be let in, the recovery key not yet marked as kept, and open
+  invite links. Needs the Core migration `20261206090000_account_overview`.
+  Then the other ZT apps on this phone and how each locks: how soon, never,
+  or staying unlocked after closing, fingerprint unlock, screenshots
+  allowed, without an account. An app answers this only to apps signed with
+  the same key, through Core's status hook (Core after 1.3.0); an older
+  app shows "Update it to see how it locks".
+
+- **ZT Tasks** (when it is on the phone): "Fix later in ZT Tasks" on a
+  finding, and "Remind me in ZT Tasks" on a request letter, open ZT Tasks'
+  editor filled in (a text share sent only to ZT Tasks, with the day as
+  `bz.zerotrust.extra.DUE`; needs ZT Tasks 0.15.0). A finding is due in a
+  week; a letter one month after it is written under the GDPR, 30 days
+  otherwise. Nothing is saved until Save in ZT Tasks, where the task is
+  kept like any other task (encrypted, synced).
+
+- **Score over time** (on the score page): a line of the score, one point a
+  day the app was opened, and a monthly report: the score now and about a
+  month ago, what was fixed and what came up since. A check-up reminder
+  (needs the daily check) sends one notification a month that only says
+  it's time for a look.
+
+- **Home screen widget**: the score and how many things there are to look
+  at, with the day it was checked, in the app's language. Never which
+  ones or which apps. Tapping it opens the app. It is updated when the app
+  is opened; signing out sets it back to "open the app".
+
+- **For other ZT apps on this phone**: the same score and how many things
+  are open (never which, never an app), with when it was worked out, at
+  `content://dev.sagron.zerotrustprivacy.summary/summary` as key/value rows
+  (`score`, `open`, `checked_at` in ms, `summary` = 1). Answered only to
+  apps signed with the same key (`PrivacySummary.kt`); kept on the phone,
+  cleared at sign-out. ZT Quests' privacy quest and ZT Family's circle read
+  it.
+
+Still to come: a check of an email address against breaches, and each ZT
+app's own lock and status on this phone.
 
 ### What leaves the phone
 
@@ -85,8 +201,20 @@ follow the account to its other phones. The part of an item the server can
 read is a random id; the service's name is inside the sealed part.
 
 What the app reads about the phone (the list of apps, their permissions, the
-settings, when apps were used) is read fresh each time the app opens, kept in
+settings, when apps were used, and in deep mode when they used the camera,
+microphone, location or contacts) is read fresh each time the app opens, kept in
 memory only, and never sent anywhere.
+
+When it signs in, the app tells the account server its name, version and
+system (`ZT Privacy/0.19.0 (android)`, nothing about the phone itself), so
+the ZT account page can name it in the list of sign-ins. That page asks the
+server only for the account's own records, as counts, sizes and dates.
+How the other ZT apps lock is asked of them on the phone (`SuiteStatus.kt`),
+read fresh each time and never kept or sent.
+
+The DNS test of the Tools page, only when you press "Test blocking", looks
+up five tracker server names and `zerotrust.bz` with the phone's own DNS
+(the Private DNS service, when one is set). Nothing is fetched from them.
 
 What the tracker scan found is kept between two openings of the app, so that
 hundreds of apps are not read again each time. With it are kept the list of
@@ -96,6 +224,17 @@ is in one file in the app's own folder on the phone, sealed with a key made
 from the account's key, and it is not part of the account: it is never
 synced, not even encrypted. Another account on the same phone starts with an
 empty file.
+
+The score line is kept in the same file: one point a day (the date, the
+score and how many things are open) for up to 400 days, and, for the
+monthly report, which findings were open on the recent days and on the
+first day of each older month. Like the rest of the file it stays on the
+phone.
+
+While a home screen widget is placed, the app keeps the widget's few words
+(the score, how many things to look at, the day) in Android's own storage
+for the app, so the home screen can draw them. They are removed when the
+last widget is removed.
 
 ### Breach watch and Have I Been Pwned
 
@@ -161,7 +300,7 @@ new Android version or another phone gets checked. Six steps on one screen:
 
 | Path | What is there |
 |---|---|
-| `android/app/src/main/kotlin/` | The Android side: `DeviceProbe.kt` reads the phone, `AppOpsReader.kt` is deep mode, `MainActivity.kt` opens system screens. |
+| `android/app/src/main/kotlin/` | The Android side: `DeviceProbe.kt` reads the phone, `AppOpsReader.kt` is deep mode, `MainActivity.kt` opens system screens, `SuiteStatus.kt` asks the other ZT apps how they lock. |
 | `lib/probe/` | The Dart side of the same calls. |
 | `lib/phone/` | One reading of the phone, and the trips to Android's settings and back. |
 | `lib/rules/` | What counts as a finding, the score, and the device checklist. No screens, no Android: plain rules with tests. |
@@ -170,9 +309,18 @@ new Android version or another phone gets checked. Six steps on one screen:
 | `lib/app/` | Sign-in, lock and links, on the shared Zero-Trust core. |
 | `lib/scan/` | Reading an app's code for tracker names: the zip and DEX readers, the tracker list, the background reader. |
 | `lib/breaches/` | Breach watch: the list of breaches and how it is kept up to date, the questions to Have I Been Pwned, the watched services (encrypted in the account), the password check. |
+| `lib/account/` | The ZT account page's records: sign-ins, what the server keeps and shares, and the findings. |
+| `lib/tools/` | Photo check, link cleaner and the DNS test (`PhotoTools.kt` and `DnsTest.kt` on the Android side). |
+| `lib/alternatives/` | The list of friendlier apps and what each is known for. |
+| `lib/accounts/` | Old accounts: the list of where to close them, and the data request letters. |
+| `lib/deep/` | Deep mode: Android's record of camera, microphone, location and contacts use. |
+| `lib/tasks/` | Handing a finding or a letter reminder to ZT Tasks (`TasksHandoff.kt` on the Android side). |
+| `lib/history/` | The score line and the monthly report. |
+| `lib/widget/` | What the home screen widget shows (`ScoreWidget.kt` on the Android side). |
 | `lib/trackers/` | Which apps to read and when, what changed since the last look, and the file both are kept in on the phone. |
 | `lib/report/` | The phone test's reports. |
 | `assets/trackers/`, `tool/` | The tracker list, its licence notice, and the tool that makes it. |
+| `assets/accounts/` | The JustDeleteMe list of where to close accounts and its licence notice (made by `tool/build_account_list.dart`). |
 | `lib/l10n/` | English and Hebrew. |
 
 ## Building

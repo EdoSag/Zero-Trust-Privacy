@@ -5,6 +5,8 @@ import '../rules/checklist.dart';
 import '../rules/finding.dart';
 import '../rules/rules.dart';
 import '../scan/tracker_list.dart';
+import '../tools/photo.dart';
+import '../trackers/changes.dart';
 
 /// A permission the app shows by a plain name.
 class WatchedPermission {
@@ -141,6 +143,25 @@ List<String> permissionNames(AppL10n l, Iterable<String> permissions) {
       if (asked.contains(access.permission)) access.rule.kind(l),
     for (final permission in watchedPermissions)
       if (permission.permissions.any(asked.contains)) permission.name(l),
+  ];
+}
+
+/// What [ChangeKind.accessTurnedOn] lists, by plain names, in the order
+/// the app shows access everywhere else: Android's lists first, then the
+/// special accesses and the permissions.
+List<String> accessNames(AppL10n l, Iterable<String> tokens) {
+  final given = tokens.toSet();
+  return [
+    for (final list in AccessChange.lists)
+      if (given.contains(list))
+        switch (list) {
+          AccessChange.accessibility => l.hiddenAccessibility,
+          AccessChange.deviceAdmin => l.hiddenDeviceAdmin,
+          AccessChange.notificationAccess => l.hiddenNotificationAccess,
+          _ => l.accessKeyboard,
+        },
+    if (given.contains(AccessChange.alwaysOnVpn)) l.accessAlwaysOnVpn,
+    ...permissionNames(l, given),
   ];
 }
 
@@ -438,3 +459,51 @@ String dayText(int millisecondsSinceEpoch) {
   String two(int n) => n.toString().padLeft(2, '0');
   return '${date.year}-${two(date.month)}-${two(date.day)}';
 }
+
+/// The heading over one kind of photo detail.
+String photoKindTitle(AppL10n l, PhotoDetailKind kind) => switch (kind) {
+  PhotoDetailKind.location => l.photoKindLocation,
+  PhotoDetailKind.time => l.photoKindTime,
+  PhotoDetailKind.device => l.photoKindDevice,
+  PhotoDetailKind.identity => l.photoKindIdentity,
+  PhotoDetailKind.text => l.photoKindText,
+  PhotoDetailKind.hidden => l.photoKindHidden,
+};
+
+/// The name of one photo detail.
+String photoFieldTitle(AppL10n l, PhotoField field) => switch (field) {
+  PhotoField.location => l.photoFieldLocation,
+  PhotoField.altitude => l.photoFieldAltitude,
+  PhotoField.gpsDate => l.photoFieldGpsDate,
+  PhotoField.taken => l.photoFieldTaken,
+  PhotoField.changed => l.photoFieldChanged,
+  PhotoField.offset => l.photoFieldOffset,
+  PhotoField.make => l.photoFieldMake,
+  PhotoField.model => l.photoFieldModel,
+  PhotoField.lensMake => l.photoFieldLensMake,
+  PhotoField.lensModel => l.photoFieldLensModel,
+  PhotoField.software => l.photoFieldSoftware,
+  PhotoField.owner => l.photoFieldOwner,
+  PhotoField.artist => l.photoFieldArtist,
+  PhotoField.copyright => l.photoFieldCopyright,
+  PhotoField.bodySerial => l.photoFieldBodySerial,
+  PhotoField.lensSerial => l.photoFieldLensSerial,
+  PhotoField.uniqueId => l.photoFieldUniqueId,
+  PhotoField.description => l.photoFieldDescription,
+  PhotoField.comment => l.photoFieldComment,
+  PhotoField.makerNote => l.photoFieldMakerNote,
+  PhotoField.xmp => l.photoFieldXmp,
+  PhotoField.fileComment => l.photoFieldFileComment,
+  PhotoField.appended => l.photoFieldAppended,
+  PhotoField.pngText => l.photoFieldPngText,
+};
+
+/// What a part whose content is not shown can hold.
+String photoFieldExplain(AppL10n l, PhotoField field) => switch (field) {
+  PhotoField.makerNote => l.photoExplainMakerNote,
+  PhotoField.xmp => l.photoExplainXmp,
+  PhotoField.fileComment => l.photoExplainFileComment,
+  PhotoField.appended => l.photoExplainAppended,
+  PhotoField.pngText => l.photoExplainPngText,
+  _ => '',
+};

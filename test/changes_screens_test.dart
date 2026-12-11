@@ -298,6 +298,51 @@ void main() {
       );
     });
 
+    testWidgets('access switched on is told by plain names', (tester) async {
+      Change given(String package, String label, List<String> what) => Change(
+        at: day(24),
+        kind: ChangeKind.accessTurnedOn,
+        package: package,
+        label: label,
+        permissions: what,
+      );
+      world.scans.kept = keptWith(world, [
+        given('com.notes', 'Notes', const [
+          AccessChange.accessibility,
+          AccessChange.deviceAdmin,
+          AccessChange.notificationAccess,
+        ]),
+        given('com.maps', 'Maps', const [
+          AccessChange.keyboard,
+          AccessChange.alwaysOnVpn,
+          overlayPermission,
+          fineLocation,
+        ]),
+      ]);
+      await show(tester, const ChangesPage(), world);
+      expect(
+        titleOf(tester, 'change-1'),
+        'Access switched on for Notes: accessibility service; device admin; '
+        'notification access',
+      );
+      expect(
+        titleOf(tester, 'change-0'),
+        'Access switched on for Maps: keyboard; always-on VPN; '
+        'Display over other apps; Location, precise',
+      );
+
+      await show(tester, const ChangesPage(), world, locale: hebrew);
+      expect(
+        titleOf(tester, 'change-1'),
+        'הופעלה גישה עבור Notes: שירות נגישות; ניהול המכשיר; גישה להתראות',
+      );
+      expect(
+        titleOf(tester, 'change-0'),
+        startsWith('הופעלה גישה עבור Maps: מקלדת; VPN שפועל תמיד; '),
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('with nothing in it says that nothing changed', (tester) async {
       await show(tester, const ChangesPage(), world);
       expect(
@@ -367,8 +412,10 @@ void main() {
           locale: locale,
         );
         expect(tester.takeException(), isNull);
-        expect(find.byKey(const Key('change-new')), findsNWidgets(4));
         for (var i = 0; i < 4; i++) {
+          // Below the daily check's switch: scrolled to.
+          await tester.scrollUntilVisible(byKey('change-$i'), 200);
+          expect(newMarkIn('change-$i'), findsOneWidget, reason: 'change-$i');
           final row = tester.getRect(byKey('change-$i'));
           final mark = tester.getRect(newMarkIn('change-$i'));
           expect(mark.left, greaterThanOrEqualTo(0), reason: 'change-$i');

@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../phone/phone_providers.dart';
 import '../rules/finding.dart';
 import '../rules/score.dart';
+import '../tasks/tasks_handoff.dart';
 import 'app_page.dart';
 import 'texts.dart';
 import 'widgets.dart';
@@ -105,6 +106,27 @@ class FindingPage extends ConsumerWidget {
             onPressed: () => _setAccepted(context, ref, !accepted),
             child: Text(accepted ? l.unacceptButton : l.acceptButton),
           ),
+          if (ref.watch(tasksInstalledProvider) && !accepted) ...[
+            const SizedBox(height: ZtSpacing.sm),
+            OutlinedButton.icon(
+              key: const Key('finding-later'),
+              onPressed: () => addToTasks(
+                context,
+                ref,
+                fixLaterDraft(l, finding, ref.read(tasksClockProvider)()),
+              ),
+              icon: const Icon(Icons.add_task),
+              label: Text(l.fixLaterButton),
+            ),
+            const SizedBox(height: ZtSpacing.xs),
+            Text(
+              l.fixLaterHint,
+              key: const Key('finding-later-hint'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
           if (package != null) ...[
             const SizedBox(height: ZtSpacing.md),
             ListTile(

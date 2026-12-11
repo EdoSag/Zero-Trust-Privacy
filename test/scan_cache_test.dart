@@ -135,4 +135,64 @@ void main() {
     await cache.save(someMemory());
     expect(await cache.load(), isNull);
   });
+
+  test('the results kept without an account stay when an account '
+      'opens, and move into it', () async {
+    await (await open('local', 7)).save(someMemory());
+    await (await open('user-2', 3)).save(someMemory());
+    final account = await SealedFileScanCache.openFor(
+      folder: folder,
+      userId: 'user-1',
+      accountKey: await SealedFileScanCache.keyFrom(appKey(9)),
+    );
+    account.close();
+    final names = folder.listSync().map((f) => f.uri.pathSegments.last);
+    expect(names, contains('zt_privacy_tracker_scans_local.sealed'));
+    expect(names, isNot(contains('zt_privacy_tracker_scans_user-2.sealed')));
+
+    await SealedFileScanCache.adoptLocal(
+      folder: folder,
+      userId: 'user-1',
+      localAppKey: appKey(7),
+      accountAppKey: appKey(9),
+    );
+    final back = (await (await open('user-1', 9)).load())!;
+    expect(back.apps['com.secret.clinic']!.trackerIds, [49, 312]);
+
+    await SealedFileScanCache.removeLocal(folder);
+    expect(folder.listSync().map((f) => f.uri.pathSegments.last), [
+      'zt_privacy_tracker_scans_user-1.sealed',
+    ]);
+  });
+
+  test('what the account already keeps wins over the results kept '
+      'without one', () async {
+    await (await open('local', 7)).save(someMemory());
+    await (await open('user-1', 9))
+        .save(ScanMemory(listVersion: 'account', system: 'B2'));
+    await SealedFileScanCache.adoptLocal(
+      folder: folder,
+      userId: 'user-1',
+      localAppKey: appKey(7),
+      accountAppKey: appKey(9),
+    );
+    expect((await (await open('user-1', 9)).load())!.listVersion, 'account');
+  });
+
+  test('results sealed with the phone\'s own key move as they are',
+      () async {
+    final phone = SealedFileScanCache.fileIn(folder, 'local', phone: true);
+    phone.writeAsBytesSync([4, 5, 6]);
+    await SealedFileScanCache.adoptLocal(
+      folder: folder,
+      userId: 'user-1',
+      localAppKey: appKey(7),
+      accountAppKey: appKey(9),
+    );
+    expect(
+      SealedFileScanCache.fileIn(folder, 'user-1', phone: true)
+          .readAsBytesSync(),
+      [4, 5, 6],
+    );
+  });
 }

@@ -1900,7 +1900,7 @@ abstract class AppL10n {
   /// No description provided for @changesIntro.
   ///
   /// In en, this message translates to:
-  /// **'Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission. The list is kept on this phone only.'**
+  /// **'Each time you open ZT Privacy it compares your apps with the last time. A new app that contains tracker code is listed here, and so is an update that brought tracker code or started asking for a sensitive permission, and strong access switched on for an app, such as an accessibility service or a sensitive permission it now holds. The list is kept on this phone only.'**
   String get changesIntro;
 
   /// No description provided for @changesEmpty.
@@ -2388,6 +2388,2118 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The check could not be done ({reason}). Check the connection and try again.'**
   String passwordFailed(String reason);
+
+  /// No description provided for @apkTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Check an APK'**
+  String get apkTile;
+
+  /// No description provided for @apkTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Before installing an app from outside a store'**
+  String get apkTileSub;
+
+  /// No description provided for @apkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check an APK'**
+  String get apkTitle;
+
+  /// No description provided for @apkReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the file…'**
+  String get apkReading;
+
+  /// No description provided for @apkScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for tracker code…'**
+  String get apkScanning;
+
+  /// No description provided for @apkNotAnApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not an app Android can read. Only single .apk files can be checked, not bundles such as .apks or .xapk.'**
+  String get apkNotAnApp;
+
+  /// No description provided for @apkTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large to be an app.'**
+  String get apkTooLarge;
+
+  /// No description provided for @apkNoPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no file picker to open.'**
+  String get apkNoPicker;
+
+  /// No description provided for @apkUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read.'**
+  String get apkUnreadable;
+
+  /// No description provided for @apkVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String apkVersion(String version);
+
+  /// No description provided for @apkFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File: {name}, {size}'**
+  String apkFile(String name, String size);
+
+  /// No description provided for @apkNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What to know'**
+  String get apkNotesTitle;
+
+  /// No description provided for @apkDifferentKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed with another key than the installed app'**
+  String get apkDifferentKey;
+
+  /// No description provided for @apkDifferentKeyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Android will not install this file over the installed {app}. It may not come from the same maker. Installing it would mean removing the installed app and its data first.'**
+  String apkDifferentKeyWhy(String app);
+
+  /// No description provided for @apkKeyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The signing keys could not be compared'**
+  String get apkKeyUnknown;
+
+  /// No description provided for @apkKeyUnknownWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Android did not give the signing key of the file or of the installed app.'**
+  String get apkKeyUnknownWhy;
+
+  /// No description provided for @apkOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older than the installed version'**
+  String get apkOlder;
+
+  /// No description provided for @apkOlderWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The installed version is {version}. An older version can bring back problems fixed since, and installing it means removing the installed app and its data first.'**
+  String apkOlderWhy(String version);
+
+  /// No description provided for @apkBuiltFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Built for Android {version}'**
+  String apkBuiltFor(String version);
+
+  /// No description provided for @apkRefusedTargetWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'New Android versions refuse to install apps built for Android 6 or older. An app this old also skips years of protections.'**
+  String get apkRefusedTargetWhy;
+
+  /// No description provided for @apkAskAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Can ask to be an accessibility service'**
+  String get apkAskAccessibility;
+
+  /// No description provided for @apkAskNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Can ask to read notifications'**
+  String get apkAskNotifications;
+
+  /// No description provided for @apkAskDeviceAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Can ask to be a device admin'**
+  String get apkAskDeviceAdmin;
+
+  /// No description provided for @apkAskKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be used as a keyboard'**
+  String get apkAskKeyboard;
+
+  /// No description provided for @apkAskVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'Can run as a VPN'**
+  String get apkAskVpn;
+
+  /// No description provided for @apkWhyKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'A keyboard sees everything typed with it. Use one only from a maker you trust.'**
+  String get apkWhyKeyboard;
+
+  /// No description provided for @apkWhyVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'A VPN app can see where all of the phone\'s internet traffic goes. Use one only from a maker you trust.'**
+  String get apkWhyVpn;
+
+  /// No description provided for @apkAccessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Android gives these only once they are switched on by hand in Settings.'**
+  String get apkAccessNote;
+
+  /// No description provided for @apkTrackers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Code from 1 tracker} other{Code from {count} trackers}}'**
+  String apkTrackers(int count);
+
+  /// No description provided for @apkTrackersWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Kits from other companies are built into it. The list is below.'**
+  String get apkTrackersWhy;
+
+  /// No description provided for @apkNewPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for more than the installed version'**
+  String get apkNewPermissions;
+
+  /// No description provided for @apkNewPermissionsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'New: {names}'**
+  String apkNewPermissionsWhy(String names);
+
+  /// No description provided for @apkNothingStandsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing stands out. Still, install apps only from makers you trust.'**
+  String get apkNothingStandsOut;
+
+  /// No description provided for @apkInstalledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The installed app'**
+  String get apkInstalledTitle;
+
+  /// No description provided for @apkNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not installed on this phone.'**
+  String get apkNotInstalled;
+
+  /// No description provided for @apkInstalledVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed: version {version}.'**
+  String apkInstalledVersion(String version);
+
+  /// No description provided for @apkIsNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is a newer version.'**
+  String get apkIsNewer;
+
+  /// No description provided for @apkIsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is the same version.'**
+  String get apkIsSame;
+
+  /// No description provided for @apkIsOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is an older version.'**
+  String get apkIsOlder;
+
+  /// No description provided for @apkSameKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed with the same key as the installed app, so it comes from the same maker.'**
+  String get apkSameKey;
+
+  /// No description provided for @apkDifferentKeyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed with another key than the installed app.'**
+  String get apkDifferentKeyShort;
+
+  /// No description provided for @apkKeyUnknownShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The signing keys could not be compared.'**
+  String get apkKeyUnknownShort;
+
+  /// No description provided for @apkNoNewPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for no permission the installed version does not.'**
+  String get apkNoNewPermissions;
+
+  /// No description provided for @apkNewPermissionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Asks for 1 permission the installed version does not.} other{Asks for {count} permissions the installed version does not.}}'**
+  String apkNewPermissionCount(int count);
+
+  /// No description provided for @apkPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions it asks for'**
+  String get apkPermissionsTitle;
+
+  /// No description provided for @apkNoPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'It asks for no permissions.'**
+  String get apkNoPermissions;
+
+  /// No description provided for @apkNoNamedPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the permissions ZT Privacy points out.'**
+  String get apkNoNamedPermissions;
+
+  /// No description provided for @apkAllPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 permission by Android\'s name} other{All {count} by Android\'s names}}'**
+  String apkAllPermissions(int count);
+
+  /// No description provided for @apkKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing key'**
+  String get apkKeyTitle;
+
+  /// No description provided for @apkKeyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Some makers publish this fingerprint so that it can be compared before installing.'**
+  String get apkKeyWhy;
+
+  /// No description provided for @apkKeyNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Android did not give the file\'s signing key.'**
+  String get apkKeyNotRead;
+
+  /// No description provided for @apkKeyCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get apkKeyCopy;
+
+  /// No description provided for @apkKeyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint copied'**
+  String get apkKeyCopied;
+
+  /// No description provided for @apkPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was read on this phone only. Nothing was installed or sent, and the copy is deleted when this page closes.'**
+  String get apkPhoneOnly;
+
+  /// No description provided for @apkHowToInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'To install it, open the file from where it was saved.'**
+  String get apkHowToInstall;
+
+  /// No description provided for @changeAccessTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Access switched on for {app}: {names}'**
+  String changeAccessTurnedOn(String app, String names);
+
+  /// No description provided for @accessKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'keyboard'**
+  String get accessKeyboard;
+
+  /// No description provided for @accessAlwaysOnVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'always-on VPN'**
+  String get accessAlwaysOnVpn;
+
+  /// No description provided for @dailyCheckChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check'**
+  String get dailyCheckChannel;
+
+  /// No description provided for @dailyCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check every day'**
+  String get dailyCheckTitle;
+
+  /// No description provided for @dailyCheckBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day, also while ZT Privacy is locked, your apps are compared with the last time, and a notification says how many changes there are, never which apps. For this, the list is sealed with a key kept on this phone instead of your account\'s key. It stays on this phone either way.'**
+  String get dailyCheckBody;
+
+  /// No description provided for @dailyCheckNoNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for ZT Privacy, so the daily check fills in this list without telling.'**
+  String get dailyCheckNoNotifications;
+
+  /// No description provided for @dailyCheckAllowNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get dailyCheckAllowNotifications;
+
+  /// No description provided for @toolsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsTile;
+
+  /// No description provided for @toolsTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo check, link cleaner, tracker-blocking DNS'**
+  String get toolsTileSub;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsTitle;
+
+  /// No description provided for @toolsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Small tools that work on this phone only. Nothing you check here is sent anywhere.'**
+  String get toolsIntro;
+
+  /// No description provided for @photoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo check'**
+  String get photoTitle;
+
+  /// No description provided for @photoToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'See where and with what a photo was taken, and share it without that'**
+  String get photoToolSub;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large to be a photo.'**
+  String get photoTooLarge;
+
+  /// No description provided for @photoUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be read as a photo.'**
+  String get photoUnreadable;
+
+  /// No description provided for @photoReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the photo…'**
+  String get photoReading;
+
+  /// No description provided for @photoNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo carries no details about where, when or with what it was taken.'**
+  String get photoNothing;
+
+  /// No description provided for @photoTellsPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This photo tells where it was taken} other{This photo tells where it was taken, and {count} details in all}}'**
+  String photoTellsPlace(int count);
+
+  /// No description provided for @photoTells.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This photo carries 1 detail} other{This photo carries {count} details}}'**
+  String photoTells(int count);
+
+  /// No description provided for @photoClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a copy without these details'**
+  String get photoClean;
+
+  /// No description provided for @photoCleanAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a clean copy anyway'**
+  String get photoCleanAnyway;
+
+  /// No description provided for @photoCleanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy could not be made. The photo was left as it is.'**
+  String get photoCleanFailed;
+
+  /// No description provided for @photoCleanMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Made {name}.'**
+  String photoCleanMade(String name);
+
+  /// No description provided for @photoCleanVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is ready, and none of these details are in it: the copy was read again to make sure.'**
+  String photoCleanVerified(String name);
+
+  /// No description provided for @photoCleanLeftover.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy still has: {parts}. Share it with care.'**
+  String photoCleanLeftover(String parts);
+
+  /// No description provided for @photoRedrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of photo cannot be cleaned part by part, so the copy is the picture drawn again as a JPEG.'**
+  String get photoRedrawn;
+
+  /// No description provided for @photoTurned.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo was stored turned on its side, so the copy is the picture drawn again the right way up as a PNG.'**
+  String get photoTurned;
+
+  /// No description provided for @photoShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the copy'**
+  String get photoShare;
+
+  /// No description provided for @photoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the copy'**
+  String get photoSave;
+
+  /// No description provided for @photoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get photoSaved;
+
+  /// No description provided for @photoSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy could not be saved there.'**
+  String get photoSaveFailed;
+
+  /// No description provided for @photoShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy could not be shared.'**
+  String get photoShareFailed;
+
+  /// No description provided for @photoPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo ({size}) and its copy stay on this phone and are deleted when you leave this page. The original photo is not changed.'**
+  String photoPhoneOnly(String size);
+
+  /// No description provided for @photoKindLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get photoKindLocation;
+
+  /// No description provided for @photoKindTime.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get photoKindTime;
+
+  /// No description provided for @photoKindDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'With what'**
+  String get photoKindDevice;
+
+  /// No description provided for @photoKindIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get photoKindIdentity;
+
+  /// No description provided for @photoKindText.
+  ///
+  /// In en, this message translates to:
+  /// **'Words in the photo'**
+  String get photoKindText;
+
+  /// No description provided for @photoKindHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts that can hold more'**
+  String get photoKindHidden;
+
+  /// No description provided for @photoFieldLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (latitude, longitude)'**
+  String get photoFieldLocation;
+
+  /// No description provided for @photoFieldAltitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Height above the sea'**
+  String get photoFieldAltitude;
+
+  /// No description provided for @photoFieldGpsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of the location fix'**
+  String get photoFieldGpsDate;
+
+  /// No description provided for @photoFieldTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get photoFieldTaken;
+
+  /// No description provided for @photoFieldChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Last changed'**
+  String get photoFieldChanged;
+
+  /// No description provided for @photoFieldOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get photoFieldOffset;
+
+  /// No description provided for @photoFieldMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by'**
+  String get photoFieldMake;
+
+  /// No description provided for @photoFieldModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone or camera'**
+  String get photoFieldModel;
+
+  /// No description provided for @photoFieldLensMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Lens made by'**
+  String get photoFieldLensMake;
+
+  /// No description provided for @photoFieldLensModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lens'**
+  String get photoFieldLensModel;
+
+  /// No description provided for @photoFieldSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'App or software'**
+  String get photoFieldSoftware;
+
+  /// No description provided for @photoFieldOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera owner'**
+  String get photoFieldOwner;
+
+  /// No description provided for @photoFieldArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Photographer'**
+  String get photoFieldArtist;
+
+  /// No description provided for @photoFieldCopyright.
+  ///
+  /// In en, this message translates to:
+  /// **'Copyright'**
+  String get photoFieldCopyright;
+
+  /// No description provided for @photoFieldBodySerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera serial number'**
+  String get photoFieldBodySerial;
+
+  /// No description provided for @photoFieldLensSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Lens serial number'**
+  String get photoFieldLensSerial;
+
+  /// No description provided for @photoFieldUniqueId.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo id'**
+  String get photoFieldUniqueId;
+
+  /// No description provided for @photoFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Caption'**
+  String get photoFieldDescription;
+
+  /// No description provided for @photoFieldComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get photoFieldComment;
+
+  /// No description provided for @photoFieldMakerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Maker data'**
+  String get photoFieldMakerNote;
+
+  /// No description provided for @photoFieldXmp.
+  ///
+  /// In en, this message translates to:
+  /// **'XMP data'**
+  String get photoFieldXmp;
+
+  /// No description provided for @photoFieldFileComment.
+  ///
+  /// In en, this message translates to:
+  /// **'File comment'**
+  String get photoFieldFileComment;
+
+  /// No description provided for @photoFieldAppended.
+  ///
+  /// In en, this message translates to:
+  /// **'Data after the picture'**
+  String get photoFieldAppended;
+
+  /// No description provided for @photoFieldPngText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text parts'**
+  String get photoFieldPngText;
+
+  /// No description provided for @photoExplainMakerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Data in the maker\'s own form. It can hold the serial number, settings and more.'**
+  String get photoExplainMakerNote;
+
+  /// No description provided for @photoExplainXmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra details written by apps: edits, ratings, sometimes names and places.'**
+  String get photoExplainXmp;
+
+  /// No description provided for @photoExplainFileComment.
+  ///
+  /// In en, this message translates to:
+  /// **'A note written into the file.'**
+  String get photoExplainFileComment;
+
+  /// No description provided for @photoExplainAppended.
+  ///
+  /// In en, this message translates to:
+  /// **'More stored after the picture: the video of a motion photo, or a second picture. It can carry its own details.'**
+  String get photoExplainAppended;
+
+  /// No description provided for @photoExplainPngText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text written into the file by the app that saved it.'**
+  String get photoExplainPngText;
+
+  /// No description provided for @linkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link cleaner'**
+  String get linkTitle;
+
+  /// No description provided for @linkToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tracking parts out of a link before you share it'**
+  String get linkToolSub;
+
+  /// No description provided for @linkIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites and apps add parts to a link that tell who shared it and where it was clicked. Paste a link here, or share it to ZT Privacy from any app.'**
+  String get linkIntro;
+
+  /// No description provided for @linkInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get linkInputLabel;
+
+  /// No description provided for @linkPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get linkPaste;
+
+  /// No description provided for @linkNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No web link in this text.'**
+  String get linkNone;
+
+  /// No description provided for @linkCleaned.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaned'**
+  String get linkCleaned;
+
+  /// No description provided for @linkAlreadyClean.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracking parts known to ZT Privacy'**
+  String get linkAlreadyClean;
+
+  /// No description provided for @linkUnwrapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out of a {host} link, which counts the click before sending you on.'**
+  String linkUnwrapped(String host);
+
+  /// No description provided for @linkRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 part taken out:} other{{count} parts taken out:}}'**
+  String linkRemoved(int count);
+
+  /// No description provided for @linkCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get linkCopy;
+
+  /// No description provided for @linkShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get linkShare;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get linkCopied;
+
+  /// No description provided for @linkPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is cleaned on this phone. It is not opened or looked up, and only parts known to track are taken out, so it still opens the same page.'**
+  String get linkPhoneOnly;
+
+  /// No description provided for @dnsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block trackers with Private DNS'**
+  String get dnsTitle;
+
+  /// No description provided for @dnsToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A guide and a test, without using the VPN slot'**
+  String get dnsToolSub;
+
+  /// No description provided for @dnsToolBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: {name}'**
+  String dnsToolBlocking(String name);
+
+  /// No description provided for @dnsToolOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: {host}'**
+  String dnsToolOwn(String host);
+
+  /// No description provided for @dnsStateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS is off: the network you are on can read which sites and services the phone looks up.'**
+  String get dnsStateOff;
+
+  /// No description provided for @dnsStateAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS is on \"Automatic\": lookups are hidden when the network allows it, and nothing is blocked.'**
+  String get dnsStateAutomatic;
+
+  /// No description provided for @dnsStateService.
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS uses {name}, which blocks trackers.'**
+  String dnsStateService(String name);
+
+  /// No description provided for @dnsStateHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS uses {host}. Use the test below to see whether it blocks trackers.'**
+  String dnsStateHost(String host);
+
+  /// No description provided for @dnsVpnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A VPN is on. While it runs it may answer lookups itself; the test shows what the phone gets now.'**
+  String get dnsVpnNote;
+
+  /// No description provided for @dnsWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why'**
+  String get dnsWhyTitle;
+
+  /// No description provided for @dnsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Before an app sends anything to a tracker company, the phone looks up the company\'s server by name. A DNS service that blocks trackers answers \"no such server\", so the data has nowhere to go. Android has this built in as Private DNS: no app is needed, and the one VPN slot stays free for a real VPN. It blocks by name only, so a site may now and then miss an ad or a link that goes through a tracker; switching Private DNS back takes a moment.'**
+  String get dnsWhy;
+
+  /// No description provided for @dnsServicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services that block trackers'**
+  String get dnsServicesTitle;
+
+  /// No description provided for @dnsCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the name'**
+  String get dnsCopy;
+
+  /// No description provided for @dnsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {host}.'**
+  String dnsCopied(String host);
+
+  /// No description provided for @dnsAboutAdguard.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks ads and trackers. Free, no account.'**
+  String get dnsAboutAdguard;
+
+  /// No description provided for @dnsAboutAdguardFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Also blocks adult sites and turns on safe search.'**
+  String get dnsAboutAdguardFamily;
+
+  /// No description provided for @dnsAboutDns4eu.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocks ads and trackers. Backed by the European Union, free, no account.'**
+  String get dnsAboutDns4eu;
+
+  /// No description provided for @dnsServicesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The service you pick sees the names the phone looks up, as your internet provider does now. ZT Privacy has no tie to these services. Checked 6 December 2026.'**
+  String get dnsServicesNote;
+
+  /// No description provided for @dnsHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to set it'**
+  String get dnsHowTitle;
+
+  /// No description provided for @dnsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Copy a name above.\n2. Open Network & internet below, then Private DNS.\n3. Pick \"Private DNS provider hostname\", paste the name and save.\n4. Come back here and run the test.'**
+  String get dnsHow;
+
+  /// No description provided for @dnsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Network & internet'**
+  String get dnsOpenSettings;
+
+  /// No description provided for @dnsTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get dnsTestTitle;
+
+  /// No description provided for @dnsTestIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks the phone\'s DNS for five tracker servers of different companies, and for zerotrust.bz to make sure the phone is online.'**
+  String get dnsTestIntro;
+
+  /// No description provided for @dnsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test blocking'**
+  String get dnsTest;
+
+  /// No description provided for @dnsTesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get dnsTesting;
+
+  /// No description provided for @dnsResultBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking works: {blocked} of {total} tracker servers were refused.'**
+  String dnsResultBlocks(int blocked, int total);
+
+  /// No description provided for @dnsResultPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {blocked} of {total} tracker servers were refused: this DNS blocks a few, not most.'**
+  String dnsResultPartly(int blocked, int total);
+
+  /// No description provided for @dnsResultNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is blocked: every tracker server was found.'**
+  String get dnsResultNone;
+
+  /// No description provided for @dnsResultOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone could not look up anything right now, so blocking cannot be told. Check the connection and try again.'**
+  String get dnsResultOffline;
+
+  /// No description provided for @dnsHostBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get dnsHostBlocked;
+
+  /// No description provided for @dnsHostAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Found'**
+  String get dnsHostAnswered;
+
+  /// No description provided for @dnsHostTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer in time'**
+  String get dnsHostTimeout;
+
+  /// No description provided for @dnsTestCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Just changed the setting? The phone remembers answers for a short while: wait a minute and test again.'**
+  String get dnsTestCache;
+
+  /// No description provided for @dnsTestPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The test only looks up these names with the phone\'s own DNS. Nothing is fetched from them, and nothing else is sent.'**
+  String get dnsTestPrivacy;
+
+  /// No description provided for @accountTile.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT account'**
+  String get accountTile;
+
+  /// No description provided for @accountTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it\'s signed in, what the server keeps, what is shared'**
+  String get accountTileSub;
+
+  /// No description provided for @accountLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The account server could not be reached: {error}'**
+  String accountLoadFailed(String error);
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {email}'**
+  String accountEmail(String email);
+
+  /// No description provided for @accountDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is set to be deleted on {date}. It can still be kept, in Settings.'**
+  String accountDeletion(String date);
+
+  /// No description provided for @accountAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the account needs a look.'**
+  String get accountAllGood;
+
+  /// No description provided for @accountOldSignIns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One sign-in hasn\'t been used for 90 days} other{{count} sign-ins haven\'t been used for 90 days}}'**
+  String accountOldSignIns(int count);
+
+  /// No description provided for @accountOldSignInsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Most likely an old phone or an app that was removed. Ending them does no harm: an app still in use asks to sign in again.'**
+  String get accountOldSignInsText;
+
+  /// No description provided for @accountEndOld.
+  ///
+  /// In en, this message translates to:
+  /// **'End them'**
+  String get accountEndOld;
+
+  /// No description provided for @accountAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Someone answered an invite and waits to be let in} other{{count} people answered invites and wait to be let in}}'**
+  String accountAnswered(int count);
+
+  /// No description provided for @accountAnsweredText.
+  ///
+  /// In en, this message translates to:
+  /// **'Let them in, or cancel the invite, in the app it came from. Only someone expected should be let in.'**
+  String get accountAnsweredText;
+
+  /// No description provided for @accountRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the recovery key kept somewhere safe?'**
+  String get accountRecovery;
+
+  /// No description provided for @accountRecoveryText.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s the only way back into the account if the password is forgotten. Nobody, not even Zero Trust, can reset the password and keep the data readable.'**
+  String get accountRecoveryText;
+
+  /// No description provided for @accountRecoveryKept.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s kept somewhere safe'**
+  String get accountRecoveryKept;
+
+  /// No description provided for @accountRecoveryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new one in Settings'**
+  String get accountRecoveryNew;
+
+  /// No description provided for @accountOpenInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One invite link still works} other{{count} invite links still work}}'**
+  String accountOpenInvites(int count);
+
+  /// No description provided for @accountOpenInvitesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who has the link can ask to join until it ends. One that is no longer needed can be cancelled in its app.'**
+  String get accountOpenInvitesText;
+
+  /// No description provided for @accountSignInsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in ({count})'**
+  String accountSignInsTitle(int count);
+
+  /// No description provided for @accountSignInsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each ZT app signs in on its own, so a phone shows once for every ZT app on it.'**
+  String get accountSignInsIntro;
+
+  /// No description provided for @accountSignInUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'A ZT app (an older version)'**
+  String get accountSignInUnknown;
+
+  /// No description provided for @accountSignInThis.
+  ///
+  /// In en, this message translates to:
+  /// **'This app on this phone'**
+  String get accountSignInThis;
+
+  /// No description provided for @accountSignInDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {since}, last used {used}'**
+  String accountSignInDates(String since, String used);
+
+  /// No description provided for @accountSignInAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'From {address}'**
+  String accountSignInAddress(String address);
+
+  /// No description provided for @accountEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End this sign-in'**
+  String get accountEnd;
+
+  /// No description provided for @accountEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End this sign-in?'**
+  String get accountEndTitle;
+
+  /// No description provided for @accountEndText.
+  ///
+  /// In en, this message translates to:
+  /// **'That app is signed out within the hour and asks for the password next time. Nothing is deleted.'**
+  String get accountEndText;
+
+  /// No description provided for @accountEndOldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End the sign-ins not used for 90 days?'**
+  String get accountEndOldTitle;
+
+  /// No description provided for @accountEndOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere else'**
+  String get accountEndOthers;
+
+  /// No description provided for @accountEndOthersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere else?'**
+  String get accountEndOthersTitle;
+
+  /// No description provided for @accountEndOthersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other ZT app, on this phone and on others, is signed out within the hour and asks for the password next time. Nothing is deleted.'**
+  String get accountEndOthersText;
+
+  /// No description provided for @accountEndConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get accountEndConfirm;
+
+  /// No description provided for @accountEndOthersConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountEndOthersConfirm;
+
+  /// No description provided for @accountCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get accountCancel;
+
+  /// No description provided for @accountEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One sign-in ended.} other{{count} sign-ins ended.}}'**
+  String accountEnded(int count);
+
+  /// No description provided for @accountEndedOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out everywhere else.'**
+  String get accountEndedOthers;
+
+  /// No description provided for @accountEndFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work: {error}'**
+  String accountEndFailed(String error);
+
+  /// No description provided for @accountDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On the server'**
+  String get accountDataTitle;
+
+  /// No description provided for @accountDataIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed with the account\'s key on the phone before it leaves: the server keeps it but can\'t read it. In all, {size}.'**
+  String accountDataIntro(String size);
+
+  /// No description provided for @accountDataNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is kept on the server yet.'**
+  String get accountDataNone;
+
+  /// No description provided for @accountItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One item} other{{count} items}}'**
+  String accountItems(int count);
+
+  /// No description provided for @accountFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{one file} other{{count} files}}'**
+  String accountFiles(int count);
+
+  /// No description provided for @accountLastChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Last change {date}'**
+  String accountLastChange(String date);
+
+  /// No description provided for @accountSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the data, or delete the account, in Settings'**
+  String get accountSettings;
+
+  /// No description provided for @accountShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get accountShareTitle;
+
+  /// No description provided for @accountShareNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is shared.'**
+  String get accountShareNone;
+
+  /// No description provided for @accountSpaceAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Run by this account, nobody else in it yet} other{Run by this account, {count} people in it}}'**
+  String accountSpaceAdmin(int count);
+
+  /// No description provided for @accountSpaceMember.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Only this account in it} other{{count} people in it}}'**
+  String accountSpaceMember(int count);
+
+  /// No description provided for @accountInviteOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link, works until {date}'**
+  String accountInviteOpen(String date);
+
+  /// No description provided for @accountInviteAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite answered, waiting to be let in'**
+  String get accountInviteAnswered;
+
+  /// No description provided for @accountLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The last place is shared with one Family circle} other{The last place is shared with {count} Family circles}}'**
+  String accountLocation(int count);
+
+  /// No description provided for @accountLocationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sent {date}'**
+  String accountLocationSent(String date);
+
+  /// No description provided for @accountPublicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Links anyone can open'**
+  String get accountPublicTitle;
+
+  /// No description provided for @accountPublicText.
+  ///
+  /// In en, this message translates to:
+  /// **'They need no ZT account. They end by themselves, or can be stopped in their app.'**
+  String get accountPublicText;
+
+  /// No description provided for @accountTripLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One Family trip link, live until {date}} other{{count} Family trip links, the last live until {date}}}'**
+  String accountTripLinks(int count, String date);
+
+  /// No description provided for @accountBookingPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One Calendar booking page} other{{count} Calendar booking pages}}'**
+  String accountBookingPages(int count);
+
+  /// No description provided for @accountPolls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One open meeting poll, until {date}} other{{count} open meeting polls, the last until {date}}}'**
+  String accountPolls(int count, String date);
+
+  /// No description provided for @accountPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get accountPasswordTitle;
+
+  /// No description provided for @accountPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'This page asks the account server only for the account\'s own records, as counts, sizes and dates. Nothing about the phone or its apps is sent.'**
+  String get accountPrivacy;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Over time'**
+  String get historyTitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The score is noted each day the app is opened, on this phone only. The line starts from the second day.'**
+  String get historyEmpty;
+
+  /// No description provided for @historyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}: lowest {low}, highest {high}'**
+  String historyRange(String from, String to, int low, int high);
+
+  /// No description provided for @monthTile.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get monthTile;
+
+  /// No description provided for @monthTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What was fixed and what is new'**
+  String get monthTileSub;
+
+  /// No description provided for @monthNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no earlier day to compare with yet. It shows from the second day the app is opened.'**
+  String get monthNone;
+
+  /// No description provided for @monthScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date} the score went from {then} to {now}.'**
+  String monthScore(String date, int then, int now);
+
+  /// No description provided for @monthScoreSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date} the score stayed at {now}.'**
+  String monthScoreSame(String date, int now);
+
+  /// No description provided for @monthFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed or gone ({count})'**
+  String monthFixed(int count);
+
+  /// No description provided for @monthFixedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This includes findings marked as fine and apps that were removed.'**
+  String get monthFixedNote;
+
+  /// No description provided for @monthAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'New ({count})'**
+  String monthAdded(int count);
+
+  /// No description provided for @monthNothingChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'No finding came or went.'**
+  String get monthNothingChanged;
+
+  /// No description provided for @monthChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No changes noticed in the apps} =1{One change noticed in the apps} other{{count} changes noticed in the apps}}'**
+  String monthChanges(int count);
+
+  /// No description provided for @monthPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this phone only, in the tracker scan\'s file. It is never put in the account.'**
+  String get monthPhoneOnly;
+
+  /// No description provided for @checkupSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly check-up reminder'**
+  String get checkupSetting;
+
+  /// No description provided for @checkupSettingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification once a month, from the daily check. It says only that it\'s time.'**
+  String get checkupSettingSub;
+
+  /// No description provided for @checkupNeedsDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the daily check, under What changed.'**
+  String get checkupNeedsDaily;
+
+  /// No description provided for @checkupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly privacy check-up'**
+  String get checkupTitle;
+
+  /// No description provided for @checkupText.
+  ///
+  /// In en, this message translates to:
+  /// **'A few minutes: what changed this month, and what to fix next.'**
+  String get checkupText;
+
+  /// No description provided for @widgetChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {date}'**
+  String widgetChecked(DateTime date);
+
+  /// No description provided for @widgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A home screen widget can show this score and how many things there are to look at, never which ones. Find it in the home screen\'s widget list.'**
+  String get widgetHint;
+
+  /// No description provided for @altTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendlier apps'**
+  String get altTitle;
+
+  /// No description provided for @altToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps for the same jobs that send less about you'**
+  String get altToolSub;
+
+  /// No description provided for @altIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps that do the same job as ones on this phone and send less about you. The list is inside the app and is matched on the phone: nothing is looked up or sent. Tapping one opens its website.'**
+  String get altIntro;
+
+  /// No description provided for @altNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the apps this list knows are on this phone, or their alternatives are already here.'**
+  String get altNone;
+
+  /// No description provided for @altFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of {app}'**
+  String altFor(String app);
+
+  /// No description provided for @appAltTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendlier alternatives'**
+  String get appAltTitle;
+
+  /// No description provided for @altZt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed on the phone before it syncs'**
+  String get altZt;
+
+  /// No description provided for @altOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source'**
+  String get altOpenSource;
+
+  /// No description provided for @altNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account needed'**
+  String get altNoAccount;
+
+  /// No description provided for @altNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads'**
+  String get altNoAds;
+
+  /// No description provided for @altEndToEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End-to-end encrypted'**
+  String get altEndToEnd;
+
+  /// No description provided for @altOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Works without internet'**
+  String get altOffline;
+
+  /// No description provided for @deepTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera, mic and location'**
+  String get deepTile;
+
+  /// No description provided for @deepTileSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Which app used them and when: a one-time step on a computer'**
+  String get deepTileSetup;
+
+  /// No description provided for @deepTileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No app used them in the last 7 days} =1{1 app used them in the last 7 days} other{{count} apps used them in the last 7 days}}'**
+  String deepTileSub(int count);
+
+  /// No description provided for @deepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera, microphone and location'**
+  String get deepTitle;
+
+  /// No description provided for @deepIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s own record of the last time each app used these, on screen or in the background. Read on this phone and never sent.'**
+  String get deepIntro;
+
+  /// No description provided for @deepCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get deepCamera;
+
+  /// No description provided for @deepMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get deepMicrophone;
+
+  /// No description provided for @deepLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get deepLocation;
+
+  /// No description provided for @deepContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get deepContacts;
+
+  /// No description provided for @deepNoneOfKind.
+  ///
+  /// In en, this message translates to:
+  /// **'No app used this.'**
+  String get deepNoneOfKind;
+
+  /// No description provided for @deepNow.
+  ///
+  /// In en, this message translates to:
+  /// **'In use now'**
+  String get deepNow;
+
+  /// No description provided for @deepLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {time}'**
+  String deepLast(String time);
+
+  /// No description provided for @deepRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Android refused it {time}'**
+  String deepRefused(String time);
+
+  /// No description provided for @deepWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Android keeps a record of which app last used the camera, microphone, location or contacts, and when. It lets an app read that record only after a one-time step on a computer.'**
+  String get deepWhy;
+
+  /// No description provided for @deepStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The step on a computer'**
+  String get deepStepsTitle;
+
+  /// No description provided for @deepStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Android\'s platform tools (adb) on the computer.'**
+  String get deepStep1;
+
+  /// No description provided for @deepStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'On the phone, switch on USB debugging under Developer options, and connect it to the computer with a cable.'**
+  String get deepStep2;
+
+  /// No description provided for @deepStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'On the computer, run this once:'**
+  String get deepStep3;
+
+  /// No description provided for @deepStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch USB debugging off again. The step stays until the app is removed.'**
+  String get deepStep4;
+
+  /// No description provided for @deepCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get deepCopy;
+
+  /// No description provided for @deepCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get deepCopied;
+
+  /// No description provided for @deepCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get deepCheck;
+
+  /// No description provided for @deepGrantedNoRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'The step was done, but Android gave no record on this phone.'**
+  String get deepGrantedNoRecord;
+
+  /// No description provided for @deepNoComputerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a computer'**
+  String get deepNoComputerTitle;
+
+  /// No description provided for @deepNoComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s own Privacy dashboard, under Privacy in Settings, shows the last 24 hours.'**
+  String get deepNoComputer;
+
+  /// No description provided for @deepOpenPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Open privacy settings'**
+  String get deepOpenPrivacy;
+
+  /// No description provided for @closeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Old accounts'**
+  String get closeTitle;
+
+  /// No description provided for @closeToolSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Close an account, or ask a service for a copy of your data or to delete it'**
+  String get closeToolSub;
+
+  /// No description provided for @closeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Where and how to close an account, from JustDeleteMe\'s list inside the app, and letters that ask a service for your data or to delete it. Searched on the phone; nothing is looked up.'**
+  String get closeIntro;
+
+  /// No description provided for @closeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a service'**
+  String get closeSearch;
+
+  /// No description provided for @closeWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'From Breach watch'**
+  String get closeWatched;
+
+  /// No description provided for @closeWatchedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Services added in Breach watch show here.'**
+  String get closeWatchedNone;
+
+  /// No description provided for @closeNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list'**
+  String get closeNotListed;
+
+  /// No description provided for @closeNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No service by that name in the list.'**
+  String get closeNoResults;
+
+  /// No description provided for @closeWriteTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a letter to {service}'**
+  String closeWriteTo(String service);
+
+  /// No description provided for @closeCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Account list: JustDeleteMe, MIT licence.'**
+  String get closeCredit;
+
+  /// No description provided for @closeEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy: a simple way to close it'**
+  String get closeEasy;
+
+  /// No description provided for @closeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium: some extra steps'**
+  String get closeMedium;
+
+  /// No description provided for @closeHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard: has to be asked for, often by email or phone'**
+  String get closeHard;
+
+  /// No description provided for @closeLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited: only some of it can be deleted'**
+  String get closeLimited;
+
+  /// No description provided for @closeImpossible.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be closed, says the list'**
+  String get closeImpossible;
+
+  /// No description provided for @closeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known how hard'**
+  String get closeUnknown;
+
+  /// No description provided for @closeNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'How, from the list'**
+  String get closeNotes;
+
+  /// No description provided for @closeNotesEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'The list\'s notes are in English.'**
+  String get closeNotesEnglish;
+
+  /// No description provided for @closeOpenPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the page for closing it'**
+  String get closeOpenPage;
+
+  /// No description provided for @closeLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a letter'**
+  String get closeLetter;
+
+  /// No description provided for @letterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter to {service}'**
+  String letterTitle(String service);
+
+  /// No description provided for @letterKindCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of my data'**
+  String get letterKindCopy;
+
+  /// No description provided for @letterKindDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account and data'**
+  String get letterKindDelete;
+
+  /// No description provided for @letterLawGdpr.
+  ///
+  /// In en, this message translates to:
+  /// **'GDPR (Europe)'**
+  String get letterLawGdpr;
+
+  /// No description provided for @letterLawIsrael.
+  ///
+  /// In en, this message translates to:
+  /// **'Israeli law'**
+  String get letterLawIsrael;
+
+  /// No description provided for @letterLawNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No law'**
+  String get letterLawNone;
+
+  /// No description provided for @letterLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter in'**
+  String get letterLanguage;
+
+  /// No description provided for @letterEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get letterEnglish;
+
+  /// No description provided for @letterHebrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Hebrew'**
+  String get letterHebrew;
+
+  /// No description provided for @letterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get letterName;
+
+  /// No description provided for @letterAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or user name of that account'**
+  String get letterAccount;
+
+  /// No description provided for @letterGdprNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The GDPR covers services in Europe and any service that offers itself to people there. It gives one month to answer, which a service may stretch by two more months for a hard request.'**
+  String get letterGdprNote;
+
+  /// No description provided for @letterIsraelNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Israel\'s Protection of Privacy Law gives a right to inspect the information a database holds about you, and to have it taken out of direct mailing databases. Keep the date the letter was sent.'**
+  String get letterIsraelNote;
+
+  /// No description provided for @letterNotAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'A starting point, not legal advice. The letter is written on the phone; nothing is sent until you send it.'**
+  String get letterNotAdvice;
+
+  /// No description provided for @letterCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get letterCopy;
+
+  /// No description provided for @letterCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter copied.'**
+  String get letterCopied;
+
+  /// No description provided for @letterShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get letterShare;
+
+  /// No description provided for @letterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email {address}'**
+  String letterEmail(String address);
+
+  /// No description provided for @accountAppsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT apps on this phone'**
+  String get accountAppsTitle;
+
+  /// No description provided for @accountAppsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'How each ZT app locks on this phone. An app tells only this, and only to apps signed with the same key.'**
+  String get accountAppsIntro;
+
+  /// No description provided for @accountAppsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other ZT apps on this phone.'**
+  String get accountAppsNone;
+
+  /// No description provided for @protectLocksNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks as soon as it leaves the screen'**
+  String get protectLocksNow;
+
+  /// No description provided for @protectLocksAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks after {minutes} min'**
+  String protectLocksAfter(int minutes);
+
+  /// No description provided for @protectNeverLocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Never locks on its own'**
+  String get protectNeverLocks;
+
+  /// No description provided for @protectStaysUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays unlocked even after closing'**
+  String get protectStaysUnlocked;
+
+  /// No description provided for @protectBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint unlock on'**
+  String get protectBiometric;
+
+  /// No description provided for @protectScreenshots.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshots allowed'**
+  String get protectScreenshots;
+
+  /// No description provided for @protectLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Used without an account'**
+  String get protectLocal;
+
+  /// No description provided for @protectNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it once to see how it locks'**
+  String get protectNotOpened;
+
+  /// No description provided for @protectUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update it to see how it locks'**
+  String get protectUpdate;
+
+  /// No description provided for @protectOtherKey.
+  ///
+  /// In en, this message translates to:
+  /// **'A test build signed with another key, so it does not tell'**
+  String get protectOtherKey;
+
+  /// No description provided for @protectNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'It did not answer'**
+  String get protectNoAnswer;
+
+  /// No description provided for @protectWeakHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To lock it sooner or hide it from screenshots: open it, then Settings.'**
+  String get protectWeakHint;
+
+  /// No description provided for @fixLaterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix later in ZT Tasks'**
+  String get fixLaterButton;
+
+  /// No description provided for @fixLaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT Tasks opens with this filled in, due in a week. Nothing is saved until Save there.'**
+  String get fixLaterHint;
+
+  /// No description provided for @fixLaterNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'From ZT Privacy: open this finding there to go straight to the setting.'**
+  String get fixLaterNotes;
+
+  /// No description provided for @tasksNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'ZT Tasks didn\'t open.'**
+  String get tasksNotOpened;
+
+  /// No description provided for @letterRemindButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in ZT Tasks'**
+  String get letterRemindButton;
+
+  /// No description provided for @letterRemindHintGdpr.
+  ///
+  /// In en, this message translates to:
+  /// **'For after sending: a task to check for the answer, due one month from today.'**
+  String get letterRemindHintGdpr;
+
+  /// No description provided for @letterRemindHintOther.
+  ///
+  /// In en, this message translates to:
+  /// **'For after sending: a task to check for the answer, due in 30 days.'**
+  String get letterRemindHintOther;
+
+  /// No description provided for @letterReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check {service}\'s answer'**
+  String letterReminderTitle(String service);
+
+  /// No description provided for @letterReminderNotesCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'A request for a copy of my data was sent to {service}. If no answer has come, write again.'**
+  String letterReminderNotesCopy(String service);
+
+  /// No description provided for @letterReminderNotesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'A request to delete my data was sent to {service}. If it hasn\'t been done, write again.'**
+  String letterReminderNotesDelete(String service);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
