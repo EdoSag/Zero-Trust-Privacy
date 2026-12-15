@@ -296,6 +296,17 @@ new Android version or another phone gets checked. Six steps on one screen:
 6. **Send the results.** A summary with counts only, no app names, to share
    or copy. A full report with one line per app can be saved to Downloads.
 
+## Install
+
+Android: get the latest signed APK from this repository's
+[Releases](https://github.com/EdoSag/Zero-Trust-Privacy/releases/latest),
+or from [zerotrust.bz/install](https://zerotrust.bz/install/#privacy),
+which also shows each file's SHA-256, the signing fingerprint and an
+Obtainium link. GitHub Releases are the main way the apps are published.
+
+Every Zero-Trust app is signed with the same key, and Android only installs an
+update signed with it.
+
 ## Layout
 
 | Path | What is there |
@@ -349,4 +360,58 @@ the same list and rules the app uses on other apps
 any. The APK's permissions are checked against a fixed list in the same
 step that builds it.
 
-Work happens on the `Dev` branch. Licensed under the AGPL-3.0.
+## Branches and releases
+
+Work happens on `Dev`: pull requests target `Dev`, never `main`, and get a
+test build. A release is one `Dev` → `main` pull request. What a push to
+`main` builds and publishes is described under Building above.
+
+## Support and security
+
+- Help centre: [zerotrust.bz/help](https://zerotrust.bz/help/). Questions and
+  account deletion: support@zerotrust.bz.
+- Security problems: please report them privately to cyber@zerotrust.bz. What
+  the encryption does and doesn't protect against is on
+  [zerotrust.bz/security](https://zerotrust.bz/security/).
+- [Privacy policy](https://zerotrust.bz/privacy/) and
+  [terms](https://zerotrust.bz/terms/).
+
+## Support the project
+
+The Zero-Trust apps are free and open source, built by one developer. If they're
+useful to you, you can sponsor the work on
+[GitHub Sponsors](https://github.com/sponsors/EdoSag), once or every month.
+Sponsoring is a thank-you, not a purchase: it doesn't unlock features or change
+your account. More on [zerotrust.bz/support](https://zerotrust.bz/support/#sponsor).
+
+## License
+
+Copyright (C) 2026 Edo Sagron (https://zerotrust.bz)
+
+Zero-Trust is open source under the [GNU Affero General Public License v3.0](LICENSE)
+(AGPL-3.0-only), the same licence Signal uses.
+
+- You may use, study, change and share the code, including in your own projects.
+- If you share a changed version, or run it for other people over a network, you must
+  publish your full source code under the same licence.
+- This program comes with no warranty; see the licence for details.
+
+Third-party libraries keep their own licences; the app lists them under
+Settings > Open-source licences.
+
+### Name and logo
+
+The AGPL covers the code, not the brand. "Zero-Trust", "ZT", the app names and icons are
+reserved. If you publish a fork, give it a different name and icon so nobody mistakes it
+for an official Zero-Trust app.
+
+### Servers
+
+The official apps use the Zero-Trust servers. A fork must use its own backend (for
+example its own Supabase project) and must not connect to the official servers.
+
+### Contributing
+
+Pull requests are welcome. By sending one you agree that your contribution is licensed
+under the AGPL-3.0 and that the copyright holder may also license it under other terms,
+including commercially. This keeps the project able to offer paid plans and other licences.
