@@ -178,8 +178,8 @@ jobs:
           #   QUERY_ADVANCED_PROTECTION_MODE, ACCESS_NETWORK_STATE: the checks
           #   DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: AndroidX's own guard
           #   POST_NOTIFICATIONS: the daily check's notification (counts only)
-          #   WAKE_LOCK, RECEIVE_BOOT_COMPLETED: WorkManager, which runs the
-          #   daily check and schedules it again after a restart
+          #   RECEIVE_BOOT_COMPLETED: the daily check (the core's background
+          #   jobs) stays scheduled after a restart
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$AAPT" dump permissions "$APK" | tee permissions.txt
           ALLOWED="android.permission.INTERNET
@@ -191,7 +191,6 @@ jobs:
           android.permission.QUERY_ADVANCED_PROTECTION_MODE
           android.permission.ACCESS_NETWORK_STATE
           android.permission.POST_NOTIFICATIONS
-          android.permission.WAKE_LOCK
           android.permission.RECEIVE_BOOT_COMPLETED
           dev.sagron.zerotrustprivacy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
           EXTRA=$(sed -nE "s/^uses-permission: name='([^']+)'.*/\1/p" permissions.txt \
@@ -206,22 +205,22 @@ jobs:
             echo "APK=$APK"
           } >> "$GITHUB_ENV"
 
-      - name: Check R8 kept what is made by name
-        # ZT Mail 0.9.0 crashed on launch: R8 removed the constructor Room
-        # uses to open WorkManager's database. This app has the same setup
-        # (the daily check), so the build fails if either one goes missing.
+      - name: Check R8 kept what runs the daily check
+        # The daily check runs without a screen: Android starts the app's
+        # Application (which gives the check its channels) and the core's
+        # job service by name. The build fails if either one goes missing.
         run: |
           set -e
           ANALYZER="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
           "$ANALYZER" dex packages --defined-only "$APK" > dex.txt
-          for want in 'androidx.work.impl.WorkDatabase_Impl.*<init>' \
-                      'dev.sagron.zerotrustprivacy.DailyCheckWorker.*<init>'; do
-            if ! grep -Eq "$want" dex.txt; then
+          for want in 'bz.zerotrust.core.ZtJobService' \
+                      'dev.sagron.zerotrustprivacy.PrivacyApplication'; do
+            if ! grep -Fq "$want" dex.txt; then
               echo "::error::Missing from the release APK: $want"
               exit 1
             fi
           done
-          echo "Release APK keeps WorkManager's database and the daily check."
+          echo "Release APK keeps the daily check's job service and setup."
 
       - name: No tracker code in our own app
         # The app that looks for tracker code in other apps must have none

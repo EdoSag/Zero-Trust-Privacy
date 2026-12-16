@@ -5,7 +5,7 @@ import 'package:zero_trust_core/zero_trust_core.dart';
 import '../ui/privacy_home.dart';
 import '../widget/privacy_summary.dart';
 import '../widget/score_widget.dart';
-import 'incoming_links.dart';
+import 'privacy_config.dart';
 
 /// The shared account gate ([ZtAccountGate]) around the dashboard.
 ///
@@ -19,14 +19,19 @@ class AppGate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ZtAccountGate(
-    emailRedirectTo: IncomingLinks.confirmed,
-    passwordResetRedirectTo: IncomingLinks.passwordReset,
-    // Signed out: the home screen widget no longer shows the score, nor do
-    // other ZT apps.
-    onSignedOut: () {
-      ref.read(scoreWidgetProvider).clear();
-      ref.read(privacySummaryProvider).clear();
-    },
-    home: (_) => const PrivacyHome(),
-  );
+        // The links in account emails (the core's ZtEmailLinks, started by
+        // ztRunApp): https://zerotrust.bz/auth/confirmed/ and
+        // https://zerotrust.bz/auth/privacy/, as before.
+        emailRedirectTo: ZtEmailLinks.confirmed,
+        passwordResetRedirectTo: ZtEmailLinks.passwordResetFor(
+          privacyAppConfig.appId,
+        ),
+        // Signed out: the home screen widget no longer shows the score, nor do
+        // other ZT apps.
+        onSignedOut: () {
+          ref.read(scoreWidgetProvider).clear();
+          ref.read(privacySummaryProvider).clear();
+        },
+        home: (_) => const PrivacyHome(),
+      );
 }

@@ -6,9 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
-
-/// The Android side of the daily check (DailyCheck.kt): Android's job
-/// scheduler, and the one notification. Tests put a made-up one here.
+/// The Android side of the daily check: the core's background jobs
+/// (ZtJobs, on Android's JobScheduler) and its notification
+/// (ZtBackground), and DailyCheck.kt, which keeps the scan results file to
+/// one of the app's screen and the check at a time. Tests put a made-up one
+/// here.
 abstract class DailyHost {
   /// Once a day from now on, also after the phone restarts.
   Future<void> schedule();
@@ -47,6 +49,30 @@ class ChannelDailyHost implements DailyHost {
 
   static const _channel = MethodChannel('zt_privacy/daily');
 
+  /// The daily check as Android runs it: about once a day, when the
+  /// battery is not low, the entrypoint `dailyCheck` in lib/main.dart.
+  /// When it has to wait for the app, it is tried again an hour later,
+  /// then two, and so on. The name and the conditions are the ones the
+  /// check had on WorkManager; [ZtExistingJob.keep] leaves a check that is
+  /// already waiting alone, so opening the app does not push it back.
+  static const job = ZtJob.periodic(
+    name: 'zt_privacy_daily_check',
+    entrypoint: 'dailyCheck',
+    every: Duration(days: 1),
+    constraints: ZtJobConstraints(batteryNotLow: true),
+    backoff: ZtJobBackoff.linear,
+    backoffDelay: Duration(hours: 1),
+    // A first reading of every app can take minutes; Android gives a job
+    // ten. The check itself stops at eight (dailyCheckLimit).
+    timeout: Duration(minutes: 9),
+    existing: ZtExistingJob.keep,
+  );
+
+  /// The notification of the daily check: the same channel and id as
+  /// before, so a person's choices for it stay.
+  static const notificationChannel = 'daily_check';
+  static const notificationId = 4301;
+
   /// Not on Android (tests, a desktop run): there is no daily check.
   Future<T?> _call<T>(String method, [Object? arguments]) async {
     try {
@@ -59,10 +85,27 @@ class ChannelDailyHost implements DailyHost {
   }
 
   @override
-  Future<void> schedule() => _call<void>('schedule');
+  Future<void> schedule() async {
+    // The check that WorkManager kept before this version, if Android
+    // still has it: it can't run any more.
+    await _call<void>('forgetOldWork');
+    try {
+      await ZtJobs.instance.schedule(job);
+    } on PlatformException {
+      // Android refused it; asked again when the app next opens.
+    }
+  }
 
   @override
-  Future<void> cancel() => _call<void>('cancel');
+  Future<void> cancel() async {
+    try {
+      await ZtJobs.instance.cancel(job.name);
+    } on PlatformException {
+      // Nothing waiting.
+    }
+    // Takes the notification away, and any check WorkManager kept.
+    await _call<void>('cancel');
+  }
 
   @override
   Future<bool> notificationsAllowed() async =>
@@ -78,6 +121,11 @@ class ChannelDailyHost implements DailyHost {
   @override
   Future<void> release() => _call<void>('release');
 
+  /// From the daily check only: whether it has the scan results file. False
+  /// while the app's screen holds it; the check then asks to be tried again
+  /// later ([finish] with retry).
+  Future<bool> claimedForCheck() async => await _call<bool>('claimed') ?? true;
+
   @override
   Future<bool> stopAsked() async => await _call<bool>('stopAsked') ?? false;
 
@@ -86,16 +134,27 @@ class ChannelDailyHost implements DailyHost {
     required String channel,
     required String title,
     required String text,
-  }) async =>
-      await _call<bool>('notify', {
-        'channel': channel,
-        'title': title,
-        'text': text,
-      }) ??
-      false;
+  }) async {
+    try {
+      return await ZtBackground.instance.notify(
+        ZtNotification(
+          channelId: notificationChannel,
+          channelName: channel,
+          id: notificationId,
+          title: title,
+          text: text,
+          smallIcon: 'ic_notification',
+        ),
+      );
+    } on Object {
+      return false;
+    }
+  }
 
+  /// [retry] asks Android to run the check again after its back-off.
   @override
-  Future<void> finish() => _call<void>('finish');
+  Future<void> finish({bool retry = false}) =>
+      ZtBackground.instance.finish(retry: retry);
 }
 
 final dailyHostProvider = Provider<DailyHost>(
@@ -278,5 +337,5 @@ class CheckupReminderSetting extends AsyncNotifier<bool> {
 
 final checkupReminderProvider =
     AsyncNotifierProvider<CheckupReminderSetting, bool>(
-      CheckupReminderSetting.new,
-    );
+  CheckupReminderSetting.new,
+);

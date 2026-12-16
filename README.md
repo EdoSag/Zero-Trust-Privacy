@@ -58,9 +58,10 @@ The first part of the dashboard is here:
 
 - **Daily check** (switch on the What changed page, off until switched on):
   once a day, also while the app is locked, Android runs the same
-  comparison in the background (WorkManager, `DailyCheck.kt` and
-  `dailyCheck` in `lib/main.dart`) and posts one notification that says how
-  many changes are new, never which apps. To run while locked, the results
+  comparison in the background (the core's background jobs on Android's
+  JobScheduler, `DailyCheck.kt` and `dailyCheck` in `lib/main.dart`) and
+  posts one notification that says how many changes are new, never which
+  apps. To run while locked, the results
   are then sealed with a key kept in this phone's keystore instead of the
   account's key; switching the check off moves them back. They stay on the
   phone either way. While the app is open with its results, the check waits
@@ -317,7 +318,7 @@ update signed with it.
 | `lib/rules/` | What counts as a finding, the score, and the device checklist. No screens, no Android: plain rules with tests. |
 | `lib/choices/` | "I'm fine with this" and the ticked checks, kept encrypted in the account. |
 | `lib/ui/` | The screens. |
-| `lib/app/` | Sign-in, lock and links, on the shared Zero-Trust core. |
+| `lib/app/` | Sign-in and lock, on the shared Zero-Trust core (which also starts the app and handles the links in account emails). |
 | `lib/scan/` | Reading an app's code for tracker names: the zip and DEX readers, the tracker list, the background reader. |
 | `lib/breaches/` | Breach watch: the list of breaches and how it is kept up to date, the questions to Have I Been Pwned, the watched services (encrypted in the account), the password check. |
 | `lib/account/` | The ZT account page's records: sign-ins, what the server keeps and shares, and the findings. |
