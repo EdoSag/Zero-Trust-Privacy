@@ -1,7 +1,7 @@
 name: zerotrust_privacy
 description: "Zero-Trust Privacy: see how private your phone is, and what to fix first."
 publish_to: none
-version: 0.20.0+23
+version: 0.20.1+24
 
 environment:
   sdk: ^3.10.7
@@ -25,11 +25,9 @@ dependencies:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zero_trust_core
-      ref: c1aafc081be6947a727c91726ad5e03f25193e30  # v1.3.0
+      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
   flutter_riverpod: ^3.5.0
   supabase_flutter: ^2.9.0
-  # Reset links from account emails (IncomingLinks).
-  app_links: ">=6.4.0 <8.0.0"
   flutter_dotenv: ^6.0.1
   intl: any
   url_launcher: ^6.3.1
@@ -43,14 +41,13 @@ dependencies:
   crypto: ^3.0.8
 
 dev_dependencies:
-  # The suite's release checks, run by the build before every release. This
-  # package does not depend on the core, so it can be newer than the core
-  # pin above: this commit has the zero-tracker check.
+  # The suite's release checks, run by the build before every release
+  # (with the zero-tracker check), at the same commit as the core.
   zt_release_checks:
     git:
       url: https://github.com/EdoSag/Zero-Trust-Core.git
       path: packages/zt_release_checks
-      ref: c1aafc081be6947a727c91726ad5e03f25193e30  # v1.3.0
+      ref: 53597a6f53a449e4e6d877410ae1b3071868a85b  # v1.4.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0

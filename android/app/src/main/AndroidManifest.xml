@@ -33,8 +33,12 @@
          notification that says how many changes there are, never which
          apps. Asked for when the check is switched on. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <!-- WorkManager, which runs the daily check, asks for this one too; the
-         check never runs as a foreground service. -->
+    <!-- Keeps the daily check scheduled after the phone restarts (the
+         core's background jobs, Android's JobScheduler). WorkManager, which
+         ran the check before, brought this one in by itself. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- The daily check never runs as a foreground service; no library may
+         bring this in. -->
     <uses-permission
         android:name="android.permission.FOREGROUND_SERVICE"
         tools:node="remove"/>
@@ -43,7 +47,7 @@
         android:allowBackup="false"
         android:supportsRtl="true"
         android:label="ZT Privacy"
-        android:name="${applicationName}"
+        android:name=".PrivacyApplication"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

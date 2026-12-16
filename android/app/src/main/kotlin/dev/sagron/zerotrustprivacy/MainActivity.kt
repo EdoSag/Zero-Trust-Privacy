@@ -200,12 +200,13 @@ class MainActivity : FlutterFragmentActivity(), ProbeChannel.Screens {
                     else -> result.notImplemented()
                 }
             }
-        // Read by lib/daily/daily_check.dart.
+        // Read by lib/daily/daily_check.dart. The check itself is
+        // scheduled through the core (ZtJobs).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zt_privacy/daily")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
-                    "schedule" -> {
-                        DailyCheck.schedule(applicationContext)
+                    "forgetOldWork" -> {
+                        DailyCheck.forgetOldWork(applicationContext)
                         result.success(null)
                     }
                     "cancel" -> {

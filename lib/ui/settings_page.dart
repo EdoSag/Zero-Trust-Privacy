@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:zero_trust_core/zero_trust_core.dart';
 
 import '../app_info.dart';
@@ -17,23 +16,38 @@ class PrivacySettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     return ZtSettingsPage(
       showSyncStatus: true,
       onSignedOut: () => Navigator.of(context).popUntil((r) => r.isFirst),
-      onOpenUrl: (url) => launchUrl(url, mode: LaunchMode.externalApplication),
       privacyPolicyUrl: Uri.parse('https://zerotrust.bz/privacy'),
       termsUrl: Uri.parse('https://zerotrust.bz/terms'),
       supportUrl: Uri.parse('https://zerotrust.bz/support'),
       // "Export my data": what this app keeps in the account (the choices
       // made on each phone) as readable files.
-      onDataExported: (file, _) => ref
-          .read(vaultControllerProvider.notifier)
-          .whileShowingSystemUi(
-            () => SharePlus.instance.share(
-              ShareParams(files: [XFile(file.path)]),
+      onDataExported: (file, _) =>
+          ref.read(vaultControllerProvider.notifier).whileShowingSystemUi(
+                () => SharePlus.instance.share(
+                  ShareParams(files: [XFile(file.path)]),
+                ),
+              ),
+      groups: [
+        // One row of the app's own, on the settings home under the app's
+        // name, as before; search finds it.
+        ZtSettingsGroup(
+          id: 'phone-test',
+          icon: Icons.fact_check_outlined,
+          title: l.settingsPhoneTest,
+          inline: true,
+          rows: [
+            ZtSettingsRow(
+              title: l.settingsPhoneTest,
+              subtitle: l.settingsPhoneTestHint,
+              child: const PhoneTestRow(),
             ),
-          ),
-      appSection: const [PhoneTestRow()],
+          ],
+        ),
+      ],
     );
   }
 }

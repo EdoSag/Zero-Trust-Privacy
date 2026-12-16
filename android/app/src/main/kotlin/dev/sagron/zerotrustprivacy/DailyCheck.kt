@@ -1,42 +1,34 @@
 package dev.sagron.zerotrustprivacy
 
 import android.Manifest
-import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
+import android.app.job.JobScheduler
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.work.BackoffPolicy
-import androidx.work.Constraints
-import androidx.work.CoroutineWorker
-import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.PeriodicWorkRequestBuilder
-import androidx.work.WorkManager
-import androidx.work.WorkerParameters
-import io.flutter.FlutterInjector
 import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
-import java.util.concurrent.TimeUnit
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The daily check of What changed: once a day, also while the app is
  * locked, Android starts the app's Dart code without a screen
  * (`dailyCheck` in lib/main.dart). It reads the phone, reads the apps that
  * were installed or updated, and posts a notification that says how many
- * changes there are, never which apps. Whether it is on is kept by the Dart
- * side; this side only schedules it, runs it, and posts the notification.
+ * changes there are, never which apps.
+ *
+ * The core runs it (its background jobs on Android's JobScheduler, and its
+ * notification; see ChannelDailyHost.job in lib/daily/daily_check.dart).
+ * This side keeps the scan results file to one of the app's screen and the
+ * check at a time, and gives the check's engine the app's own channels
+ * ([attach], from PrivacyApplication).
  */
 object DailyCheck {
-    private const val WORK = "zt_privacy_daily_check"
-    private const val CHANNEL_ID = "daily_check"
+    /** The check's notification, as the core posts it (ChannelDailyHost). */
     private const val NOTIFICATION_ID = 4301
+
+    /** What ran the check on WorkManager before this version. */
+    private const val OLD_WORK_SERVICE = "androidx.work.impl.background.systemjob.SystemJobService"
 
     // Who has the scan results file open: the app's screen (with the
     // vault open) or the daily check. Never both, since both write it.
@@ -81,20 +73,63 @@ object DailyCheck {
 
     internal fun shouldStop() = stopAsked
 
-    fun schedule(context: Context) {
-        val request = PeriodicWorkRequestBuilder<DailyCheckWorker>(1, TimeUnit.DAYS)
-            .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build())
-            .setBackoffCriteria(BackoffPolicy.LINEAR, 1, TimeUnit.HOURS)
-            .build()
-        // Kept as it is when already scheduled, so opening the app does not
-        // push the next check back.
-        WorkManager.getInstance(context)
-            .enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, request)
+    /**
+     * The engine the core starts for the check, before `dailyCheck` runs:
+     * the file is claimed for the check here (the check asks to be tried
+     * again later when the app holds it) and let go when the engine ends,
+     * also when the core ends a check that ran out of time.
+     */
+    fun attach(context: Context, engine: FlutterEngine) {
+        val claimed = claimForCheck()
+        val released = AtomicBoolean(!claimed)
+        engine.addEngineLifecycleListener(object : FlutterEngine.EngineLifecycleListener {
+            override fun onPreEngineRestart() {}
+
+            override fun onEngineWillDestroy() {
+                if (released.compareAndSet(false, true)) releaseForCheck()
+            }
+        })
+        val messenger = engine.dartExecutor.binaryMessenger
+        ProbeChannel.register(messenger, context, null)
+        MethodChannel(messenger, "zt_privacy/daily").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "claimed" -> result.success(claimed)
+                "notificationsAllowed" -> result.success(notificationsAllowed(context))
+                // The app was opened meanwhile and wants the file.
+                "stopAsked" -> result.success(shouldStop())
+                // Scheduling is the app screen's business.
+                else -> result.notImplemented()
+            }
+        }
     }
 
+    /** The check is switched off: its notification goes too. */
     fun cancel(context: Context) {
-        WorkManager.getInstance(context).cancelUniqueWork(WORK)
+        forgetOldWork(context)
         context.getSystemService(NotificationManager::class.java)?.cancel(NOTIFICATION_ID)
+    }
+
+    /**
+     * Before this version WorkManager ran the check. WorkManager is no
+     * longer in the app, so a check it left with Android can't run:
+     * Android is told to forget it. Only while WorkManager is gone, so
+     * nothing of a library that still uses it is touched.
+     */
+    fun forgetOldWork(context: Context) {
+        try {
+            Class.forName(OLD_WORK_SERVICE)
+            return
+        } catch (e: ClassNotFoundException) {
+            // Gone, as expected.
+        }
+        val scheduler = context.getSystemService(JobScheduler::class.java) ?: return
+        try {
+            for (job in scheduler.allPendingJobs) {
+                if (job.service?.className == OLD_WORK_SERVICE) scheduler.cancel(job.id)
+            }
+        } catch (e: RuntimeException) {
+            // Asked again the next time the check is scheduled.
+        }
     }
 
     fun notificationsAllowed(context: Context): Boolean {
@@ -107,95 +142,5 @@ object DailyCheck {
             return false
         }
         return manager.areNotificationsEnabled()
-    }
-
-    /** One notification, replaced by the next. Its words come from Dart. */
-    fun notify(context: Context, channelName: String, title: String, text: String): Boolean {
-        if (!notificationsAllowed(context)) return false
-        val manager = context.getSystemService(NotificationManager::class.java) ?: return false
-        manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, channelName, NotificationManager.IMPORTANCE_DEFAULT),
-        )
-        val open = PendingIntent.getActivity(
-            context,
-            0,
-            Intent(context, MainActivity::class.java)
-                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
-        val notification = android.app.Notification.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title)
-            .setContentText(text)
-            .setContentIntent(open)
-            .setAutoCancel(true)
-            // Counts only, but still nothing on a locked screen.
-            .setVisibility(android.app.Notification.VISIBILITY_PRIVATE)
-            .build()
-        manager.notify(NOTIFICATION_ID, notification)
-        return true
-    }
-}
-
-/** Runs the Dart side of the daily check in an engine of its own. */
-class DailyCheckWorker(context: Context, params: WorkerParameters) :
-    CoroutineWorker(context, params) {
-
-    override suspend fun doWork(): Result {
-        // The app is open with its results: it does the same check itself.
-        // Tried again in an hour.
-        if (!DailyCheck.claimForCheck()) return Result.retry()
-        try {
-            run()
-        } finally {
-            DailyCheck.releaseForCheck()
-        }
-        return Result.success()
-    }
-
-    private suspend fun run() {
-        val context = applicationContext
-        val finished = CompletableDeferred<Unit>()
-        val engine = withContext(Dispatchers.Main) {
-            val loader = FlutterInjector.instance().flutterLoader()
-            loader.startInitialization(context)
-            loader.ensureInitializationComplete(context, null)
-            FlutterEngine(context).also { engine ->
-                val messenger = engine.dartExecutor.binaryMessenger
-                ProbeChannel.register(messenger, context, null)
-                MethodChannel(messenger, "zt_privacy/daily").setMethodCallHandler { call, result ->
-                    when (call.method) {
-                        "notify" -> result.success(
-                            DailyCheck.notify(
-                                context,
-                                call.argument<String>("channel") ?: "",
-                                call.argument<String>("title") ?: "",
-                                call.argument<String>("text") ?: "",
-                            ),
-                        )
-                        "notificationsAllowed" ->
-                            result.success(DailyCheck.notificationsAllowed(context))
-                        // The app was opened meanwhile and wants the file.
-                        "stopAsked" -> result.success(DailyCheck.shouldStop())
-                        "finish" -> {
-                            result.success(null)
-                            finished.complete(Unit)
-                        }
-                        // Scheduling is the app screen's business.
-                        else -> result.notImplemented()
-                    }
-                }
-                engine.dartExecutor.executeDartEntrypoint(
-                    DartExecutor.DartEntrypoint(loader.findAppBundlePath(), "dailyCheck"),
-                )
-            }
-        }
-        try {
-            // A first reading of every app can take minutes; Android gives a
-            // job ten.
-            withTimeoutOrNull(TimeUnit.MINUTES.toMillis(9)) { finished.await() }
-        } finally {
-            withContext(Dispatchers.Main) { engine.destroy() }
-        }
     }
 }

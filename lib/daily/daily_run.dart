@@ -39,8 +39,8 @@ enum DailyOutcome {
 }
 
 /// The daily check, run by Android once a day without a screen (see
-/// DailyCheck.kt): reads the phone and the apps installed or updated since
-/// the last look, exactly as opening the app does, and posts one
+/// ChannelDailyHost.job): reads the phone and the apps installed or updated
+/// since the last look, exactly as opening the app does, and posts one
 /// notification when What changed has something new. The notification
 /// says how many changes there are, never which apps: it shows on a
 /// screen anyone may see.
@@ -111,9 +111,8 @@ Future<DailyOutcome> runDailyCheck({
     await notifier.saved();
 
     final state = scans.read();
-    final newest = state.changes.isEmpty
-        ? null
-        : jsonEncode(state.changes.first.toJson());
+    final newest =
+        state.changes.isEmpty ? null : jsonEncode(state.changes.first.toJson());
     final unseen = state.unseenChanges;
     if (newest == newestBefore || unseen == 0) {
       // A quiet night is when the monthly reminder comes, if it is on.
