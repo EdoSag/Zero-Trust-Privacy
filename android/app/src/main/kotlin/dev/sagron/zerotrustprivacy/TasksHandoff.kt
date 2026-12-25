@@ -3,6 +3,7 @@ package dev.sagron.zerotrustprivacy
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import bz.zerotrust.core.ZtIntents
 
 /**
  * "Fix later" and letter reminders: a text share sent only to ZT Tasks,
@@ -11,7 +12,8 @@ import android.content.Intent
  */
 object TasksHandoff {
     private const val TASKS = "dev.sagron.zerotrusttasks"
-    private const val EXTRA_DUE = "bz.zerotrust.extra.DUE"
+    /** The suite's name, from Core's one list. */
+    private const val EXTRA_DUE = ZtIntents.EXTRA_DUE
 
     fun add(activity: Activity, subject: String?, text: String?, due: String?): Boolean {
         if (subject.isNullOrBlank()) return false

@@ -3,6 +3,7 @@ package dev.sagron.zerotrustprivacy
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
+import bz.zerotrust.core.ZtSameSigner
 
 /**
  * Asks another Zero-Trust app how it is protected on this phone, through the
@@ -19,12 +20,8 @@ object SuiteStatus {
         } catch (e: PackageManager.NameNotFoundException) {
             return mapOf("state" to "missing")
         }
-        val same = try {
-            pm.checkSignatures(context.packageName, packageName) == PackageManager.SIGNATURE_MATCH
-        } catch (e: RuntimeException) {
-            false
-        }
-        if (!same) return mapOf("state" to "other_signer")
+        // Core's one check: exact current signers, false on any error.
+        if (!ZtSameSigner.matches(context, packageName)) return mapOf("state" to "other_signer")
         val authority = "$packageName.ztstatus"
         // The hook must be the app's own, not another app's that took its name.
         val provider = pm.resolveContentProvider(authority, 0)

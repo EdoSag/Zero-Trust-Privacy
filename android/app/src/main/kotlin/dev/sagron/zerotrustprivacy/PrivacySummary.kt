@@ -3,10 +3,10 @@ package dev.sagron.zerotrustprivacy
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Context
-import android.content.pm.PackageManager
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
+import bz.zerotrust.core.ZtSameSigner
 
 /**
  * The privacy score and how many things there are to look at, for other
@@ -53,13 +53,8 @@ class PrivacySummaryProvider : ContentProvider() {
         } catch (e: SecurityException) {
             null
         } ?: return null
-        val same = try {
-            context.packageManager.checkSignatures(context.packageName, caller) ==
-                PackageManager.SIGNATURE_MATCH
-        } catch (e: RuntimeException) {
-            false
-        }
-        if (!same) return null
+        // Core's one check: exact current signers, false on any error.
+        if (!ZtSameSigner.matches(context, caller)) return null
         val cursor = MatrixCursor(arrayOf("key", "value"))
         val prefs = context.getSharedPreferences(PrivacySummary.PREFS, Context.MODE_PRIVATE)
         for ((key, value) in prefs.all) cursor.addRow(arrayOf(key, value.toString()))
